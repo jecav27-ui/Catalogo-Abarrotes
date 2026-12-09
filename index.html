@@ -675,7 +675,7 @@
 
     async function sendToAppsScript(payload) {
       const url = getActiveScriptUrl();
-      if (!url) return false;
+      if (!url) return { ok: false, error: 'Sin URL de Apps Script' };
       const bodyStr = JSON.stringify(payload);
       try {
         const res = await fetch(url, {
@@ -685,13 +685,19 @@
           redirect: 'follow'
         });
         const text = await res.text();
+        let data = null;
         try {
-          const data = JSON.parse(text);
-          if (data && data.ok) return true;
+          data = JSON.parse(text);
         } catch (parseErr) {
-          if (res.ok) return true;
+          return { ok: false, error: 'Respuesta inválida de Google (revisa permisos de Apps Script)' };
+        }
+        if (data && data.ok) {
+          return { ok: true };
+        } else {
+          return { ok: false, error: (data && data.error) ? data.error : 'Error desconocido en Sheets' };
         }
       } catch (corsErr) {
+        // Fallback para navegadores móviles que bloquean leer respuesta tras redirección 302
         try {
           await fetch(url, {
             method: 'POST',
@@ -699,12 +705,22 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: bodyStr
           });
-          return true;
+          // Verificar leyendo inmediatamente si realmente se guardó en Sheets
+          await new Promise(r => setTimeout(r, 1200));
+          const verifyRes = await fetch(`${url}?action=get&t=${Date.now()}`, {
+            method: 'GET',
+            redirect: 'follow',
+            cache: 'no-store'
+          });
+          const verifyData = JSON.parse(await verifyRes.text());
+          if (verifyData && verifyData.ok && verifyData.state) {
+            return { ok: true };
+          }
+          return { ok: false, error: 'No se confirmó escritura en Sheets (posible límite de 50,000 caracteres)' };
         } catch (noCorsErr) {
-          return false;
+          return { ok: false, error: noCorsErr.toString() };
         }
       }
-      return false;
     }
 
     async function pushStateToCloud(notify = false) {
@@ -712,6 +728,16 @@
       const url = getActiveScriptUrl();
       if (!url) return;
       updateSyncIndicators('syncing');
+
+      // Sanear imágenes base64 excesivamente pesadas para evitar superar los 50,000 caracteres de una celda de Sheets
+      const cleanProducts = state.products.map(p => {
+        let img = p.image || '';
+        if (img.startsWith('data:image/') && !img.startsWith('data:image/svg+xml') && img.length > 12000) {
+          img = getProductFallbackImg(p.id, p.name, p.unitsCount);
+        }
+        return { ...p, image: img };
+      });
+
       const payload = {
         action: 'saveState',
         state: {
@@ -720,18 +746,30 @@
           unitTypes: state.unitTypes,
           suppliers: state.suppliers,
           paymentMethods: state.paymentMethods,
-          products: state.products,
+          products: cleanProducts,
           purchases: state.purchases,
           templates: state.templates
         }
       };
-      const ok = await sendToAppsScript(payload);
-      if (ok) {
+
+      const serializedLen = JSON.stringify(payload.state).length;
+      if (serializedLen > 48000) {
+        // Si aún supera el límite por muchas fotos subidas, conservar solo URLs/SVG para no perder datos
+        payload.state.products = payload.state.products.map(p => ({
+          ...p,
+          image: (p.image && p.image.startsWith('data:image/') && !p.image.startsWith('data:image/svg+xml'))
+            ? getProductFallbackImg(p.id, p.name, p.unitsCount)
+            : p.image
+        }));
+      }
+
+      const result = await sendToAppsScript(payload);
+      if (result.ok) {
         updateSyncIndicators('connected');
-        if (notify) showToast('☁️ Guardado en Google Sheets');
+        if (notify) showToast('☁️ Guardado real confirmado en Sheets');
       } else {
         updateSyncIndicators('error');
-        if (notify) showToast('⚠️ No se pudo conectar con Google Sheets');
+        showToast('⚠️ Error al guardar en Sheets: ' + result.error);
       }
     }
 
@@ -1102,7 +1140,7 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          const maxDim = 160;
+          const maxDim = 110;
           let w = img.width, h = img.height;
           if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
           else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
@@ -1110,7 +1148,7 @@
           canvas.height = h;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
-          document.getElementById('prodImageUrl').value = canvas.toDataURL('image/jpeg', 0.60);
+          document.getElementById('prodImageUrl').value = canvas.toDataURL('image/jpeg', 0.50);
           showToast('Foto optimizada lista para guardar');
         };
         img.src = ev.target.result;
@@ -1134,13 +1172,17 @@
         return;
       }
 
+      const safeImg = (imgInput && imgInput.startsWith('data:image/') && imgInput.length > 12000)
+        ? ''
+        : imgInput;
+
       if (id) {
         const idx = state.products.findIndex(p => p.id === id);
         if (idx !== -1) {
           state.products[idx] = {
             ...state.products[idx],
             name, category, unitType, unitsCount, unitPrice, packPrice, stock,
-            image: imgInput || state.products[idx].image
+            image: safeImg || state.products[idx].image
           };
         }
       } else {
@@ -1151,7 +1193,7 @@
           costPrice: 0,
           stock,
           active: true,
-          image: imgInput || getProductFallbackImg(newId, name, unitsCount)
+          image: safeImg || getProductFallbackImg(newId, name, unitsCount)
         });
       }
 
