@@ -1,1943 +1,1121 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Abarrotes Mayorista — Catálogo para Bodegas</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#EFF6FF',
-                            100: '#DBEAFE',
-                            200: '#BFDBFE',
-                            500: '#3B82F6',
-                            600: '#2563EB',
-                            700: '#1D4ED8',
-                        },
-                        whatsapp: {
-                            500: '#25D366',
-                            600: '#1EBE5D',
-                        },
-                        emerald: {
-                            50: '#ECFDF5',
-                            100: '#D1FAE5',
-                            200: '#A7F3D0',
-                            500: '#10B981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065F46',
-                        },
-                        slate: {
-                            50: '#F4F6F9',
-                            100: '#EEF2F6',
-                            200: '#E2E8F0',
-                            700: '#334155',
-                            800: '#1E293B',
-                            900: '#0F172A',
-                        }
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Abarrotes Mayorista | Catálogo y Pedidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
         }
-    </script>
-    <style>
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        @keyframes slideUp {
-            from { transform: translateY(100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .animate-slide-up {
-            animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        body {
-            background-color: #F4F6F9;
-            color: #0F172A;
-            -webkit-tap-highlight-color: transparent;
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { background-color: #F4F6F9; color: #0F172A; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
 </head>
-<body class="bg-[#F4F6F9] text-[#0F172A] font-sans antialiased pb-28">
+<body class="min-h-screen pb-28">
 
-    <!-- NOTIFICACIÓN TOAST FLOTANTE -->
-    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="storeTitle" class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">Abarrotes Mayorista</h1>
+            <span id="syncDot" title="Estado de sincronización" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+          </div>
+          <p id="storeSubtitle" class="text-xs text-slate-500 font-medium truncate">Precios directos para tu bodega</p>
+        </div>
+      </div>
 
-    <!-- CABECERA MODERNA -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_-4px_rgba(15,23,42,0.04)]">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="bg-gradient-to-br from-brand-600 to-brand-700 p-2.5 rounded-2xl text-white shadow-sm shadow-brand-600/20 shrink-0">
-                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                </div>
-                <div class="min-w-0">
-                    <h1 id="header-store-name" class="font-extrabold text-base sm:text-lg text-[#0F172A] leading-tight tracking-tight truncate">Abarrotes Mayorista</h1>
-                    <p id="header-store-subtitle" class="text-xs text-slate-500 font-medium flex items-center gap-1.5 truncate">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block shrink-0"></span>
-                        <span class="truncate">Abastecimiento directo para bodegas</span>
-                    </p>
-                </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="syncFromCloud(true)" title="Actualizar precios" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-600 transition">
+          <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+        <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold transition">
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- BUSCADOR Y CATEGORÍAS -->
+    <div class="max-w-3xl mx-auto px-4 pb-3 space-y-2.5">
+      <div class="relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input id="searchInput" type="text" oninput="renderCatalog()" placeholder="Buscar producto (ej. Leche, Aceite, Fideo...)"
+          class="w-full pl-10 pr-4 py-2 bg-slate-100/90 border border-transparent focus:border-blue-500 focus:bg-white rounded-xl text-sm outline-none transition" />
+      </div>
+      <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+    </div>
+  </header>
+
+  <!-- BANNER DE CAMPAÑA -->
+  <div id="campaignBannerWrap" class="max-w-3xl mx-auto px-4 pt-3 hidden">
+    <div class="bg-blue-50 border border-blue-200/80 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 text-xs text-blue-900 font-medium">
+      <span class="text-base">📢</span>
+      <span id="campaignBannerText"></span>
+    </div>
+  </div>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <main class="max-w-3xl mx-auto px-4 pt-4">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Catálogo Disponible</h2>
+      <span id="productCountBadge" class="text-xs font-semibold text-slate-500"></span>
+    </div>
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+  </main>
+
+  <!-- BARRA FLOTANTE INFERIOR -->
+  <div id="floatingCartBar" class="fixed bottom-4 left-0 right-0 z-30 px-4 hidden">
+    <div class="max-w-3xl mx-auto">
+      <button onclick="openCartModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-2xl p-3.5 shadow-xl shadow-slate-900/20 flex items-center justify-between transition active:scale-[0.99]">
+        <div class="flex items-center gap-3">
+          <span id="cartTotalItems" class="bg-blue-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">0</span>
+          <div class="text-left">
+            <p class="text-xs text-slate-300 font-medium">Tu lista de pedido</p>
+            <p class="text-sm font-bold">Revisar y enviar</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="cartTotalAmount" class="text-base font-extrabold text-emerald-400">S/ 0.00</span>
+          <svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: LISTA DE PEDIDO -->
+  <div id="cartModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl animate-slide-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Tu Lista de Pedido</h3>
+          <p class="text-xs text-slate-500">Verifica cantidades antes de enviar</p>
+        </div>
+        <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      </div>
+
+      <div id="cartItemsList" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+
+      <div class="p-5 border-t border-slate-100 bg-slate-50/80 rounded-b-3xl space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-slate-600">Total Estimado:</span>
+          <span id="modalCartTotal" class="text-xl font-extrabold text-slate-900">S/ 0.00</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="sendOrderWhatsApp(1)" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-3 rounded-xl shadow-sm transition active:scale-[0.98]">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            <span>WhatsApp 1</span>
+          </button>
+          <button onclick="sendOrderWhatsApp(2)" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-3 rounded-xl shadow-sm transition active:scale-[0.98]">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            <span>WhatsApp 2</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="copyOrderBtn" onclick="copyOrderText()" class="flex-1 py-2.5 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Copiar lista para pegar</span>
+          </button>
+          <button onclick="clearCart()" class="py-2.5 px-3 rounded-xl text-rose-600 hover:bg-rose-50 font-bold text-xs transition">
+            Vaciar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ACCESO ADMIN -->
+  <div id="adminPinModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto font-extrabold text-xl">🔐</div>
+      <div>
+        <h3 class="text-lg font-extrabold text-slate-900">Panel Administrador</h3>
+        <p class="text-xs text-slate-500 mt-0.5">PIN compartido (inicial: <strong class="text-slate-700">1234</strong>)</p>
+      </div>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="6" value="1234"
+        class="w-full text-center text-xl tracking-[0.4em] font-extrabold py-2.5 rounded-xl border border-slate-200 focus:border-blue-600 outline-none" />
+      <p id="pinError" class="text-xs text-rose-600 font-semibold hidden">PIN incorrecto</p>
+      <div class="flex gap-2">
+        <button onclick="closeAdminPinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">Cancelar</button>
+        <button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs">Ingresar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PANEL ADMINISTRADOR COMPLETO -->
+  <div id="adminPanelModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center">
+    <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl h-[92vh] flex flex-col shadow-2xl animate-slide-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-lg font-extrabold text-slate-900">Administración</h3>
+            <span id="cloudBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">☁️ Conectado a Sheets</span>
+          </div>
+          <p class="text-xs text-slate-500">Los cambios se sincronizan con tu hermana y clientes</p>
+        </div>
+        <button onclick="closeAdminPanel()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      </div>
+
+      <!-- PESTAÑAS ADMIN -->
+      <div class="px-5 pt-2 border-b border-slate-100 flex gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="switchAdminTab('products')" id="tabBtn-products" class="admin-tab-btn px-3.5 py-2.5 text-xs font-extrabold border-b-2 border-blue-600 text-blue-600 whitespace-nowrap">📦 Productos</button>
+        <button onclick="switchAdminTab('orders')" id="tabBtn-orders" class="admin-tab-btn px-3.5 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">🧾 Pedidos</button>
+        <button onclick="switchAdminTab('templates')" id="tabBtn-templates" class="admin-tab-btn px-3.5 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">💬 Mensajes</button>
+        <button onclick="switchAdminTab('settings')" id="tabBtn-settings" class="admin-tab-btn px-3.5 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">☁️ Nube & Config.</button>
+      </div>
+
+      <!-- CONTENIDO PESTAÑAS -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+
+        <!-- TAB 1: PRODUCTOS -->
+        <div id="adminTab-products" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="openProductForm()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-xs">+ Nuevo Producto</button>
+            <button onclick="promptAddCategory()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2.5 rounded-xl">+ Categoría</button>
+          </div>
+
+          <!-- FORMULARIO CREAR / EDITAR PRODUCTO -->
+          <div id="productFormCard" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="productFormTitle" class="text-sm font-extrabold text-slate-800">Nuevo Producto</h4>
+              <button onclick="closeProductForm()" class="text-xs text-slate-400 hover:text-slate-600 font-bold">Cerrar ✕</button>
             </div>
-            
-            <!-- Botón Acceso Panel Admin -->
-            <button onclick="openAdminGate()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-brand-50 active:scale-95 transition text-slate-800 hover:text-brand-700 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200/80 shrink-0">
-                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-brand-600"></i>
-                <span>Admin</span>
-            </button>
-        </div>
+            <input type="hidden" id="editProdId" />
 
-        <!-- Barra de Búsqueda y Categorías Dinámicas (Vista Cliente) -->
-        <div id="client-filters-bar" class="bg-[#F4F6F9]/90 border-t border-slate-200/60 px-4 py-2.5">
-            <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center gap-2.5">
-                <!-- Buscador -->
-                <div class="relative flex-1">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="search-input" oninput="renderCatalog()" placeholder="Buscar leche, aceite, fideos, atún, papel..." 
-                        class="w-full pl-10 pr-8 py-2 bg-white border border-slate-200/90 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/10 rounded-xl text-xs sm:text-sm outline-none transition">
-                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-                        <i data-lucide="x-circle" class="w-4 h-4"></i>
-                    </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del producto</label>
+                <input id="prodName" type="text" placeholder="Ej. Fideo Don Victorio Spaghetti 950g" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-bold text-slate-600">Categoría</label>
+                  <button type="button" onclick="promptAddCategory()" class="text-[11px] font-bold text-blue-600">+ Nueva</button>
                 </div>
-
-                <!-- Píldoras de Categorías Dinámicas -->
-                <div id="category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                    <!-- Generado dinámicamente por JS -->
-                </div>
+                <select id="prodCategory" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500"></select>
+              </div>
             </div>
-        </div>
-    </header>
 
-    <!-- CONTENIDO PRINCIPAL: VISTA CLIENTE (CATÁLOGO OPTIMIZADO) -->
-    <main id="client-view" class="max-w-5xl mx-auto px-4 pt-4">
-        <!-- Cuadrícula Compacta y Moderna de Productos -->
-        <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-            <!-- Tarjetas generadas por JS -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-bold text-slate-600">Presentación</label>
+                  <button type="button" onclick="promptAddUnitType()" class="text-[11px] font-bold text-blue-600">+ Nuevo</button>
+                </div>
+                <select id="prodUnitType" onchange="updateFormPreview()" class="w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Unidades que trae</label>
+                <input id="prodUnitsCount" type="number" min="1" value="6" oninput="updateFormPreview()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Precio c/u (S/)</label>
+                <input id="prodUnitPrice" type="number" step="0.01" min="0" placeholder="4.70" oninput="updateFormPreview()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
+              </div>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+              <span class="text-emerald-800 font-medium">Precio total de la presentación:</span>
+              <strong id="formPackTotalPreview" class="text-emerald-700 font-extrabold text-sm">S/ 0.00</strong>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">URL de imagen (opcional)</label>
+                <input id="prodImageUrl" type="text" placeholder="https://..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">O subir foto desde galería</label>
+                <input id="prodImageFile" type="file" accept="image/*" onchange="handleImageUpload(event)" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-600" />
+              </div>
+            </div>
+
+            <button onclick="saveProduct()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3 rounded-xl transition">Guardar y Sincronizar Producto</button>
+          </div>
+
+          <!-- LISTA ADMIN DE PRODUCTOS CON TOGGLE RÁPIDO -->
+          <div id="adminProductList" class="space-y-2.5"></div>
         </div>
 
-        <!-- Estado vacío en búsqueda -->
-        <div id="empty-search-state" class="hidden py-10 text-center bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
-            <i data-lucide="package-search" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
-            <h3 class="font-bold text-[#0F172A] text-sm">No encontramos ese producto</h3>
-            <p class="text-xs text-slate-500 mt-1">Prueba buscando otro nombre o revisa todas las categorías.</p>
-            <button onclick="resetFilters()" class="mt-3 px-4 py-2 bg-brand-600 text-white text-xs font-bold rounded-xl shadow-xs">Ver todo el catálogo</button>
-        </div>
-    </main>
-
-    <!-- CONTENIDO PRINCIPAL: VISTA ADMINISTRACIÓN COMPARTIDA -->
-    <section id="admin-view" class="hidden max-w-5xl mx-auto px-4 pt-4 pb-12">
-        <!-- Cabecera del Panel Admin -->
-        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 mb-4 flex items-center justify-between shadow-xs">
+        <!-- TAB 2: PEDIDOS -->
+        <div id="adminTab-orders" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold text-slate-500">Historial compartido de pedidos</p>
             <div class="flex items-center gap-3">
-                <div class="bg-brand-50 text-brand-600 p-2.5 rounded-xl border border-brand-200/80">
-                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A]">Panel de Administración</h2>
-                    <p class="text-xs text-slate-500">Gestiona catálogo, presentaciones, pausas rápidas, mensajes y WhatsApp</p>
-                </div>
+              <button onclick="syncFromCloud(true)" class="text-xs font-bold text-blue-600 hover:underline">Actualizar</button>
+              <button onclick="clearOrders()" class="text-xs font-bold text-rose-600 hover:underline">Limpiar</button>
             </div>
-            <button onclick="exitAdminView()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition border border-slate-200">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                <span>Volver al Catálogo</span>
-            </button>
+          </div>
+          <div id="adminOrdersList" class="space-y-2.5"></div>
         </div>
 
-        <!-- Pestañas de Administración (4 pestañas) -->
-        <div class="grid grid-cols-4 gap-1 bg-slate-200/80 p-1 rounded-2xl mb-5">
-            <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="admin-tab-btn bg-white text-[#0F172A] shadow-xs py-2.5 px-1.5 rounded-xl text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
-                <i data-lucide="clipboard-list" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-600 shrink-0"></i>
-                <span>Pedidos</span>
-                <span id="pending-orders-badge" class="hidden bg-brand-600 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
-            </button>
-            <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn text-slate-600 hover:text-[#0F172A] py-2.5 px-1.5 rounded-xl text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
-                <i data-lucide="package" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
-                <span>Productos</span>
-            </button>
-            <button onclick="switchAdminTab('messages')" id="tab-btn-messages" class="admin-tab-btn text-slate-600 hover:text-[#0F172A] py-2.5 px-1.5 rounded-xl text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
-                <i data-lucide="message-square-text" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
-                <span>Mensajes</span>
-            </button>
-            <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn text-slate-600 hover:text-[#0F172A] py-2.5 px-1.5 rounded-xl text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
-                <i data-lucide="settings" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
-                <span>Configuración</span>
-            </button>
+        <!-- TAB 3: MENSAJES PREDETERMINADOS -->
+        <div id="adminTab-templates" class="hidden space-y-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+            <h4 class="text-xs font-extrabold text-slate-800">Nueva plantilla de respuesta</h4>
+            <input id="tplTitle" type="text" placeholder="Título (ej. Confirmación de entrega)" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none" />
+            <textarea id="tplBody" rows="2" placeholder="Escribe el mensaje para tus clientes..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none"></textarea>
+            <button onclick="addTemplate()" class="bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Guardar plantilla</button>
+          </div>
+          <div id="adminTemplatesList" class="space-y-2.5"></div>
         </div>
 
-        <!-- PESTAÑA 1: REGISTRO DE PEDIDOS ENVIADOS -->
-        <div id="admin-tab-orders" class="space-y-3.5">
+        <!-- TAB 4: CONFIGURACIÓN Y CONEXIÓN GOOGLE SHEETS -->
+        <div id="adminTab-settings" class="hidden space-y-4">
+          <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-3.5 space-y-2">
             <div class="flex items-center justify-between">
-                <div>
-                    <h3 class="font-extrabold text-[#0F172A] text-sm sm:text-base">Historial de Pedidos (<span id="admin-orders-count">0</span>)</h3>
-                    <p class="text-xs text-slate-500">Se guarda cada orden al pulsar WhatsApp 1, WhatsApp 2 o Copiar lista</p>
-                </div>
+              <label class="text-xs font-extrabold text-blue-950">☁️ URL de Google Apps Script (Ya configurada)</label>
+              <button type="button" onclick="pushStateToCloud(true)" class="text-[11px] font-bold text-blue-700 underline">Subir datos actuales</button>
             </div>
+            <input id="cfgScriptUrl" type="url" class="w-full px-3 py-2 bg-white border border-blue-200 rounded-xl text-xs outline-none focus:border-blue-600" />
+            <p class="text-[11px] text-blue-800 leading-relaxed">Tu enlace ya está integrado en el código. Cada cambio o pedido se sincroniza automáticamente en tu celular, el de tu hermana y tus clientes.</p>
+          </div>
 
-            <div id="admin-orders-list" class="space-y-3">
-                <!-- Lista de pedidos -->
-            </div>
-        </div>
-
-        <!-- PESTAÑA 2: GESTIÓN DE PRODUCTOS Y CATEGORÍAS -->
-        <div id="admin-tab-products" class="hidden space-y-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                    <h3 class="font-extrabold text-[#0F172A] text-sm sm:text-base">Productos en Catálogo (<span id="admin-product-count">0</span>)</h3>
-                    <p class="text-xs text-slate-500">Usa el interruptor rápido para pausar o activar productos al instante</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="openNewCategoryModal()" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shadow-2xs">
-                        <i data-lucide="folder-plus" class="w-4 h-4 text-brand-600"></i>
-                        <span>+ Categoría</span>
-                    </button>
-                    <button onclick="openProductFormModal()" class="bg-brand-600 hover:bg-brand-700 active:scale-95 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                        <span>Nuevo Producto</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Barra rápida de categorías activas -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-3 flex flex-wrap items-center gap-1.5 shadow-2xs">
-                <span class="text-[11px] font-bold text-slate-400 uppercase mr-1">Categorías:</span>
-                <div id="admin-categories-badges" class="flex flex-wrap items-center gap-1.5"></div>
-            </div>
-
-            <div id="admin-products-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- Lista de productos editable con switch rápido -->
-            </div>
-        </div>
-
-        <!-- PESTAÑA 3: MENSAJES PREDETERMINADOS PARA WHATSAPP -->
-        <div id="admin-tab-messages" class="hidden space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
-                <div>
-                    <h3 class="font-extrabold text-[#0F172A] text-sm sm:text-base">Mensajes Rápidos WhatsApp (<span id="admin-messages-count">0</span>)</h3>
-                    <p class="text-xs text-slate-500">Plantillas listas para confirmar pedidos y coordinar entregas con tus clientes</p>
-                </div>
-                <button onclick="openTemplateFormModal()" class="bg-brand-600 hover:bg-brand-700 active:scale-95 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition shrink-0">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    <span>Nuevo Mensaje</span>
-                </button>
-            </div>
-
-            <div id="admin-messages-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- Plantillas de mensajes generadas por JS -->
-            </div>
-        </div>
-
-        <!-- PESTAÑA 4: CONFIGURACIÓN GENERAL, WHATSAPP Y CAMPAÑAS -->
-        <div id="admin-tab-settings" class="hidden space-y-4">
-            <form id="settings-form" onsubmit="saveSettings(event)" class="space-y-4">
-                <!-- Bloque 1: Datos de la Tienda y Números WhatsApp -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-4 shadow-2xs">
-                    <div class="border-b border-slate-100 pb-3">
-                        <h3 class="font-extrabold text-[#0F172A] text-base">Datos de la Tienda y Números de WhatsApp</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Personaliza el nombre de tu negocio y los dos números donde llegarán los pedidos.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Nombre de la tienda *</label>
-                            <input type="text" id="setting-store-name" required placeholder="Abarrotes Mayorista" 
-                                class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm font-semibold focus:border-brand-600 focus:bg-white outline-none">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Subtítulo de cabecera</label>
-                            <input type="text" id="setting-store-subtitle" placeholder="Abastecimiento directo para bodegas" 
-                                class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:border-brand-600 focus:bg-white outline-none">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Número WhatsApp 1 *</label>
-                            <input type="tel" id="setting-wa1" required placeholder="Ej: 987654321 o 51987654321" 
-                                class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:border-brand-600 focus:bg-white outline-none">
-                            <p class="text-[11px] text-slate-500 mt-1">Si escribes 9 dígitos, se antepone automáticamente <strong>51</strong> (Perú).</p>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Número WhatsApp 2 (Opcional)</label>
-                            <input type="tel" id="setting-wa2" placeholder="Ej: 912345678 o 51912345678" 
-                                class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:border-brand-600 focus:bg-white outline-none">
-                            <p class="text-[11px] text-slate-500 mt-1">Segundo número para recibir órdenes en paralelo.</p>
-                        </div>
-                    </div>
-
-                    <div class="pt-2 border-t border-slate-100">
-                        <label class="block text-xs font-bold text-slate-700 mb-1">PIN de Acceso Administrador</label>
-                        <input type="text" id="setting-pin" maxlength="6" required placeholder="1234" 
-                            class="w-full sm:w-48 px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm font-mono tracking-widest focus:border-brand-600 focus:bg-white outline-none">
-                        <p class="text-[11px] text-slate-500 mt-1">Comparte este PIN con tu socia para administrar el catálogo.</p>
-                    </div>
-                </div>
-
-                <!-- Bloque 2: Personalización del Texto de Lista y Campañas -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-4 shadow-2xs">
-                    <div class="border-b border-slate-100 pb-3">
-                        <h3 class="font-extrabold text-[#0F172A] text-base">Formato de Lista de Pedido y Aviso de Campañas</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Personaliza el texto que aparece arriba y abajo de la lista cuando el cliente envía o copia su pedido.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Cabecera del mensaje de pedido</label>
-                            <textarea id="setting-msg-header" rows="3" oninput="updateMessagePreviewBox()"
-                                class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-xs sm:text-sm focus:border-brand-600 focus:bg-white outline-none resize-none"></textarea>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Pie de mensaje / Aviso de Campañas</label>
-                            <textarea id="setting-msg-footer" rows="3" oninput="updateMessagePreviewBox()"
-                                class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-xs sm:text-sm focus:border-brand-600 focus:bg-white outline-none resize-none"></textarea>
-                        </div>
-                    </div>
-
-                    <!-- Vista Previa en Vivo del Mensaje -->
-                    <div class="bg-[#F4F6F9] border border-slate-200 rounded-2xl p-3.5">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-700 block mb-1.5">Vista previa del mensaje que se enviará / copiará:</span>
-                        <pre id="live-order-message-preview" class="text-xs text-slate-700 font-sans whitespace-pre-wrap leading-relaxed bg-white p-3 rounded-xl border border-slate-200/80"></pre>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-6 py-3 rounded-xl text-xs sm:text-sm transition inline-flex items-center gap-2 shadow-xs">
-                        <i data-lucide="save" class="w-4 h-4"></i>
-                        <span>Guardar Toda la Configuración</span>
-                    </button>
-
-                    <button type="button" onclick="confirmResetDefaults()" class="bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 font-bold px-4 py-2.5 rounded-xl text-xs transition inline-flex items-center gap-1.5">
-                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                        <span>Restaurar valores iniciales</span>
-                    </button>
-                </div>
-            </form>
-        </div>
-    </section>
-
-    <!-- BARRA FLOTANTE INFERIOR DEL CARRITO (VISTA CLIENTE) -->
-    <div id="floating-cart-bar" class="hidden fixed bottom-0 left-0 right-0 z-40 p-3 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_24px_-6px_rgba(15,23,42,0.1)] animate-slide-up">
-        <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
-            <div onclick="openCheckoutModal()" class="flex items-center gap-3 cursor-pointer flex-1">
-                <div class="relative bg-[#0F172A] text-white p-2.5 rounded-xl">
-                    <i data-lucide="shopping-cart" class="w-5 h-5 text-brand-500"></i>
-                    <span id="cart-badge-count" class="absolute -top-1.5 -right-1.5 bg-brand-600 text-white text-[11px] font-extrabold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center border-2 border-white">0</span>
-                </div>
-                <div>
-                    <p id="cart-bar-units-label" class="text-[11px] text-slate-500 font-medium">0 presentaciones en lista</p>
-                    <p id="cart-bar-total" class="text-base sm:text-lg font-extrabold text-[#0F172A]">S/ 0.00</p>
-                </div>
-            </div>
-
-            <button onclick="openCheckoutModal()" class="bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition shadow-xs">
-                <span>Ver Mi Lista</span>
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </button>
-        </div>
-    </div>
-
-    <!-- MODAL 1: RESUMEN DE LISTA Y ENVÍO DIRECTO A WHATSAPP 1 / 2 / COPIAR -->
-    <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl animate-slide-up overflow-hidden">
-            <!-- Header Modal -->
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F4F6F9]">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="list-checks" class="w-5 h-5 text-brand-600"></i>
-                    <h3 class="font-extrabold text-[#0F172A] text-base">Tu Lista de Pedido</h3>
-                </div>
-                <button onclick="closeModal('checkout-modal')" class="p-1.5 bg-slate-200/70 hover:bg-slate-200 rounded-full text-slate-600 transition">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <!-- Cuerpo Scrollable -->
-            <div class="p-5 overflow-y-auto space-y-4 flex-1">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Detalle del pedido</span>
-                    <button onclick="clearCartConfirm()" class="text-xs text-rose-600 font-semibold hover:underline">Vaciar lista</button>
-                </div>
-
-                <!-- Lista de ítems -->
-                <div id="checkout-items-list" class="divide-y divide-slate-100 bg-[#F4F6F9] rounded-2xl border border-slate-200/80 px-3.5">
-                    <!-- Items generados dinámicamente -->
-                </div>
-
-                <!-- Total General -->
-                <div class="bg-brand-50 border border-brand-200/80 rounded-2xl p-3.5 flex items-center justify-between">
-                    <div>
-                        <span class="text-xs sm:text-sm font-bold text-[#0F172A] block">Total a pagar:</span>
-                        <span id="checkout-total-units" class="text-[11px] text-brand-700 font-semibold">0 productos</span>
-                    </div>
-                    <span id="checkout-total-amount" class="text-xl font-extrabold text-brand-700">S/ 0.00</span>
-                </div>
-
-                <!-- 3 Acciones Directas y Formales -->
-                <div class="pt-1 space-y-2.5">
-                    <button onclick="sendDirectWhatsApp(1)" class="w-full bg-[#25D366] hover:bg-[#1EBE5D] active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition shadow-xs">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        <span>Enviar por WhatsApp 1</span>
-                    </button>
-
-                    <button onclick="sendDirectWhatsApp(2)" class="w-full bg-[#0F172A] hover:bg-slate-800 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition">
-                        <i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i>
-                        <span>Enviar por WhatsApp 2</span>
-                    </button>
-
-                    <button onclick="copyOrderListToClipboard()" class="w-full bg-[#F4F6F9] hover:bg-slate-200/70 active:scale-[0.99] text-[#0F172A] border border-slate-300 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                        <i data-lucide="copy" class="w-4 h-4 text-slate-700"></i>
-                        <span>Copiar lista para pegar</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 2: ACCESO PIN PANEL ADMIN (CON PIN INICIAL VISIBLE Y PRELLENADO) -->
-    <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl text-center space-y-4">
-            <div class="w-11 h-11 bg-brand-50 border border-brand-200 text-brand-600 rounded-2xl flex items-center justify-center mx-auto">
-                <i data-lucide="key-round" class="w-5 h-5"></i>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nombre de la tienda</label>
+              <input id="cfgStoreName" type="text" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none" />
             </div>
             <div>
-                <h3 class="font-extrabold text-[#0F172A] text-base">Acceso Administrador</h3>
-                <div class="mt-2 bg-brand-50 border border-brand-200/80 rounded-xl px-3 py-2 text-xs text-brand-900">
-                    PIN inicial: <strong id="pin-hint-display" class="font-mono text-sm">1234</strong> (editable en Configuración)
-                </div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Subtítulo</label>
+              <input id="cfgStoreSubtitle" type="text" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none" />
             </div>
-            <input type="text" id="pin-input" maxlength="6" inputmode="numeric" value="1234" placeholder="1234" 
-                onkeyup="if(event.key==='Enter') verifyAdminPin()"
-                class="w-full text-center text-xl font-mono tracking-[0.4em] py-2.5 bg-[#F4F6F9] border border-slate-300 rounded-xl focus:border-brand-600 focus:bg-white outline-none">
-            <div class="flex gap-2 pt-1">
-                <button onclick="closeModal('admin-pin-modal')" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">Cancelar</button>
-                <button onclick="verifyAdminPin()" class="flex-1 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs">Ingresar</button>
-            </div>
-        </div>
-    </div>
+          </div>
 
-    <!-- MODAL 3: CREAR / EDITAR PRODUCTO (PRESENTACIÓN POR PACK + PRECIO UNITARIO + NUEVO TIPO DE UNIDAD) -->
-    <div id="product-form-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl animate-slide-up overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F4F6F9]">
-                <h3 id="product-modal-title" class="font-extrabold text-[#0F172A] text-base">Editar Producto</h3>
-                <button onclick="closeModal('product-form-modal')" class="p-1.5 bg-slate-200/70 rounded-full text-slate-600">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <form id="product-form" onsubmit="saveProduct(event)" class="p-5 overflow-y-auto space-y-3.5">
-                <input type="hidden" id="prod-id">
-                
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Nombre base del Producto *</label>
-                    <input type="text" id="prod-name" required placeholder="Ej: Fideo Don Victorio Spaghetti 950g" oninput="updatePackPreviewInForm()"
-                        class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:border-brand-600 focus:bg-white outline-none">
-                </div>
-
-                <!-- Tipo de Unidad / Presentación (con botón + Nuevo) + Categoría (con botón + Nueva) -->
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label class="text-xs font-bold text-slate-700">Tipo Presentación *</label>
-                            <button type="button" onclick="openNewUnitTypeModal()" class="text-[11px] font-extrabold text-brand-600 hover:underline">
-                                + Nuevo
-                            </button>
-                        </div>
-                        <select id="prod-unit-type" onchange="updatePackPreviewInForm()" class="w-full px-3 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:border-brand-600 focus:bg-white outline-none">
-                            <!-- Opciones dinámicas de tipos de unidad/presentación -->
-                        </select>
-                    </div>
-
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label class="text-xs font-bold text-slate-700">Categoría *</label>
-                            <button type="button" onclick="openNewCategoryModal()" class="text-[11px] font-extrabold text-brand-600 hover:underline">
-                                + Nueva
-                            </button>
-                        </div>
-                        <select id="prod-category" required class="w-full px-3 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:border-brand-600 focus:bg-white outline-none">
-                            <!-- Opciones dinámicas -->
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Unidades que incluye la presentación + Precio por Unidad -->
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Unidades por pack *</label>
-                        <input type="number" id="prod-pack-qty" min="1" step="1" value="6" required placeholder="6" oninput="updatePackPreviewInForm()"
-                            class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm font-bold focus:border-brand-600 focus:bg-white outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Precio por Unidad (S/) *</label>
-                        <input type="number" id="prod-unit-price" step="0.000001" min="0.01" required placeholder="4.70" oninput="updatePackPreviewInForm()"
-                            class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm font-bold focus:border-brand-600 focus:bg-white outline-none">
-                    </div>
-                </div>
-
-                <!-- Cálculo en vivo de cómo se verá en el catálogo -->
-                <div class="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-3 space-y-1">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-emerald-800">Precio de venta del pack:</span>
-                        <span id="form-pack-total-preview" class="text-base font-extrabold text-[#0F172A]">S/ 0.00</span>
-                    </div>
-                    <p id="form-display-name-preview" class="text-xs font-bold text-slate-700 truncate">Producto (Pack x6)</p>
-                    <p id="form-unit-badge-preview" class="text-[11px] font-bold text-emerald-700">Sale a S/ 0.00 c/u</p>
-                </div>
-
-                <!-- Sección Foto -->
-                <div class="bg-[#F4F6F9] border border-slate-200 rounded-2xl p-3 space-y-2">
-                    <label class="block text-xs font-bold text-slate-700">Foto del Producto</label>
-                    <div class="flex items-center gap-3">
-                        <div class="w-14 h-14 rounded-xl border border-slate-200 bg-white overflow-hidden flex items-center justify-center shrink-0">
-                            <img id="prod-image-preview" src="" alt="Vista previa" class="w-full h-full object-contain">
-                        </div>
-                        <div class="flex-1 space-y-1.5">
-                            <label class="cursor-pointer inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold transition">
-                                <i data-lucide="camera" class="w-3.5 h-3.5 text-brand-600"></i>
-                                <span>Subir foto del celular</span>
-                                <input type="file" id="prod-file-input" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
-                            </label>
-                            <input type="text" id="prod-image-url" oninput="updatePreviewFromUrl(this.value)" placeholder="O pega enlace de imagen..." 
-                                class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px] outline-none focus:border-brand-600">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between bg-[#F4F6F9] p-3 rounded-xl border border-slate-200">
-                    <span class="text-xs font-bold text-slate-800">Visible en el catálogo</span>
-                    <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="prod-available" checked class="sr-only peer">
-                        <div class="w-10 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-600"></div>
-                    </label>
-                </div>
-
-                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl text-sm transition shadow-xs">
-                    Guardar Producto
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL 4: CREAR NUEVA CATEGORÍA DINÁMICA -->
-    <div id="new-category-modal" class="hidden fixed inset-0 z-[55] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="font-extrabold text-[#0F172A] text-base">Nueva Categoría</h3>
-                <button onclick="closeModal('new-category-modal')" class="p-1 bg-slate-100 rounded-full text-slate-500">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp 1 (Ej. 987654321)</label>
+              <input id="cfgWa1" type="tel" placeholder="987654321" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none" />
             </div>
             <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Nombre de la categoría *</label>
-                <input type="text" id="new-category-input" placeholder="Ej: Bebidas, Limpieza, Galletas..." 
-                    onkeyup="if(event.key==='Enter') confirmAddNewCategory()"
-                    class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:border-brand-600 focus:bg-white outline-none">
-                <p class="text-[11px] text-slate-500 mt-1">Aparecerá automáticamente en los filtros de inicio.</p>
+              <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp 2 (Ej. 912345678)</label>
+              <input id="cfgWa2" type="tel" placeholder="912345678" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none" />
             </div>
-            <div class="flex gap-2">
-                <button onclick="closeModal('new-category-modal')" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">Cancelar</button>
-                <button onclick="confirmAddNewCategory()" class="flex-1 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs">Agregar</button>
-            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Aviso de campaña en catálogo (opcional)</label>
+            <input id="cfgCampaignBanner" type="text" placeholder="Ej. Pedidos hasta el jueves, reparto viernes en la mañana" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Cabecera del mensaje de pedido</label>
+            <textarea id="cfgMsgHeader" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Pie del mensaje de pedido / Campañas</label>
+            <textarea id="cfgMsgFooter" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">PIN de Administrador</label>
+            <input id="cfgPin" type="text" maxlength="6" class="w-32 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none" />
+          </div>
+
+          <button onclick="saveSettings()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">Guardar y Sincronizar Configuración</button>
         </div>
+
+      </div>
     </div>
+  </div>
 
-    <!-- MODAL 4B: CREAR NUEVO TIPO DE UNIDAD / PRESENTACIÓN -->
-    <div id="new-unit-type-modal" class="hidden fixed inset-0 z-[55] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="font-extrabold text-[#0F172A] text-base">Nuevo Tipo de Unidad</h3>
-                <button onclick="closeModal('new-unit-type-modal')" class="p-1 bg-slate-100 rounded-full text-slate-500">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Nombre de la presentación *</label>
-                <input type="text" id="new-unit-type-input" placeholder="Ej: Display, Plancha, Docena, Tira..." 
-                    onkeyup="if(event.key==='Enter') confirmAddNewUnitType()"
-                    class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:border-brand-600 focus:bg-white outline-none">
-                <p class="text-[11px] text-slate-500 mt-1">Se agregará al desplegable y quedará seleccionado.</p>
-            </div>
-            <div class="flex gap-2">
-                <button onclick="closeModal('new-unit-type-modal')" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">Cancelar</button>
-                <button onclick="confirmAddNewUnitType()" class="flex-1 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs">Agregar</button>
-            </div>
-        </div>
-    </div>
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
-    <!-- MODAL 5: CREAR / EDITAR PLANTILLA DE MENSAJE WHATSAPP (ADMIN) -->
-    <div id="template-form-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl animate-slide-up overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F4F6F9]">
-                <h3 id="template-modal-title" class="font-extrabold text-[#0F172A] text-base">Editar Mensaje Rápido</h3>
-                <button onclick="closeModal('template-form-modal')" class="p-1.5 bg-slate-200/70 rounded-full text-slate-600">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
+  <script>
+    const HARDCODED_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAT27jvAnQf1DyByZzzyje3I9ORR3soERpYbhMSGPS31pX0NlFQ3K1XIqIySUbZciW/exec";
 
-            <form id="template-form" onsubmit="saveMessageTemplate(event)" class="p-5 overflow-y-auto space-y-3.5">
-                <input type="hidden" id="tpl-id">
+    function makeProductSvg(bg, accent, label, badge) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+        <rect width="240" height="240" rx="28" fill="${bg}"/>
+        <circle cx="120" cy="108" r="56" fill="${accent}" opacity="0.16"/>
+        <rect x="74" y="64" width="92" height="92" rx="18" fill="${accent}"/>
+        <text x="120" y="116" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">${badge}</text>
+        <text x="120" y="192" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">${label}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Título o Etapa del Pedido *</label>
-                    <input type="text" id="tpl-title" required placeholder="Ej: Confirmación de orden" 
-                        class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:border-brand-600 focus:bg-white outline-none">
-                </div>
+    const DEFAULT_PRODUCTS = [
+      { id: 'p1', name: 'Leche Gloria Azul Tarro 400g', category: 'Lácteos', unitType: 'Sixpack', unitsCount: 6, unitPrice: 3.33, packPrice: 20.00, active: true, image: makeProductSvg('#EFF6FF', '#1D4ED8', 'LECHE GLORIA', 'x6') },
+      { id: 'p2', name: 'Panetón Buon Natale Bolsa 900g', category: 'Campaña', unitType: 'Pack', unitsCount: 6, unitPrice: 15.83, packPrice: 95.00, active: true, image: makeProductSvg('#FEF2F2', '#DC2626', 'BUON NATALE', 'x6') },
+      { id: 'p3', name: 'Aceite Primor Tapa Verde 900ml', category: 'Aceites', unitType: 'Pack', unitsCount: 6, unitPrice: 8.00, packPrice: 48.00, active: true, image: makeProductSvg('#ECFDF5', '#059669', 'ACEITE PRIMOR', 'x6') },
+      { id: 'p4', name: 'Fideo Don Victorio Spaghetti 950g', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 4.70, packPrice: 28.20, active: true, image: makeProductSvg('#FFFBEB', '#D97706', 'SPAGHETTI 950g', 'x6') },
+      { id: 'p5', name: 'Fideo Don Victorio Spaghetti 500g', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 3.20, packPrice: 19.20, active: true, image: makeProductSvg('#FFFBEB', '#B45309', 'SPAGHETTI 500g', 'x6') },
+      { id: 'p6', name: 'Fideo Don Victorio 250g (Surtido)', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 1.80, packPrice: 10.80, active: true, image: makeProductSvg('#FEF3C7', '#92400E', 'FIDEOS 250g', 'x6') },
+      { id: 'p7', name: 'Atún Primor Trozos en Aceite', category: 'Conservas', unitType: 'Sixpack', unitsCount: 6, unitPrice: 4.50, packPrice: 27.00, active: true, image: makeProductSvg('#F0F9FF', '#0284C7', 'ATÚN PRIMOR', 'x6') },
+      { id: 'p8', name: 'Papel Higiénico Suave Naranja', category: 'Hogar', unitType: 'Paquete', unitsCount: 12, unitPrice: 0.60, packPrice: 7.20, active: true, image: makeProductSvg('#FFF7ED', '#EA580C', 'SUAVE NARANJA', 'x12') }
+    ];
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Texto del mensaje para WhatsApp *</label>
-                    <textarea id="tpl-body" rows="4" required placeholder="Escribe aquí el mensaje que enviarás al cliente..." 
-                        class="w-full px-3.5 py-2.5 bg-[#F4F6F9] border border-slate-200 rounded-xl text-sm focus:border-brand-600 focus:bg-white outline-none resize-none"></textarea>
-                    <p class="text-[11px] text-slate-500 mt-1">Puedes usar etiquetas como <code>[DÍA / HORA]</code> para editar rápidamente antes de enviar.</p>
-                </div>
+    const DEFAULT_STATE = {
+      settings: {
+        scriptUrl: HARDCODED_SCRIPT_URL,
+        storeName: 'Abarrotes Mayorista',
+        storeSubtitle: 'Precios directos para tu bodega',
+        wa1: '',
+        wa2: '',
+        campaignBanner: '',
+        msgHeader: '🛒 *NUEVO PEDIDO MAYORISTA*\nHola, te envío mi lista de productos:',
+        msgFooter: 'Quedo atento para coordinar el día de entrega en mi tienda. ¡Gracias!',
+        pin: '1234'
+      },
+      categories: ['Todos', 'Lácteos', 'Aceites', 'Fideos', 'Conservas', 'Hogar', 'Campaña'],
+      unitTypes: ['Pack', 'Sixpack', 'Caja', 'Paquete', 'Bolsa', 'Fardo', 'Saco', 'Unidad'],
+      products: DEFAULT_PRODUCTS,
+      orders: [],
+      templates: [
+        { id: 't1', title: '✅ Orden recibida', body: '¡Hola! Ya recibimos tu lista de pedido. Estamos separando tus productos y te avisamos apenas salga el reparto.' },
+        { id: 't2', title: '🚚 Día de entrega', body: '¡Hola! Tu pedido ya está programado. Estaremos pasando por tu tienda el día de mañana en el transcurso de la mañana.' },
+        { id: 't3', title: '📍 En camino', body: '¡Hola! Ya estamos en ruta hacia tu tienda con tu pedido. Por favor ten listo el espacio para la entrega.' },
+        { id: 't4', title: '🤝 Entrega completada', body: '¡Muchas gracias por tu compra! Cualquier novedad o nuevo pedido para tu bodega me escribes por aquí.' }
+      ]
+    };
 
-                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl text-sm transition">
-                    Guardar Mensaje
-                </button>
-            </form>
-        </div>
-    </div>
+    let state = loadLocalState();
+    let cart = {};
+    let selectedCategory = 'Todos';
 
-    <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO -->
-    <div id="custom-confirm-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-4 text-center">
-            <div class="w-10 h-10 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center mx-auto">
-                <i data-lucide="alert-circle" class="w-5 h-5"></i>
-            </div>
-            <div>
-                <h4 id="confirm-title" class="font-extrabold text-[#0F172A] text-sm">¿Estás seguro?</h4>
-                <p id="confirm-message" class="text-xs text-slate-500 mt-1">Esta acción no se puede deshacer.</p>
-            </div>
-            <div class="flex gap-2">
-                <button onclick="closeModal('custom-confirm-modal')" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">Cancelar</button>
-                <button id="confirm-yes-btn" class="flex-1 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs">Continuar</button>
-            </div>
-        </div>
-    </div>
+    function getActiveScriptUrl() {
+      return (HARDCODED_SCRIPT_URL || state.settings.scriptUrl || '').trim();
+    }
 
-    <!-- LÓGICA DE APLICACIÓN COMPLETA CON PERSISTENCIA EN LOCALSTORAGE -->
-    <script>
-        const STORAGE_KEYS = {
-            PRODUCTS: 'abarrotes_mayorista_products_v4',
-            CATEGORIES: 'abarrotes_mayorista_categories_v4',
-            UNIT_TYPES: 'abarrotes_mayorista_unittypes_v4',
-            ORDERS: 'abarrotes_mayorista_orders_v4',
-            TEMPLATES: 'abarrotes_mayorista_templates_v4',
-            SETTINGS: 'abarrotes_mayorista_settings_v4'
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem('abarrotes_mayorista_cloud_v1');
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        const merged = {
+          ...DEFAULT_STATE,
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
         };
+        if (HARDCODED_SCRIPT_URL) merged.settings.scriptUrl = HARDCODED_SCRIPT_URL;
+        return merged;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
 
-        // Ilustraciones SVG inline nítidas y representativas para cada producto
-        function createProductArtSvg(type) {
-            const svgs = {
-                gloria: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170"><rect width="240" height="170" fill="#EFF6FF"/><g transform="translate(36,18)"><rect x="0" y="22" width="52" height="104" rx="6" fill="#1D4ED8"/><rect x="0" y="54" width="52" height="34" fill="#FFFFFF"/><circle cx="26" cy="71" r="10" fill="#EF4444"/><text x="26" y="43" font-family="sans-serif" font-size="9" font-weight="bold" fill="#FFF" text-anchor="middle">GLORIA</text><rect x="58" y="14" width="52" height="112" rx="6" fill="#2563EB"/><rect x="58" y="48" width="52" height="36" fill="#FFFFFF"/><circle cx="84" cy="66" r="11" fill="#EF4444"/><text x="84" y="37" font-family="sans-serif" font-size="9" font-weight="bold" fill="#FFF" text-anchor="middle">GLORIA</text><rect x="116" y="22" width="52" height="104" rx="6" fill="#1D4ED8"/><rect x="116" y="54" width="52" height="34" fill="#FFFFFF"/><circle cx="142" cy="71" r="10" fill="#EF4444"/><text x="142" y="43" font-family="sans-serif" font-size="9" font-weight="bold" fill="#FFF" text-anchor="middle">GLORIA</text><rect x="-4" y="84" width="176" height="22" rx="4" fill="#3B82F6" fill-opacity="0.92"/><text x="84" y="99" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFF" text-anchor="middle">SIXPACK x6 LATAS</text></g></svg>`,
-                paneton: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170"><rect width="240" height="170" fill="#FEF2F2"/><g transform="translate(55,15)"><rect x="10" y="24" width="110" height="112" rx="10" fill="#DC2626"/><path d="M10 44 Q65 20 120 44 L120 62 Q65 38 10 62 Z" fill="#FACC15"/><circle cx="65" cy="90" r="30" fill="#991B1B" stroke="#FDE047" stroke-width="3"/><text x="65" y="87" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FEF08A" text-anchor="middle">BUON</text><text x="65" y="100" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFF" text-anchor="middle">NATALE</text><path d="M40 24 L65 10 L90 24" fill="none" stroke="#B91C1C" stroke-width="5" stroke-linecap="round"/></g></svg>`,
-                aceite: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170"><rect width="240" height="170" fill="#ECFDF5"/><g transform="translate(48,14)"><rect x="14" y="32" width="44" height="104" rx="12" fill="#FACC15"/><rect x="26" y="14" width="20" height="18" rx="3" fill="#059669"/><ellipse cx="36" cy="82" rx="16" ry="20" fill="#047857"/><text x="36" y="85" font-family="sans-serif" font-size="8" font-weight="bold" fill="#FFF" text-anchor="middle">PRIMOR</text><rect x="84" y="32" width="44" height="104" rx="12" fill="#FDE047"/><rect x="96" y="14" width="20" height="18" rx="3" fill="#059669"/><ellipse cx="106" cy="82" rx="16" ry="20" fill="#047857"/><text x="106" y="85" font-family="sans-serif" font-size="8" font-weight="bold" fill="#FFF" text-anchor="middle">PRIMOR</text><rect x="6" y="108" width="130" height="22" rx="5" fill="#059669"/><text x="71" y="123" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFF" text-anchor="middle">900ml • PACK x6</text></g></svg>`,
-                fideo950: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170"><rect width="240" height="170" fill="#FFFBEB"/><g transform="translate(65,10)"><rect x="15" y="8" width="80" height="138" rx="8" fill="#B91C1C"/><rect x="23" y="20" width="64" height="114" rx="4" fill="#FDE68A"/><line x1="34" y1="20" x2="34" y2="134" stroke="#F59E0B" stroke-width="2"/><line x1="46" y1="20" x2="46" y2="134" stroke="#F59E0B" stroke-width="2"/><line x1="58" y1="20" x2="58" y2="134" stroke="#F59E0B" stroke-width="2"/><line x1="70" y1="20" x2="70" y2="134" stroke="#F59E0B" stroke-width="2"/><rect x="18" y="52" width="74" height="42" rx="6" fill="#991B1B"/><text x="55" y="70" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#FDE047" text-anchor="middle">DON VICTORIO</text><text x="55" y="84" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFF" text-anchor="middle">950g • x6</text></g></svg>`,
-                fideo500: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170"><rect width="240" height="170" fill="#FEFCE8"/><g transform="translate(72,18)"><rect x="14" y="10" width="68" height="122" rx="8" fill="#DC2626"/><rect x="21" y="20" width="54" height="102" rx="4" fill="#FCD34D"/><rect x="16" y="46" width="64" height="40" rx="6" fill="#7F1D1D"/><text x="48" y="63" font-family="sans-serif" font-size="8" font-weight="bold" fill="#FDE047" text-anchor="middle">DON VICTORIO</text><text x="48" y="78" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFF" text-anchor="middle">500g • x6</text></g></svg>`,
-                fideo250: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170"><rect width="240" height="170" fill="#FFF7ED"/><g transform="translate(52,26)"><rect x="12" y="12" width="112" height="94" rx="14" fill="#DC2626"/><rect x="22" y="22" width="92" height="74" rx="10" fill="#FBBF24"/><circle cx="48" cy="52" r="9" fill="none" stroke="#B45309" stroke-width="4"/><circle cx="88" cy="52" r="9" fill="none" stroke="#B45309" stroke-width="4"/><rect x="24" y="42" width="88" height="34" rx="6" fill="#991B1B"/><text x="68" y="57" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#FDE047" text-anchor="middle">DON VICTORIO</text><text x="68" y="70" font-family="sans-serif" font-size="9" font-weight="bold" fill="#FFF" text-anchor="middle">250g • PACK x6</text></g></svg>`,
-                atun: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170"><rect width="240" height="170" fill="#F0F9FF"/><g transform="translate(45,34)"><ellipse cx="75" cy="82" rx="68" ry="18" fill="#94A3B8"/><rect x="7" y="40" width="136" height="42" fill="#0284C7"/><ellipse cx="75" cy="40" rx="68" ry="18" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/><rect x="25" y="48" width="100" height="24" rx="4" fill="#FACC15"/><text x="75" y="64" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">ATÚN PRIMOR x6</text></g></svg>`,
-                papel: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170"><rect width="240" height="170" fill="#FFF7ED"/><g transform="translate(42,22)"><rect x="10" y="16" width="136" height="100" rx="14" fill="#FB923C"/><circle cx="48" cy="50" r="19" fill="#FFF"/><circle cx="48" cy="50" r="7" fill="#CBD5E1"/><circle cx="108" cy="50" r="19" fill="#FFF"/><circle cx="108" cy="50" r="7" fill="#CBD5E1"/><rect x="20" y="70" width="116" height="34" rx="8" fill="#EA580C"/><text x="78" y="86" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFF" text-anchor="middle">SUAVE NARANJA</text><text x="78" y="99" font-family="sans-serif" font-size="9" font-weight="bold" fill="#FFEDD5" text-anchor="middle">PAQUETE x12 ROLLOS</text></g></svg>`
+    function saveLocalState() {
+      localStorage.setItem('abarrotes_mayorista_cloud_v1', JSON.stringify(state));
+    }
+
+    function updateSyncIndicators(status) {
+      const dot = document.getElementById('syncDot');
+      const badge = document.getElementById('cloudBadge');
+      if (status === 'connected') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+        if (badge) { badge.textContent = '☁️ Conectado a Sheets'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700'; }
+      } else if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+        if (badge) { badge.textContent = '⏳ Sincronizando...'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700'; }
+      } else if (status === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
+        if (badge) { badge.textContent = '⚠️ Error de red'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700'; }
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-300 shrink-0';
+        if (badge) { badge.textContent = 'Modo Local'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600'; }
+      }
+    }
+
+    async function syncFromCloud(notify = false) {
+      const url = getActiveScriptUrl();
+      if (!url) {
+        updateSyncIndicators('local');
+        if (notify) showToast('Configura tu URL de Google Sheets en Admin');
+        return;
+      }
+      updateSyncIndicators('syncing');
+      const icon = document.getElementById('refreshIcon');
+      if (icon) icon.classList.add('animate-spin');
+      try {
+        const res = await fetch(`${url}?action=get&t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.ok) {
+          if (data.state) {
+            const currentScriptUrl = url;
+            state = {
+              ...DEFAULT_STATE,
+              ...data.state,
+              settings: { ...DEFAULT_STATE.settings, ...(data.state.settings || {}), scriptUrl: currentScriptUrl }
             };
-            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svgs[type] || svgs.gloria);
-        }
-
-        // 8 PRODUCTOS INICIALES PRECARGADOS POR PRESENTACIÓN / PACK (SIN DUPLICADOS)
-        const DEFAULT_PRODUCTS = [
-            {
-                id: 'prod-leche-gloria',
-                nombre: 'Leche Gloria Azul',
-                categoria: 'Lácteos',
-                tipoUnidad: 'Sixpack',
-                unidadesPorPack: 6,
-                precioUnitario: 3.333333,
-                imagen: createProductArtSvg('gloria'),
-                activo: true
-            },
-            {
-                id: 'prod-paneton-buon',
-                nombre: 'Panetón Buon Natale',
-                categoria: 'Campaña',
-                tipoUnidad: 'Caja',
-                unidadesPorPack: 6,
-                precioUnitario: 15.833333,
-                imagen: createProductArtSvg('paneton'),
-                activo: true
-            },
-            {
-                id: 'prod-aceite-primor',
-                nombre: 'Aceite Primor Tapa Verde 900ml',
-                categoria: 'Aceites',
-                tipoUnidad: 'Pack',
-                unidadesPorPack: 6,
-                precioUnitario: 8.00,
-                imagen: createProductArtSvg('aceite'),
-                activo: true
-            },
-            {
-                id: 'prod-fideo-950',
-                nombre: 'Fideo Don Victorio Spaghetti 950g',
-                categoria: 'Fideos',
-                tipoUnidad: 'Pack',
-                unidadesPorPack: 6,
-                precioUnitario: 4.70,
-                imagen: createProductArtSvg('fideo950'),
-                activo: true
-            },
-            {
-                id: 'prod-fideo-500',
-                nombre: 'Fideo Don Victorio Spaghetti 500g',
-                categoria: 'Fideos',
-                tipoUnidad: 'Pack',
-                unidadesPorPack: 6,
-                precioUnitario: 3.20,
-                imagen: createProductArtSvg('fideo500'),
-                activo: true
-            },
-            {
-                id: 'prod-fideo-250',
-                nombre: 'Fideo Don Victorio 250g Tornillo/Canuto/Codo',
-                categoria: 'Fideos',
-                tipoUnidad: 'Pack',
-                unidadesPorPack: 6,
-                precioUnitario: 1.80,
-                imagen: createProductArtSvg('fideo250'),
-                activo: true
-            },
-            {
-                id: 'prod-atun-primor',
-                nombre: 'Atún Primor Trozos en Aceite',
-                categoria: 'Conservas',
-                tipoUnidad: 'Pack',
-                unidadesPorPack: 6,
-                precioUnitario: 4.50,
-                imagen: createProductArtSvg('atun'),
-                activo: true
-            },
-            {
-                id: 'prod-papel-suave',
-                nombre: 'Papel Higiénico Suave Naranja',
-                categoria: 'Hogar',
-                tipoUnidad: 'Paquete',
-                unidadesPorPack: 12,
-                precioUnitario: 0.60,
-                imagen: createProductArtSvg('papel'),
-                activo: true
-            }
-        ];
-
-        const DEFAULT_CATEGORIES = ['Lácteos', 'Aceites', 'Fideos', 'Conservas', 'Hogar', 'Campaña'];
-        const DEFAULT_UNIT_TYPES = ['Pack', 'Sixpack', 'Caja', 'Paquete', 'Bolsa', 'Fardo', 'Saco', 'Unidad'];
-
-        const DEFAULT_TEMPLATES = [
-            {
-                id: 'tpl-confirmacion',
-                title: 'Confirmación de orden',
-                body: '¡Hola! 👋 Ya recibimos tu lista de pedido mayorista. Estamos separando tus productos y te avisamos apenas quede listo para despacho.'
-            },
-            {
-                id: 'tpl-programacion',
-                title: 'Programación de entrega',
-                body: '¡Hola! 🚚 Te confirmamos que tu pedido está programado para entregarse en tu bodega el día [DÍA / HORA]. Confírmanos por favor si estarás para recibirlo.'
-            },
-            {
-                id: 'tpl-en-camino',
-                title: 'En camino a tu tienda',
-                body: '¡Hola! 📦 Tu pedido de abarrotes ya va en camino hacia tu tienda. Llegamos en unos minutos.'
-            },
-            {
-                id: 'tpl-entregado',
-                title: 'Pedido entregado',
-                body: '¡Muchas gracias por tu compra! 🙌 Tu pedido ha sido entregado. Cualquier reposición o nuevo pedido estamos a tu orden.'
-            },
-            {
-                id: 'tpl-ofertas',
-                title: 'Ofertas de la semana',
-                body: '¡Hola! ✨ Tenemos nuevas ofertas de abarrotes al por mayor esta semana con excelentes márgenes para tu tienda. Revisa nuestro catálogo actualizado.'
-            }
-        ];
-
-        const DEFAULT_SETTINGS = {
-            storeName: 'Abarrotes Mayorista',
-            storeSubtitle: 'Abastecimiento directo para bodegas',
-            wa1: '',
-            wa2: '',
-            adminPin: '1234',
-            msgHeader: '🛒 *PEDIDO MAYORISTA — ABARROTES*\nHola, te envío mi lista de pedido para coordinar entrega:',
-            msgFooter: '📍 *Nota:* Precios sujetos a stock disponible. Coordinemos el día de despacho en mi tienda.'
-        };
-
-        // Estado en memoria
-        let products = [];
-        let categories = [];
-        let unitTypes = [];
-        let orders = [];
-        let messageTemplates = [];
-        let appSettings = { ...DEFAULT_SETTINGS };
-        let cart = {}; // { prodId: cantidadDePacks }
-        let selectedCategory = 'Todos';
-        let isAdminAuthenticated = false;
-
-        // Cargar estado desde localStorage
-        function loadState() {
-            try {
-                const savedProducts = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS));
-                if (Array.isArray(savedProducts) && savedProducts.length > 0) {
-                    const map = new Map();
-                    savedProducts.forEach(p => map.set(p.id, p));
-                    products = Array.from(map.values());
-                } else {
-                    products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-                }
-
-                const savedCats = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATEGORIES));
-                categories = Array.isArray(savedCats) && savedCats.length > 0 ? savedCats : [...DEFAULT_CATEGORIES];
-                products.forEach(p => {
-                    if (p.categoria && !categories.includes(p.categoria)) {
-                        categories.push(p.categoria);
-                    }
-                });
-
-                const savedUnitTypes = JSON.parse(localStorage.getItem(STORAGE_KEYS.UNIT_TYPES));
-                unitTypes = Array.isArray(savedUnitTypes) && savedUnitTypes.length > 0 ? savedUnitTypes : [...DEFAULT_UNIT_TYPES];
-                products.forEach(p => {
-                    if (p.tipoUnidad && !unitTypes.includes(p.tipoUnidad)) {
-                        unitTypes.push(p.tipoUnidad);
-                    }
-                });
-
-                const savedOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS));
-                orders = Array.isArray(savedOrders) ? savedOrders : [];
-
-                const savedTemplates = JSON.parse(localStorage.getItem(STORAGE_KEYS.TEMPLATES));
-                messageTemplates = Array.isArray(savedTemplates) && savedTemplates.length > 0
-                    ? savedTemplates
-                    : JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
-
-                const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS));
-                appSettings = savedSettings ? { ...DEFAULT_SETTINGS, ...savedSettings } : { ...DEFAULT_SETTINGS };
-            } catch (e) {
-                products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-                categories = [...DEFAULT_CATEGORIES];
-                unitTypes = [...DEFAULT_UNIT_TYPES];
-                orders = [];
-                messageTemplates = JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
-                appSettings = { ...DEFAULT_SETTINGS };
-            }
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
-                localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(categories));
-                localStorage.setItem(STORAGE_KEYS.UNIT_TYPES, JSON.stringify(unitTypes));
-                localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
-                localStorage.setItem(STORAGE_KEYS.TEMPLATES, JSON.stringify(messageTemplates));
-                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
-            } catch (e) {
-                console.error('Error guardando datos localmente:', e);
-            }
-        }
-
-        // Helpers de cálculo de presentación y precio
-        function calculatePackTotal(prod) {
-            const units = Number(prod.unidadesPorPack) || 1;
-            const total = Number(prod.precioUnitario) * units;
-            return Math.round(total * 100) / 100;
-        }
-
-        function formatDisplayName(prod) {
-            const type = prod.tipoUnidad || 'Pack';
-            const units = Number(prod.unidadesPorPack) || 1;
-            if (units > 1) {
-                return `${prod.nombre} (${type} x${units})`;
-            }
-            return `${prod.nombre} (${type})`;
-        }
-
-        function formatUnitCostBadge(prod) {
-            const unitCost = Number(prod.precioUnitario).toFixed(2);
-            const isPapel = (prod.nombre || '').toLowerCase().includes('papel');
-            return `Sale a S/ ${unitCost} ${isPapel ? 'c/rollo' : 'c/u'}`;
-        }
-
-        // Inicialización
-        function initApp() {
-            loadState();
-            updateSettingsUI();
-            renderCategoryPills();
-            renderCatalog();
+          }
+          if (Array.isArray(data.orders)) {
+            state.orders = data.orders;
+          }
+          saveLocalState();
+          applyHeaderInfo();
+          renderCategories();
+          renderCatalog();
+          if (!document.getElementById('adminPanelModal').classList.contains('hidden')) {
             renderAdminProducts();
             renderAdminOrders();
-            renderAdminMessages();
-            lucide.createIcons();
+            renderAdminTemplates();
+            loadSettingsForm();
+          }
+          updateSyncIndicators('connected');
+          if (notify) showToast('☁️ Catálogo actualizado');
+        } else {
+          updateSyncIndicators('error');
         }
+      } catch (err) {
+        updateSyncIndicators('error');
+        if (notify) showToast('No se pudo conectar con Google Sheets');
+      } finally {
+        if (icon) icon.classList.remove('animate-spin');
+      }
+    }
 
-        // ==========================================
-        // CATEGORÍAS DINÁMICAS Y CATÁLOGO CLIENTE
-        // ==========================================
-        function renderCategoryPills() {
-            const container = document.getElementById('category-pills');
-            const allCats = ['Todos', ...categories];
-
-            container.innerHTML = allCats.map(cat => {
-                const isActive = selectedCategory === cat;
-                return `
-                    <button onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" 
-                        class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${
-                            isActive 
-                            ? 'bg-brand-600 text-white shadow-xs' 
-                            : 'bg-white text-slate-600 border border-slate-200/90 hover:bg-slate-50'
-                        }">
-                        ${cat}
-                    </button>
-                `;
-            }).join('');
+    async function pushStateToCloud(notify = false) {
+      saveLocalState();
+      const url = getActiveScriptUrl();
+      if (!url) return;
+      updateSyncIndicators('syncing');
+      try {
+        const payload = {
+          action: 'saveState',
+          state: {
+            settings: state.settings,
+            categories: state.categories,
+            unitTypes: state.unitTypes,
+            products: state.products,
+            templates: state.templates
+          }
+        };
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          updateSyncIndicators('connected');
+          if (notify) showToast('☁️ Datos guardados en Google Sheets');
+        } else {
+          updateSyncIndicators('error');
         }
+      } catch (e) {
+        updateSyncIndicators('error');
+      }
+    }
 
-        window.selectCategory = function(cat) {
-            selectedCategory = cat;
-            renderCategoryPills();
-            renderCatalog();
-        };
+    async function pushOrderToCloud(orderObj) {
+      const url = getActiveScriptUrl();
+      if (!url) return;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'addOrder', order: orderObj })
+        });
+      } catch (e) {}
+    }
 
-        window.clearSearch = function() {
-            document.getElementById('search-input').value = '';
-            renderCatalog();
-        };
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2400);
+    }
 
-        window.resetFilters = function() {
-            selectedCategory = 'Todos';
-            document.getElementById('search-input').value = '';
-            renderCategoryPills();
-            renderCatalog();
-        };
+    function formatMoney(n) {
+      return 'S/ ' + Number(n || 0).toFixed(2);
+    }
 
-        window.renderCatalog = function() {
-            const grid = document.getElementById('products-grid');
-            const emptyState = document.getElementById('empty-search-state');
-            const searchInput = document.getElementById('search-input');
-            const clearBtn = document.getElementById('clear-search');
-            
-            const queryText = searchInput.value.trim().toLowerCase();
-            clearBtn.classList.toggle('hidden', queryText.length === 0);
+    function initApp() {
+      applyHeaderInfo();
+      renderCategories();
+      renderCatalog();
+      updateFloatingCart();
+      syncFromCloud(false);
+    }
 
-            // Solo mostrar productos encendidos (activo !== false)
-            const filtered = products.filter(p => {
-                if (p.activo === false) return false;
-                const displayName = formatDisplayName(p).toLowerCase();
-                const matchesCat = selectedCategory === 'Todos' || p.categoria === selectedCategory;
-                const matchesQuery = !queryText || 
-                    displayName.includes(queryText) || 
-                    (p.categoria && p.categoria.toLowerCase().includes(queryText));
-                return matchesCat && matchesQuery;
-            });
+    function applyHeaderInfo() {
+      document.getElementById('storeTitle').textContent = state.settings.storeName || 'Abarrotes Mayorista';
+      document.getElementById('storeSubtitle').textContent = state.settings.storeSubtitle || '';
+      const bannerWrap = document.getElementById('campaignBannerWrap');
+      const bannerText = document.getElementById('campaignBannerText');
+      if (state.settings.campaignBanner && state.settings.campaignBanner.trim()) {
+        bannerText.textContent = state.settings.campaignBanner.trim();
+        bannerWrap.classList.remove('hidden');
+      } else {
+        bannerWrap.classList.add('hidden');
+      }
+    }
 
-            if (filtered.length === 0) {
-                grid.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-                return;
-            }
+    function renderCategories() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = state.categories.map(cat => {
+        const active = cat === selectedCategory;
+        return `<button onclick="selectCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
+          active ? 'bg-blue-600 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
+        }">${cat}</button>`;
+      }).join('');
+    }
 
-            emptyState.classList.add('hidden');
-            grid.classList.remove('hidden');
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      renderCatalog();
+    }
 
-            grid.innerHTML = filtered.map(prod => {
-                const packQty = cart[prod.id] || 0;
-                const packPrice = calculatePackTotal(prod);
-                const displayName = formatDisplayName(prod);
-                const unitCostBadge = formatUnitCostBadge(prod);
-                const fallbackImg = createProductArtSvg('gloria');
+    function renderCatalog() {
+      const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const grid = document.getElementById('productGrid');
+      const visibleProducts = state.products.filter(p => {
+        if (!p.active) return false;
+        const matchCat = selectedCategory === 'Todos' || p.category === selectedCategory;
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
 
-                return `
-                    <div class="bg-white rounded-2xl border ${packQty > 0 ? 'border-brand-600 ring-2 ring-brand-600/15' : 'border-slate-200/80'} overflow-hidden flex flex-col justify-between transition shadow-[0_2px_10px_-3px_rgba(15,23,42,0.05)] hover:shadow-md">
-                        <!-- Imagen + Categoría + Nombre con Presentación -->
-                        <div>
-                            <div class="relative h-28 sm:h-32 bg-slate-50 border-b border-slate-100 overflow-hidden">
-                                <img src="${prod.imagen || fallbackImg}" 
-                                    onerror="this.onerror=null;this.src='${fallbackImg}';"
-                                    alt="${displayName}" 
-                                    class="w-full h-full object-cover">
-                                <span class="absolute top-2 left-2 bg-white/95 backdrop-blur-xs text-slate-700 border border-slate-200/80 text-[10px] font-bold px-2 py-0.5 rounded-lg">
-                                    ${prod.categoria}
-                                </span>
-                            </div>
+      document.getElementById('productCountBadge').textContent = `${visibleProducts.length} productos`;
 
-                            <div class="p-3 pb-1.5">
-                                <h3 class="font-bold text-[#0F172A] text-xs sm:text-sm leading-snug line-clamp-2">${displayName}</h3>
-                            </div>
-                        </div>
+      if (!visibleProducts.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200/70">
+          <p class="text-sm font-bold text-slate-700">No se encontraron productos</p>
+          <p class="text-xs text-slate-400 mt-1">Prueba con otro filtro o búsqueda</p>
+        </div>`;
+        return;
+      }
 
-                        <!-- Precio del Pack + Pastilla Verde Unitaria + Botón Agregar desde 1 -->
-                        <div class="px-3 pb-3 pt-1 space-y-2">
-                            <div class="space-y-1">
-                                <p class="text-lg sm:text-xl font-extrabold text-[#0F172A] tracking-tight leading-none">S/ ${packPrice.toFixed(2)}</p>
-                                <span class="inline-flex items-center bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[11px] font-bold px-2 py-0.5 rounded-lg">
-                                    ${unitCostBadge}
-                                </span>
-                            </div>
+      grid.innerHTML = visibleProducts.map(p => {
+        const qty = cart[p.id] || 0;
+        const presentationLabel = p.unitsCount > 1 ? `(${p.unitType} x${p.unitsCount})` : `(${p.unitType})`;
+        const unitLabel = p.unitsCount > 1 ? `Sale a ${formatMoney(p.unitPrice)} c/u` : `Precio por unidad`;
 
-                            ${packQty === 0 ? `
-                                <button onclick="changePackQty('${prod.id}', 1)" class="w-full bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1 transition shadow-xs">
-                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                    <span>Agregar</span>
-                                </button>
-                            ` : `
-                                <div class="flex items-center justify-between bg-brand-50 border border-brand-200 rounded-xl p-0.5">
-                                    <button onclick="changePackQty('${prod.id}', -1)" class="w-8 h-7 flex items-center justify-center bg-white text-[#0F172A] rounded-lg font-bold active:scale-90 transition shadow-2xs">
-                                        <i data-lucide="minus" class="w-3.5 h-3.5"></i>
-                                    </button>
-                                    <span class="font-extrabold text-xs sm:text-sm text-brand-700">${packQty}</span>
-                                    <button onclick="changePackQty('${prod.id}', 1)" class="w-8 h-7 flex items-center justify-center bg-brand-600 text-white rounded-lg font-bold active:scale-90 transition shadow-2xs">
-                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                    </button>
-                                </div>
-                            `}
-                        </div>
-                    </div>
-                `;
-            }).join('');
+        return `
+        <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-2xs flex gap-3 items-center justify-between transition hover:border-blue-200">
+          <img src="${p.image}" alt="${p.name}" class="w-20 h-20 rounded-xl object-cover bg-slate-100 shrink-0 border border-slate-100" />
+          <div class="flex-1 min-w-0">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md mb-1">${p.category}</span>
+            <h3 class="text-sm font-bold text-slate-900 leading-snug line-clamp-2">${p.name} <span class="text-slate-500 font-semibold">${presentationLabel}</span></h3>
+            <div class="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span class="text-base font-extrabold text-slate-900">${formatMoney(p.packPrice)}</span>
+              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">${unitLabel}</span>
+            </div>
+          </div>
 
-            lucide.createIcons();
-        };
+          <div class="shrink-0">
+            ${qty === 0 ? `
+              <button onclick="changeQty('${p.id}', 1)" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-extrabold px-3.5 py-2.5 rounded-xl shadow-xs transition">
+                + Agregar
+              </button>
+            ` : `
+              <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
+                <button onclick="changeQty('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-slate-700 font-extrabold text-sm shadow-2xs flex items-center justify-center">-</button>
+                <span class="w-7 text-center text-xs font-extrabold text-slate-900">${qty}</span>
+                <button onclick="changeQty('${p.id}', 1)" class="w-7 h-7 rounded-lg bg-blue-600 text-white font-extrabold text-sm shadow-2xs flex items-center justify-center">+</button>
+              </div>
+            `}
+          </div>
+        </div>`;
+      }).join('');
+    }
 
-        // ==========================================
-        // LÓGICA DE CARRITO DESDE 1 (POR PRESENTACIÓN/PACK)
-        // ==========================================
-        window.changePackQty = function(productId, delta) {
-            const current = cart[productId] || 0;
-            const next = current + delta;
+    function changeQty(productId, delta) {
+      const current = cart[productId] || 0;
+      const next = current + delta;
+      if (next <= 0) delete cart[productId];
+      else cart[productId] = next;
+      renderCatalog();
+      updateFloatingCart();
+      if (!document.getElementById('cartModal').classList.contains('hidden')) renderCartModal();
+    }
 
-            if (next <= 0) {
-                delete cart[productId];
-            } else {
-                cart[productId] = next;
-            }
+    function getCartSummary() {
+      let totalPacks = 0;
+      let totalAmount = 0;
+      const items = [];
+      for (const [id, qty] of Object.entries(cart)) {
+        const prod = state.products.find(p => p.id === id);
+        if (!prod) continue;
+        const subtotal = prod.packPrice * qty;
+        totalPacks += qty;
+        totalAmount += subtotal;
+        items.push({ prod, qty, subtotal });
+      }
+      return { items, totalPacks, totalAmount };
+    }
 
-            renderCatalog();
-            updateCartUI();
-            if (!document.getElementById('checkout-modal').classList.contains('hidden')) {
-                renderCheckoutItems();
-            }
-        };
+    function updateFloatingCart() {
+      const { totalPacks, totalAmount } = getCartSummary();
+      const bar = document.getElementById('floatingCartBar');
+      if (totalPacks === 0) bar.classList.add('hidden');
+      else {
+        bar.classList.remove('hidden');
+        document.getElementById('cartTotalItems').textContent = totalPacks;
+        document.getElementById('cartTotalAmount').textContent = formatMoney(totalAmount);
+      }
+    }
 
-        function getCartSummary() {
-            let totalProducts = 0;
-            let totalPacks = 0;
-            let totalAmount = 0;
-            const items = [];
+    function openCartModal() {
+      renderCartModal();
+      document.getElementById('cartModal').classList.remove('hidden');
+    }
 
-            for (const [prodId, qty] of Object.entries(cart)) {
-                const prod = products.find(p => p.id === prodId && p.activo !== false);
-                if (prod && qty > 0) {
-                    const packPrice = calculatePackTotal(prod);
-                    const subtotal = Math.round(qty * packPrice * 100) / 100;
-                    totalProducts += 1;
-                    totalPacks += qty;
-                    totalAmount = Math.round((totalAmount + subtotal) * 100) / 100;
-                    items.push({
-                        id: prod.id,
-                        nombre: formatDisplayName(prod),
-                        tipoUnidad: prod.tipoUnidad || 'Pack',
-                        packPrice: packPrice,
-                        precioUnitario: Number(prod.precioUnitario),
-                        qty: qty,
-                        subtotal: subtotal
-                    });
-                }
-            }
-            return { items, totalProducts, totalPacks, totalAmount };
+    function closeCartModal() {
+      document.getElementById('cartModal').classList.add('hidden');
+    }
+
+    function renderCartModal() {
+      const { items, totalAmount } = getCartSummary();
+      const list = document.getElementById('cartItemsList');
+      document.getElementById('modalCartTotal').textContent = formatMoney(totalAmount);
+      if (!items.length) { closeCartModal(); return; }
+      list.innerHTML = items.map(({ prod, qty, subtotal }) => {
+        const pres = prod.unitsCount > 1 ? `${prod.unitType} x${prod.unitsCount}` : prod.unitType;
+        return `
+        <div class="flex items-center justify-between gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-extrabold text-slate-900 truncate">${prod.name}</p>
+            <p class="text-[11px] text-slate-500 font-medium">${pres} · ${formatMoney(prod.packPrice)} c/u</p>
+            <p class="text-xs font-extrabold text-blue-600 mt-0.5">${formatMoney(subtotal)}</p>
+          </div>
+          <div class="flex items-center bg-white rounded-xl p-1 border border-slate-200 shrink-0">
+            <button onclick="changeQty('${prod.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-sm">-</button>
+            <span class="w-7 text-center text-xs font-extrabold text-slate-900">${qty}</span>
+            <button onclick="changeQty('${prod.id}', 1)" class="w-7 h-7 rounded-lg bg-blue-600 text-white font-extrabold text-sm">+</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function clearCart() {
+      cart = {};
+      updateFloatingCart();
+      renderCatalog();
+      closeCartModal();
+    }
+
+    function buildOrderMessage() {
+      const { items, totalAmount } = getCartSummary();
+      const lines = items.map(({ prod, qty, subtotal }) => {
+        const pres = prod.unitsCount > 1 ? `${prod.unitType} x${prod.unitsCount}` : prod.unitType;
+        return `• ${qty}x ${prod.name} (${pres}) — *${formatMoney(subtotal)}*`;
+      });
+      return `${state.settings.msgHeader}\n\n${lines.join('\n')}\n\n*TOTAL ESTIMADO: ${formatMoney(totalAmount)}*\n\n${state.settings.msgFooter}`;
+    }
+
+    function recordOrder(channel) {
+      const { items, totalAmount } = getCartSummary();
+      if (!items.length) return;
+      const orderObj = {
+        id: 'ORD-' + Date.now().toString().slice(-5),
+        date: new Date().toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' }),
+        channel,
+        total: totalAmount,
+        items: items.map(({ prod, qty, subtotal }) => ({
+          name: prod.name,
+          pres: prod.unitsCount > 1 ? `${prod.unitType} x${prod.unitsCount}` : prod.unitType,
+          qty,
+          subtotal
+        }))
+      };
+      state.orders.unshift(orderObj);
+      saveLocalState();
+      pushOrderToCloud(orderObj);
+    }
+
+    function normalizePeruvianPhone(raw) {
+      const digits = (raw || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.length === 9 && digits.startsWith('9')) return '51' + digits;
+      return digits;
+    }
+
+    function sendOrderWhatsApp(slot) {
+      const rawPhone = slot === 1 ? state.settings.wa1 : state.settings.wa2;
+      const phone = normalizePeruvianPhone(rawPhone);
+      if (!phone) {
+        showToast(`Configura el número de WhatsApp ${slot} en Admin`);
+        return;
+      }
+      const text = buildOrderMessage();
+      recordOrder(`WhatsApp ${slot}`);
+      const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    function copyOrderText() {
+      const text = buildOrderMessage();
+      navigator.clipboard.writeText(text).then(() => {
+        recordOrder('Copiado');
+        showToast('✅ Lista copiada al portapapeles');
+      }).catch(() => {
+        showToast('No se pudo copiar automáticamente');
+      });
+    }
+
+    // ADMIN
+    function openAdminModal() {
+      document.getElementById('pinInput').value = state.settings.pin || '1234';
+      document.getElementById('pinError').classList.add('hidden');
+      document.getElementById('adminPinModal').classList.remove('hidden');
+    }
+
+    function closeAdminPinModal() {
+      document.getElementById('adminPinModal').classList.add('hidden');
+    }
+
+    function verifyAdminPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (val === (state.settings.pin || '1234')) {
+        closeAdminPinModal();
+        openAdminPanel();
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    }
+
+    function openAdminPanel() {
+      loadSettingsForm();
+      renderAdminProducts();
+      renderAdminOrders();
+      renderAdminTemplates();
+      switchAdminTab('products');
+      document.getElementById('adminPanelModal').classList.remove('hidden');
+      updateSyncIndicators(getActiveScriptUrl() ? 'connected' : 'local');
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('adminPanelModal').classList.add('hidden');
+      applyHeaderInfo();
+      renderCategories();
+      renderCatalog();
+    }
+
+    function switchAdminTab(tab) {
+      ['products', 'orders', 'templates', 'settings'].forEach(t => {
+        document.getElementById(`adminTab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (t === tab) {
+          btn.classList.add('border-blue-600', 'text-blue-600', 'font-extrabold');
+          btn.classList.remove('border-transparent', 'text-slate-500', 'font-bold');
+        } else {
+          btn.classList.remove('border-blue-600', 'text-blue-600', 'font-extrabold');
+          btn.classList.add('border-transparent', 'text-slate-500', 'font-bold');
         }
+      });
+    }
 
-        function updateCartUI() {
-            const { totalProducts, totalPacks, totalAmount } = getCartSummary();
-            const bar = document.getElementById('floating-cart-bar');
-            
-            if (totalProducts === 0 || !document.getElementById('admin-view').classList.contains('hidden')) {
-                bar.classList.add('hidden');
-            } else {
-                bar.classList.remove('hidden');
-                document.getElementById('cart-badge-count').textContent = totalPacks;
-                document.getElementById('cart-bar-units-label').textContent = `${totalPacks} ${totalPacks === 1 ? 'ítem' : 'ítems'} en tu lista`;
-                document.getElementById('cart-bar-total').textContent = `S/ ${totalAmount.toFixed(2)}`;
-            }
+    function populateFormSelects() {
+      const catSel = document.getElementById('prodCategory');
+      catSel.innerHTML = state.categories.filter(c => c !== 'Todos').map(c => `<option value="${c}">${c}</option>`).join('');
+      const unitSel = document.getElementById('prodUnitType');
+      unitSel.innerHTML = state.unitTypes.map(u => `<option value="${u}">${u}</option>`).join('');
+    }
+
+    function openProductForm(productId = null) {
+      populateFormSelects();
+      const card = document.getElementById('productFormCard');
+      card.classList.remove('hidden');
+      if (productId) {
+        const p = state.products.find(x => x.id === productId);
+        document.getElementById('productFormTitle').textContent = 'Editar Producto';
+        document.getElementById('editProdId').value = p.id;
+        document.getElementById('prodName').value = p.name;
+        document.getElementById('prodCategory').value = p.category;
+        document.getElementById('prodUnitType').value = p.unitType;
+        document.getElementById('prodUnitsCount').value = p.unitsCount;
+        document.getElementById('prodUnitPrice').value = p.unitPrice;
+        document.getElementById('prodImageUrl').value = p.image.startsWith('data:') ? '' : p.image;
+      } else {
+        document.getElementById('productFormTitle').textContent = 'Nuevo Producto';
+        document.getElementById('editProdId').value = '';
+        document.getElementById('prodName').value = '';
+        document.getElementById('prodUnitsCount').value = 6;
+        document.getElementById('prodUnitPrice').value = '';
+        document.getElementById('prodImageUrl').value = '';
+      }
+      updateFormPreview();
+    }
+
+    function closeProductForm() {
+      document.getElementById('productFormCard').classList.add('hidden');
+    }
+
+    function updateFormPreview() {
+      const count = parseInt(document.getElementById('prodUnitsCount').value) || 1;
+      const unitPrice = parseFloat(document.getElementById('prodUnitPrice').value) || 0;
+      document.getElementById('formPackTotalPreview').textContent = formatMoney(count * unitPrice);
+    }
+
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 220;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          document.getElementById('prodImageUrl').value = canvas.toDataURL('image/jpeg', 0.72);
+          showToast('Foto optimizada lista para guardar');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProduct() {
+      const id = document.getElementById('editProdId').value;
+      const name = document.getElementById('prodName').value.trim();
+      const category = document.getElementById('prodCategory').value;
+      const unitType = document.getElementById('prodUnitType').value;
+      const unitsCount = Math.max(1, parseInt(document.getElementById('prodUnitsCount').value) || 1);
+      const unitPrice = parseFloat(document.getElementById('prodUnitPrice').value) || 0;
+      const packPrice = Number((unitsCount * unitPrice).toFixed(2));
+      const imgInput = document.getElementById('prodImageUrl').value.trim();
+
+      if (!name || unitPrice <= 0) {
+        showToast('Completa el nombre y el precio por unidad');
+        return;
+      }
+
+      if (id) {
+        const idx = state.products.findIndex(p => p.id === id);
+        if (idx !== -1) {
+          state.products[idx] = {
+            ...state.products[idx],
+            name, category, unitType, unitsCount, unitPrice, packPrice,
+            image: imgInput || state.products[idx].image
+          };
         }
-
-        window.openCheckoutModal = function() {
-            const { totalProducts } = getCartSummary();
-            if (totalProducts === 0) return;
-            renderCheckoutItems();
-            document.getElementById('checkout-modal').classList.remove('hidden');
-        };
-
-        function renderCheckoutItems() {
-            const { items, totalPacks, totalAmount } = getCartSummary();
-            const container = document.getElementById('checkout-items-list');
-            
-            if (items.length === 0) {
-                closeModal('checkout-modal');
-                return;
-            }
-
-            container.innerHTML = items.map(item => `
-                <div class="py-3 flex items-center justify-between gap-2">
-                    <div class="flex-1 min-w-0">
-                        <p class="font-bold text-[#0F172A] text-xs sm:text-sm truncate">${item.nombre}</p>
-                        <p class="text-[11px] text-slate-500">S/ ${item.packPrice.toFixed(2)} c/u · Sale a S/ ${item.precioUnitario.toFixed(2)} por unidad</p>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <div class="flex items-center bg-white border border-slate-200 rounded-lg">
-                            <button onclick="changePackQty('${item.id}', -1)" class="px-2 py-1 text-slate-700 font-bold hover:bg-slate-100 rounded-l-lg">-</button>
-                            <span class="px-2 text-xs font-extrabold text-brand-700">${item.qty}</span>
-                            <button onclick="changePackQty('${item.id}', 1)" class="px-2 py-1 text-brand-600 font-bold hover:bg-slate-100 rounded-r-lg">+</button>
-                        </div>
-                        <span class="font-extrabold text-[#0F172A] text-xs sm:text-sm w-16 text-right">S/ ${item.subtotal.toFixed(2)}</span>
-                    </div>
-                </div>
-            `).join('');
-
-            document.getElementById('checkout-total-units').textContent = `${totalPacks} ${totalPacks === 1 ? 'presentación' : 'presentaciones'} en total`;
-            document.getElementById('checkout-total-amount').textContent = `S/ ${totalAmount.toFixed(2)}`;
-        }
-
-        window.clearCartConfirm = function() {
-            showConfirmModal('¿Vaciar tu lista?', 'Se quitarán todos los productos seleccionados.', () => {
-                cart = {};
-                renderCatalog();
-                updateCartUI();
-                closeModal('checkout-modal');
-                showToast('Lista vaciada', 'info');
-            });
-        };
-
-        // Construir mensaje completo con cabecera editable + detalle + total + pie de campaña editable
-        function buildOrderWhatsAppMessage(customItems = null, customTotal = null) {
-            const summary = customItems ? { items: customItems, totalAmount: customTotal } : getCartSummary();
-            const headerText = (appSettings.msgHeader || DEFAULT_SETTINGS.msgHeader).trim();
-            const footerText = (appSettings.msgFooter || '').trim();
-
-            let msg = `${headerText}\n`;
-            msg += `────────────────────\n`;
-            summary.items.forEach(item => {
-                msg += `• *${item.qty}x* ${item.nombre} (S/ ${Number(item.packPrice).toFixed(2)}) = *S/ ${Number(item.subtotal).toFixed(2)}*\n`;
-            });
-            msg += `────────────────────\n`;
-            msg += `💰 *TOTAL ESTIMADO: S/ ${Number(summary.totalAmount).toFixed(2)}*`;
-
-            if (footerText) {
-                msg += `\n\n${footerText}`;
-            }
-            return msg;
-        }
-
-        // Normalizar número peruano (9 dígitos -> antepone 51)
-        function normalizeWhatsAppPhone(rawNumber) {
-            let digits = String(rawNumber || '').replace(/\D/g, '');
-            if (!digits) return '';
-            if (digits.length === 9 && digits.startsWith('9')) {
-                digits = '51' + digits;
-            }
-            return digits;
-        }
-
-        // Copiar al portapapeles de forma segura
-        async function copyTextSafe(text) {
-            try {
-                if (navigator.clipboard && window.isSecureContext) {
-                    await navigator.clipboard.writeText(text);
-                    return true;
-                }
-            } catch (err) {}
-            try {
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                textarea.style.position = 'fixed';
-                textarea.style.left = '-9999px';
-                textarea.style.top = '0';
-                document.body.appendChild(textarea);
-                textarea.focus();
-                textarea.select();
-                const ok = document.execCommand('copy');
-                document.body.removeChild(textarea);
-                return ok;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        function launchWhatsAppUrl(phoneDigits, messageText) {
-            const encoded = encodeURIComponent(messageText);
-            const url = phoneDigits
-                ? `https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encoded}`
-                : `https://api.whatsapp.com/send?text=${encoded}`;
-
-            const newWin = window.open(url, '_blank', 'noopener,noreferrer');
-            if (!newWin || newWin.closed || typeof newWin.closed === 'undefined') {
-                window.location.href = url;
-            }
-        }
-
-        function recordOrderInHistory(channelLabel, items, totalAmount) {
-            const newOrder = {
-                id: 'ord-' + Date.now(),
-                channel: channelLabel,
-                items: items,
-                total: totalAmount,
-                status: 'Pendiente',
-                createdAt: Date.now()
-            };
-            orders.unshift(newOrder);
-            saveState();
-            renderAdminOrders();
-        }
-
-        window.sendDirectWhatsApp = function(channelNumber) {
-            const { items, totalAmount } = getCartSummary();
-            if (items.length === 0) return;
-
-            const rawPhone = channelNumber === 1 ? appSettings.wa1 : appSettings.wa2;
-            const cleanPhone = normalizeWhatsAppPhone(rawPhone);
-
-            if (!cleanPhone || cleanPhone.length < 11) {
-                showToast(`Configura primero el número de WhatsApp ${channelNumber} en Admin > Configuración`, 'error');
-                return;
-            }
-
-            const channelLabel = channelNumber === 1 ? 'WhatsApp 1' : 'WhatsApp 2';
-            const msg = buildOrderWhatsAppMessage();
-
-            recordOrderInHistory(channelLabel, items, totalAmount);
-            showToast(`Abriendo ${channelLabel}...`, 'success');
-            launchWhatsAppUrl(cleanPhone, msg);
-        };
-
-        window.copyOrderListToClipboard = async function() {
-            const { items, totalAmount } = getCartSummary();
-            if (items.length === 0) return;
-
-            const msg = buildOrderWhatsAppMessage();
-            const copied = await copyTextSafe(msg);
-
-            if (copied) {
-                recordOrderInHistory('Copiado al portapapeles', items, totalAmount);
-                showToast('¡Lista copiada al portapapeles!', 'success');
-            } else {
-                showToast('No se pudo copiar el texto', 'error');
-            }
-        };
-
-        // ==========================================
-        // PANEL DE ADMINISTRACIÓN COMPARTIDO
-        // ==========================================
-        window.openAdminGate = function() {
-            if (isAdminAuthenticated) {
-                enterAdminView();
-            } else {
-                const currentPin = appSettings.adminPin || '1234';
-                document.getElementById('pin-hint-display').textContent = currentPin;
-                document.getElementById('pin-input').value = currentPin;
-                document.getElementById('admin-pin-modal').classList.remove('hidden');
-            }
-        };
-
-        window.verifyAdminPin = function() {
-            const entered = document.getElementById('pin-input').value.trim();
-            if (entered === String(appSettings.adminPin)) {
-                isAdminAuthenticated = true;
-                closeModal('admin-pin-modal');
-                enterAdminView();
-                showToast('Acceso concedido al Panel Admin', 'success');
-            } else {
-                showToast('PIN incorrecto', 'error');
-            }
-        };
-
-        function enterAdminView() {
-            document.getElementById('client-view').classList.add('hidden');
-            document.getElementById('client-filters-bar').classList.add('hidden');
-            document.getElementById('floating-cart-bar').classList.add('hidden');
-            document.getElementById('admin-view').classList.remove('hidden');
-            switchAdminTab('orders');
-            renderAdminProducts();
-            renderAdminOrders();
-            renderAdminMessages();
-            updateMessagePreviewBox();
-        }
-
-        window.exitAdminView = function() {
-            document.getElementById('admin-view').classList.add('hidden');
-            document.getElementById('client-view').classList.remove('hidden');
-            document.getElementById('client-filters-bar').classList.remove('hidden');
-            renderCategoryPills();
-            renderCatalog();
-            updateCartUI();
-        };
-
-        window.switchAdminTab = function(tabName) {
-            ['orders', 'products', 'messages', 'settings'].forEach(t => {
-                document.getElementById(`admin-tab-${t}`).classList.add('hidden');
-                const btn = document.getElementById(`tab-btn-${t}`);
-                btn.classList.remove('bg-white', 'text-[#0F172A]', 'shadow-xs');
-                btn.classList.add('text-slate-600');
-            });
-
-            document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-            activeBtn.classList.add('bg-white', 'text-[#0F172A]', 'shadow-xs');
-            activeBtn.classList.remove('text-slate-600');
-        };
-
-        // PESTAÑA 1: HISTORIAL DE PEDIDOS
-        function renderAdminOrders() {
-            const list = document.getElementById('admin-orders-list');
-            const badge = document.getElementById('pending-orders-badge');
-            const countSpan = document.getElementById('admin-orders-count');
-
-            if (countSpan) countSpan.textContent = orders.length;
-
-            const pendingCount = orders.filter(o => o.status === 'Pendiente').length;
-            if (pendingCount > 0) {
-                badge.textContent = pendingCount;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
-
-            if (orders.length === 0) {
-                list.innerHTML = `
-                    <div class="bg-white rounded-2xl border border-slate-200/80 p-8 text-center">
-                        <i data-lucide="inbox" class="w-9 h-9 text-slate-300 mx-auto mb-2"></i>
-                        <p class="font-bold text-[#0F172A] text-sm">Aún no hay pedidos registrados</p>
-                        <p class="text-xs text-slate-500 mt-1">Cuando se pulse "Enviar por WhatsApp 1", "WhatsApp 2" o "Copiar lista", el pedido aparecerá aquí.</p>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            list.innerHTML = orders.map(order => {
-                const dateStr = order.createdAt ? new Date(order.createdAt).toLocaleString('es-PE', { 
-                    day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' 
-                }) : '';
-                const isDone = order.status === 'Entregado';
-
-                return `
-                    <div class="bg-white rounded-2xl border ${isDone ? 'border-slate-200/80 opacity-85' : 'border-brand-200'} p-4 space-y-3 shadow-2xs">
-                        <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5">
-                            <div class="space-y-1">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#0F172A] text-white">
-                                        ${order.channel || 'WhatsApp 1'}
-                                    </span>
-                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                                        ${order.status || 'Pendiente'}
-                                    </span>
-                                </div>
-                                <p class="text-xs text-slate-500 flex items-center gap-1">
-                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                                    <span>${dateStr}</span>
-                                </p>
-                            </div>
-                            <div class="text-right shrink-0">
-                                <span class="text-[10px] uppercase font-bold text-slate-400 block">Total Pedido</span>
-                                <span class="text-base sm:text-lg font-extrabold text-brand-700">S/ ${Number(order.total).toFixed(2)}</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-[#F4F6F9] rounded-xl border border-slate-100 p-3 text-xs space-y-1.5">
-                            ${(order.items || []).map(i => `
-                                <div class="flex justify-between text-slate-700">
-                                    <span><strong class="text-[#0F172A]">${i.qty}x</strong> ${i.nombre}</span>
-                                    <span class="font-bold text-[#0F172A]">S/ ${Number(i.subtotal).toFixed(2)}</span>
-                                </div>
-                            `).join('')}
-                        </div>
-
-                        <div class="flex items-center justify-between gap-2 pt-0.5">
-                            <button onclick="toggleOrderStatus('${order.id}')" class="text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 ${
-                                isDone 
-                                ? 'bg-slate-100 text-slate-700 hover:bg-slate-200' 
-                                : 'bg-brand-600 text-white hover:bg-brand-700'
-                            }">
-                                <i data-lucide="${isDone ? 'rotate-ccw' : 'check-circle-2'}" class="w-3.5 h-3.5"></i>
-                                <span>${isDone ? 'Marcar como Pendiente' : 'Marcar como Entregado'}</span>
-                            </button>
-
-                            <button onclick="deleteOrder('${order.id}')" class="text-xs text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-xl font-bold transition">
-                                Eliminar
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        window.toggleOrderStatus = function(orderId) {
-            const idx = orders.findIndex(o => o.id === orderId);
-            if (idx > -1) {
-                orders[idx].status = orders[idx].status === 'Entregado' ? 'Pendiente' : 'Entregado';
-                saveState();
-                renderAdminOrders();
-                showToast(`Pedido marcado como ${orders[idx].status}`, 'success');
-            }
-        };
-
-        window.deleteOrder = function(orderId) {
-            showConfirmModal('¿Eliminar pedido?', 'Se borrará este registro del historial.', () => {
-                orders = orders.filter(o => o.id !== orderId);
-                saveState();
-                renderAdminOrders();
-                showToast('Pedido eliminado', 'info');
-            });
-        };
-
-        // PESTAÑA 2: GESTIÓN DE PRODUCTOS CON INTERRUPTOR RÁPIDO PARA PAUSAR/ENCENDER
-        function renderAdminProducts() {
-            const list = document.getElementById('admin-products-list');
-            const catBadges = document.getElementById('admin-categories-badges');
-            document.getElementById('admin-product-count').textContent = products.length;
-
-            if (catBadges) {
-                catBadges.innerHTML = categories.map(cat => `
-                    <span class="inline-flex items-center gap-1 bg-[#F4F6F9] border border-slate-200 text-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-lg">
-                        <span>${cat}</span>
-                    </span>
-                `).join('');
-            }
-
-            list.innerHTML = products.map(prod => {
-                const isAvailable = prod.activo !== false;
-                const packTotal = calculatePackTotal(prod);
-                const displayName = formatDisplayName(prod);
-                const unitCostBadge = formatUnitCostBadge(prod);
-
-                return `
-                    <div class="bg-white rounded-2xl border ${isAvailable ? 'border-slate-200/80' : 'border-slate-200 bg-slate-50/70'} p-3 flex items-center gap-3 shadow-2xs transition">
-                        <img src="${prod.imagen}" class="w-16 h-16 rounded-xl object-cover bg-[#F4F6F9] border border-slate-100 shrink-0 ${!isAvailable ? 'grayscale opacity-50' : ''}">
-                        
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${prod.categoria}</span>
-                                ${!isAvailable ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">Pausado</span>' : ''}
-                            </div>
-                            <h4 class="font-bold ${isAvailable ? 'text-[#0F172A]' : 'text-slate-400'} text-xs sm:text-sm truncate mt-1">${displayName}</h4>
-                            <p class="text-xs font-extrabold ${isAvailable ? 'text-[#0F172A]' : 'text-slate-400'}">S/ ${packTotal.toFixed(2)}</p>
-                            <p class="text-[11px] font-bold ${isAvailable ? 'text-emerald-700' : 'text-slate-400'} truncate">${unitCostBadge}</p>
-                        </div>
-
-                        <!-- Interruptor Rápido Apagar/Encender + Editar + Eliminar -->
-                        <div class="flex flex-col items-end gap-2 shrink-0">
-                            <label title="${isAvailable ? 'Apagar temporalmente' : 'Activar en catálogo'}" class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" ${isAvailable ? 'checked' : ''} onchange="toggleProductVisibility('${prod.id}')" class="sr-only peer">
-                                <div class="w-10 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
-                            </label>
-
-                            <div class="flex items-center gap-1">
-                                <button onclick="openProductFormModal('${prod.id}')" title="Editar" class="p-1.5 bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-600 rounded-lg transition">
-                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                                </button>
-                                <button onclick="confirmDeleteProduct('${prod.id}', '${displayName.replace(/'/g, "\\'")}')" title="Eliminar" class="p-1.5 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 rounded-lg transition">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        // Apagar o encender producto al instante sin eliminar
-        window.toggleProductVisibility = function(productId) {
-            const idx = products.findIndex(p => p.id === productId);
-            if (idx === -1) return;
-            const nextState = !(products[idx].activo !== false);
-            products[idx].activo = nextState;
-
-            if (!nextState && cart[productId]) {
-                delete cart[productId];
-            }
-
-            saveState();
-            renderAdminProducts();
-            renderCatalog();
-            updateCartUI();
-            showToast(nextState ? 'Producto activado en catálogo' : 'Producto pausado temporalmente', nextState ? 'success' : 'info');
-        };
-
-        function populateCategorySelect(selectedCat = null) {
-            const select = document.getElementById('prod-category');
-            select.innerHTML = categories.map(cat => `
-                <option value="${cat}" ${selectedCat === cat ? 'selected' : ''}>${cat}</option>
-            `).join('');
-        }
-
-        function populateUnitTypeSelect(selectedType = null) {
-            const select = document.getElementById('prod-unit-type');
-            select.innerHTML = unitTypes.map(t => `
-                <option value="${t}" ${selectedType === t ? 'selected' : ''}>${t}</option>
-            `).join('');
-        }
-
-        window.openNewCategoryModal = function() {
-            document.getElementById('new-category-input').value = '';
-            document.getElementById('new-category-modal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('new-category-input').focus(), 100);
-        };
-
-        window.confirmAddNewCategory = function() {
-            const raw = document.getElementById('new-category-input').value.trim();
-            if (!raw) {
-                showToast('Escribe el nombre de la categoría', 'error');
-                return;
-            }
-            const formatted = raw.charAt(0).toUpperCase() + raw.slice(1);
-            if (!categories.some(c => c.toLowerCase() === formatted.toLowerCase())) {
-                categories.push(formatted);
-                saveState();
-            }
-            populateCategorySelect(formatted);
-            renderCategoryPills();
-            renderAdminProducts();
-            closeModal('new-category-modal');
-            showToast(`Categoría "${formatted}" agregada`, 'success');
-        };
-
-        window.openNewUnitTypeModal = function() {
-            document.getElementById('new-unit-type-input').value = '';
-            document.getElementById('new-unit-type-modal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('new-unit-type-input').focus(), 100);
-        };
-
-        window.confirmAddNewUnitType = function() {
-            const raw = document.getElementById('new-unit-type-input').value.trim();
-            if (!raw) {
-                showToast('Escribe el nombre de la presentación', 'error');
-                return;
-            }
-            const formatted = raw.charAt(0).toUpperCase() + raw.slice(1);
-            if (!unitTypes.some(u => u.toLowerCase() === formatted.toLowerCase())) {
-                unitTypes.push(formatted);
-                saveState();
-            }
-            populateUnitTypeSelect(formatted);
-            updatePackPreviewInForm();
-            closeModal('new-unit-type-modal');
-            showToast(`Tipo "${formatted}" agregado`, 'success');
-        };
-
-        window.updatePackPreviewInForm = function() {
-            const baseName = document.getElementById('prod-name').value.trim() || 'Producto';
-            const unitType = document.getElementById('prod-unit-type').value || 'Pack';
-            const packQty = parseInt(document.getElementById('prod-pack-qty').value) || 1;
-            const unitPrice = parseFloat(document.getElementById('prod-unit-price').value) || 0;
-            const packTotal = Math.round(unitPrice * packQty * 100) / 100;
-
-            const displayTitle = packQty > 1 ? `${baseName} (${unitType} x${packQty})` : `${baseName} (${unitType})`;
-            const isPapel = baseName.toLowerCase().includes('papel');
-
-            document.getElementById('form-pack-total-preview').textContent = `S/ ${packTotal.toFixed(2)}`;
-            document.getElementById('form-display-name-preview').textContent = displayTitle;
-            document.getElementById('form-unit-badge-preview').textContent = `Sale a S/ ${unitPrice.toFixed(2)} ${isPapel ? 'c/rollo' : 'c/u'}`;
-        };
-
-        window.openProductFormModal = function(productId = null) {
-            const form = document.getElementById('product-form');
-            form.reset();
-            document.getElementById('prod-id').value = '';
-            document.getElementById('prod-pack-qty').value = 6;
-            document.getElementById('prod-available').checked = true;
-            document.getElementById('prod-image-preview').src = createProductArtSvg('gloria');
-            populateCategorySelect(categories[0]);
-            populateUnitTypeSelect(unitTypes[0]);
-
-            if (productId) {
-                const prod = products.find(p => p.id === productId);
-                if (prod) {
-                    document.getElementById('product-modal-title').textContent = 'Editar Producto';
-                    document.getElementById('prod-id').value = prod.id;
-                    document.getElementById('prod-name').value = prod.nombre;
-                    populateUnitTypeSelect(prod.tipoUnidad || 'Pack');
-                    populateCategorySelect(prod.categoria);
-                    document.getElementById('prod-pack-qty').value = prod.unidadesPorPack || 1;
-                    document.getElementById('prod-unit-price').value = Number(prod.precioUnitario).toFixed(2);
-                    document.getElementById('prod-image-url').value = prod.imagen || '';
-                    document.getElementById('prod-image-preview').src = prod.imagen || createProductArtSvg('gloria');
-                    document.getElementById('prod-available').checked = prod.activo !== false;
-                }
-            } else {
-                document.getElementById('product-modal-title').textContent = 'Nuevo Producto';
-            }
-
-            updatePackPreviewInForm();
-            document.getElementById('product-form-modal').classList.remove('hidden');
-        };
-
-        window.handleImageUpload = function(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const maxDim = 480;
-                    let width = img.width;
-                    let height = img.height;
-
-                    if (width > height && width > maxDim) {
-                        height *= maxDim / width;
-                        width = maxDim;
-                    } else if (height > maxDim) {
-                        width *= maxDim / height;
-                        height = maxDim;
-                    }
-
-                    canvas.width = width;
-                    canvas.height = height;
-                    canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
-                    document.getElementById('prod-image-url').value = compressedDataUrl;
-                    document.getElementById('prod-image-preview').src = compressedDataUrl;
-                    showToast('Foto cargada correctamente', 'success');
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        };
-
-        window.updatePreviewFromUrl = function(url) {
-            if (url.trim()) {
-                document.getElementById('prod-image-preview').src = url.trim();
-            }
-        };
-
-        window.saveProduct = function(event) {
-            event.preventDefault();
-            const id = document.getElementById('prod-id').value;
-            const nombre = document.getElementById('prod-name').value.trim();
-            const tipoUnidad = document.getElementById('prod-unit-type').value;
-            const categoria = document.getElementById('prod-category').value;
-            const unidadesPorPack = parseInt(document.getElementById('prod-pack-qty').value) || 1;
-            const precioUnitario = parseFloat(document.getElementById('prod-unit-price').value);
-            const imagen = document.getElementById('prod-image-url').value.trim() || createProductArtSvg('gloria');
-            const activo = document.getElementById('prod-available').checked;
-
-            const productData = {
-                nombre,
-                tipoUnidad,
-                categoria,
-                unidadesPorPack,
-                precioUnitario,
-                imagen,
-                activo
-            };
-
-            if (id) {
-                const idx = products.findIndex(p => p.id === id);
-                if (idx > -1) products[idx] = { ...products[idx], ...productData };
-                showToast('Producto actualizado', 'success');
-            } else {
-                products.push({
-                    id: 'prod-' + Date.now(),
-                    ...productData
-                });
-                showToast('Nuevo producto agregado', 'success');
-            }
-
-            saveState();
-            renderCategoryPills();
-            renderCatalog();
-            renderAdminProducts();
-            closeModal('product-form-modal');
-        };
-
-        window.confirmDeleteProduct = function(id, name) {
-            showConfirmModal('¿Eliminar producto?', `Se quitará "${name}" del catálogo.`, () => {
-                products = products.filter(p => p.id !== id);
-                delete cart[id];
-                saveState();
-                renderCatalog();
-                renderAdminProducts();
-                updateCartUI();
-                showToast('Producto eliminado', 'info');
-            });
-        };
-
-        // PESTAÑA 3: PLANTILLAS DE MENSAJES WHATSAPP
-        function renderAdminMessages() {
-            const list = document.getElementById('admin-messages-list');
-            const countEl = document.getElementById('admin-messages-count');
-            if (!list) return;
-            if (countEl) countEl.textContent = messageTemplates.length;
-
-            if (messageTemplates.length === 0) {
-                list.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl border border-slate-200/80 p-8 text-center">
-                        <i data-lucide="message-square-plus" class="w-9 h-9 text-slate-300 mx-auto mb-2"></i>
-                        <p class="font-bold text-[#0F172A] text-sm">No tienes mensajes guardados</p>
-                        <p class="text-xs text-slate-500 mt-1">Crea mensajes rápidos para confirmar órdenes y avisar entregas.</p>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            list.innerHTML = messageTemplates.map(tpl => `
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col justify-between gap-3 shadow-2xs">
-                    <div class="space-y-2">
-                        <div class="flex items-start justify-between gap-2">
-                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0F172A] bg-brand-50 border border-brand-200/80 px-2.5 py-1 rounded-lg">
-                                <i data-lucide="message-square-text" class="w-3.5 h-3.5 text-brand-600"></i>
-                                <span>${tpl.title}</span>
-                            </span>
-                            <div class="flex items-center gap-1 shrink-0">
-                                <button onclick="openTemplateFormModal('${tpl.id}')" title="Editar" class="p-1.5 bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 rounded-lg transition">
-                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                                </button>
-                                <button onclick="confirmDeleteTemplate('${tpl.id}', '${tpl.title.replace(/'/g, "\\'")}')" title="Eliminar" class="p-1.5 bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 rounded-lg transition">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <p class="text-xs text-slate-700 bg-[#F4F6F9] border border-slate-100 rounded-xl p-3 leading-relaxed whitespace-pre-line">${tpl.body}</p>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2 pt-1">
-                        <button onclick="copyTemplateText('${tpl.id}')" class="py-2 px-3 bg-[#F4F6F9] hover:bg-slate-200/70 border border-slate-200 text-[#0F172A] font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
-                            <i data-lucide="copy" class="w-3.5 h-3.5 text-brand-600"></i>
-                            <span>Copiar</span>
-                        </button>
-                        <button onclick="sendTemplateWhatsApp('${tpl.id}')" class="py-2 px-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
-                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                            <span>WhatsApp</span>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-
-            lucide.createIcons();
-        }
-
-        window.copyTemplateText = async function(tplId) {
-            const tpl = messageTemplates.find(t => t.id === tplId);
-            if (!tpl) return;
-            const copied = await copyTextSafe(tpl.body);
-            if (copied) showToast('¡Mensaje copiado!', 'success');
-            else showToast('No se pudo copiar', 'error');
-        };
-
-        window.sendTemplateWhatsApp = function(tplId) {
-            const tpl = messageTemplates.find(t => t.id === tplId);
-            if (!tpl) return;
-            showToast('Abriendo WhatsApp...', 'info');
-            launchWhatsAppUrl('', tpl.body);
-        };
-
-        window.openTemplateFormModal = function(tplId = null) {
-            const form = document.getElementById('template-form');
-            form.reset();
-            document.getElementById('tpl-id').value = '';
-
-            if (tplId) {
-                const tpl = messageTemplates.find(t => t.id === tplId);
-                if (tpl) {
-                    document.getElementById('template-modal-title').textContent = 'Editar Mensaje Rápido';
-                    document.getElementById('tpl-id').value = tpl.id;
-                    document.getElementById('tpl-title').value = tpl.title;
-                    document.getElementById('tpl-body').value = tpl.body;
-                }
-            } else {
-                document.getElementById('template-modal-title').textContent = 'Nuevo Mensaje Rápido';
-            }
-            document.getElementById('template-form-modal').classList.remove('hidden');
-        };
-
-        window.saveMessageTemplate = function(event) {
-            event.preventDefault();
-            const id = document.getElementById('tpl-id').value;
-            const title = document.getElementById('tpl-title').value.trim();
-            const body = document.getElementById('tpl-body').value.trim();
-            if (!title || !body) return;
-
-            if (id) {
-                const idx = messageTemplates.findIndex(t => t.id === id);
-                if (idx > -1) messageTemplates[idx] = { ...messageTemplates[idx], title, body };
-                showToast('Mensaje actualizado', 'success');
-            } else {
-                messageTemplates.push({ id: 'tpl-' + Date.now(), title, body });
-                showToast('Nuevo mensaje creado', 'success');
-            }
-
-            saveState();
-            renderAdminMessages();
-            closeModal('template-form-modal');
-        };
-
-        window.confirmDeleteTemplate = function(id, title) {
-            showConfirmModal('¿Eliminar mensaje?', `Se borrará "${title}".`, () => {
-                messageTemplates = messageTemplates.filter(t => t.id !== id);
-                saveState();
-                renderAdminMessages();
-                showToast('Mensaje eliminado', 'info');
-            });
-        };
-
-        // PESTAÑA 4: CONFIGURACIÓN Y VISTA PREVIA DE CAMPAÑA
-        function updateSettingsUI() {
-            const storeName = appSettings.storeName || DEFAULT_SETTINGS.storeName;
-            const storeSubtitle = appSettings.storeSubtitle || DEFAULT_SETTINGS.storeSubtitle;
-
-            document.getElementById('header-store-name').textContent = storeName;
-            document.getElementById('header-store-subtitle').innerHTML = `
-                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block shrink-0"></span>
-                <span class="truncate">${storeSubtitle}</span>
-            `;
-            document.title = `${storeName} — Catálogo para Bodegas`;
-
-            document.getElementById('setting-store-name').value = storeName;
-            document.getElementById('setting-store-subtitle').value = storeSubtitle;
-            document.getElementById('setting-wa1').value = appSettings.wa1 || '';
-            document.getElementById('setting-wa2').value = appSettings.wa2 || '';
-            document.getElementById('setting-pin').value = appSettings.adminPin || '1234';
-            document.getElementById('setting-msg-header').value = appSettings.msgHeader || DEFAULT_SETTINGS.msgHeader;
-            document.getElementById('setting-msg-footer').value = appSettings.msgFooter || '';
-
-            updateMessagePreviewBox();
-        }
-
-        window.updateMessagePreviewBox = function() {
-            const headerVal = document.getElementById('setting-msg-header').value.trim();
-            const footerVal = document.getElementById('setting-msg-footer').value.trim();
-            const previewEl = document.getElementById('live-order-message-preview');
-            if (!previewEl) return;
-
-            let sample = `${headerVal}\n`;
-            sample += `────────────────────\n`;
-            sample += `• *1x* Leche Gloria Azul (Sixpack x6) (S/ 20.00) = *S/ 20.00*\n`;
-            sample += `• *2x* Fideo Don Victorio Spaghetti 950g (Pack x6) (S/ 28.20) = *S/ 56.40*\n`;
-            sample += `────────────────────\n`;
-            sample += `💰 *TOTAL ESTIMADO: S/ 76.40*`;
-            if (footerVal) sample += `\n\n${footerVal}`;
-
-            previewEl.textContent = sample;
-        };
-
-        window.saveSettings = function(event) {
-            event.preventDefault();
-            const rawWa1 = document.getElementById('setting-wa1').value.trim();
-            const rawWa2 = document.getElementById('setting-wa2').value.trim();
-
-            const normalizedWa1 = normalizeWhatsAppPhone(rawWa1);
-            const normalizedWa2 = rawWa2 ? normalizeWhatsAppPhone(rawWa2) : '';
-
-            if (!normalizedWa1 || normalizedWa1.length < 11) {
-                showToast('Ingresa un número válido de 9 dígitos para WhatsApp 1', 'error');
-                return;
-            }
-            if (rawWa2 && normalizedWa2.length < 11) {
-                showToast('El número de WhatsApp 2 debe tener 9 dígitos (o incluir 51)', 'error');
-                return;
-            }
-
-            appSettings = {
-                storeName: document.getElementById('setting-store-name').value.trim() || DEFAULT_SETTINGS.storeName,
-                storeSubtitle: document.getElementById('setting-store-subtitle').value.trim() || DEFAULT_SETTINGS.storeSubtitle,
-                wa1: normalizedWa1,
-                wa2: normalizedWa2,
-                adminPin: document.getElementById('setting-pin').value.trim() || '1234',
-                msgHeader: document.getElementById('setting-msg-header').value,
-                msgFooter: document.getElementById('setting-msg-footer').value
-            };
-
-            saveState();
-            updateSettingsUI();
-            showToast('¡Configuración guardada correctamente!', 'success');
-        };
-
-        window.confirmResetDefaults = function() {
-            showConfirmModal(
-                '¿Restaurar valores iniciales?',
-                'Se restablecerán los 8 productos iniciales, categorías, tipos de unidad y mensajes predeterminados.',
-                () => {
-                    localStorage.removeItem(STORAGE_KEYS.PRODUCTS);
-                    localStorage.removeItem(STORAGE_KEYS.CATEGORIES);
-                    localStorage.removeItem(STORAGE_KEYS.UNIT_TYPES);
-                    localStorage.removeItem(STORAGE_KEYS.TEMPLATES);
-                    localStorage.removeItem(STORAGE_KEYS.SETTINGS);
-                    cart = {};
-                    loadState();
-                    updateSettingsUI();
-                    renderCategoryPills();
-                    renderCatalog();
-                    renderAdminProducts();
-                    renderAdminMessages();
-                    updateCartUI();
-                    showToast('Valores iniciales restaurados', 'success');
-                }
-            );
-        };
-
-        // ==========================================
-        // UTILIDADES UI
-        // ==========================================
-        window.closeModal = function(modalId) {
-            document.getElementById(modalId).classList.add('hidden');
-        };
-
-        function showConfirmModal(title, message, onConfirm) {
-            document.getElementById('confirm-title').textContent = title;
-            document.getElementById('confirm-message').textContent = message;
-            const yesBtn = document.getElementById('confirm-yes-btn');
-            const newYesBtn = yesBtn.cloneNode(true);
-            yesBtn.parentNode.replaceChild(newYesBtn, yesBtn);
-            
-            newYesBtn.addEventListener('click', () => {
-                closeModal('custom-confirm-modal');
-                onConfirm();
-            });
-
-            document.getElementById('custom-confirm-modal').classList.remove('hidden');
-        }
-
-        window.showToast = function(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const styles = {
-                success: 'bg-[#0F172A] text-white border-brand-500',
-                error: 'bg-rose-600 text-white border-rose-300',
-                info: 'bg-slate-800 text-white border-slate-400'
-            };
-
-            toast.className = `${styles[type] || styles.info} border-l-4 px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between transition-all duration-300`;
-            toast.innerHTML = `<span>${message}</span>`;
-            
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.classList.add('opacity-0', '-translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 2600);
-        };
-
-        window.addEventListener('DOMContentLoaded', initApp);
-    </script>
+      } else {
+        state.products.unshift({
+          id: 'p_' + Date.now(),
+          name, category, unitType, unitsCount, unitPrice, packPrice,
+          active: true,
+          image: imgInput || makeProductSvg('#EFF6FF', '#2563EB', name.slice(0, 14).toUpperCase(), `x${unitsCount}`)
+        });
+      }
+
+      closeProductForm();
+      renderAdminProducts();
+      renderCatalog();
+      pushStateToCloud(true);
+    }
+
+    function toggleProductActive(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      p.active = !p.active;
+      renderAdminProducts();
+      renderCatalog();
+      pushStateToCloud(false);
+      showToast(p.active ? 'Producto activado' : 'Producto pausado');
+    }
+
+    function deleteProduct(id) {
+      if (!confirm('¿Eliminar este producto definitivamente?')) return;
+      state.products = state.products.filter(p => p.id !== id);
+      delete cart[id];
+      renderAdminProducts();
+      renderCatalog();
+      updateFloatingCart();
+      pushStateToCloud(true);
+    }
+
+    function renderAdminProducts() {
+      const list = document.getElementById('adminProductList');
+      list.innerHTML = state.products.map(p => {
+        const pres = p.unitsCount > 1 ? `${p.unitType} x${p.unitsCount}` : p.unitType;
+        return `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border ${p.active ? 'bg-white border-slate-200' : 'bg-slate-50 border-slate-200/60 opacity-65'}">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover bg-slate-100 shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-900 truncate">${p.name}</p>
+              <p class="text-[11px] text-slate-500">${p.category} · ${pres} · <strong>${formatMoney(p.packPrice)}</strong> (${formatMoney(p.unitPrice)} c/u)</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="toggleProductActive('${p.id}')" title="${p.active ? 'Pausar producto' : 'Activar producto'}"
+              class="w-11 h-6 rounded-full p-0.5 transition ${p.active ? 'bg-emerald-500' : 'bg-slate-300'} flex items-center">
+              <span class="w-5 h-5 rounded-full bg-white shadow-xs transform transition ${p.active ? 'translate-x-5' : 'translate-x-0'}"></span>
+            </button>
+            <button onclick="openProductForm('${p.id}')" class="p-2 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-blue-600 text-xs font-bold">✏️</button>
+            <button onclick="deleteProduct('${p.id}')" class="p-2 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold">🗑️</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function promptAddCategory() {
+      const name = prompt('Nombre de la nueva categoría (ej. Bebidas, Limpieza, Granos):');
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      if (!state.categories.includes(clean)) {
+        state.categories.push(clean);
+        populateFormSelects();
+        renderCategories();
+        pushStateToCloud(true);
+      }
+    }
+
+    function promptAddUnitType() {
+      const name = prompt('Nuevo tipo de presentación (ej. Display, Plancha, Docena, Tira):');
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      if (!state.unitTypes.includes(clean)) {
+        state.unitTypes.push(clean);
+        populateFormSelects();
+        document.getElementById('prodUnitType').value = clean;
+        pushStateToCloud(true);
+      }
+    }
+
+    function renderAdminOrders() {
+      const list = document.getElementById('adminOrdersList');
+      if (!state.orders.length) {
+        list.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Aún no hay pedidos registrados.</div>`;
+        return;
+      }
+      list.innerHTML = state.orders.map(o => `
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-900">${o.id} · <span class="text-blue-600">${o.channel}</span></span>
+            <span class="text-[11px] text-slate-500">${o.date}</span>
+          </div>
+          <div class="text-xs text-slate-600 space-y-0.5">
+            ${(o.items || []).map(i => `<div>• ${i.qty}x ${i.name} (${i.pres}) — <strong>${formatMoney(i.subtotal)}</strong></div>`).join('')}
+          </div>
+          <div class="pt-1 border-t border-slate-200/60 flex justify-between text-xs font-extrabold text-slate-900">
+            <span>Total:</span>
+            <span class="text-emerald-700">${formatMoney(o.total)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function clearOrders() {
+      if (!confirm('¿Borrar todo el historial de pedidos?')) return;
+      state.orders = [];
+      saveLocalState();
+      renderAdminOrders();
+      const url = getActiveScriptUrl();
+      if (url) {
+        try {
+          await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'clearOrders' })
+          });
+        } catch (e) {}
+      }
+    }
+
+    function renderAdminTemplates() {
+      const list = document.getElementById('adminTemplatesList');
+      list.innerHTML = state.templates.map(t => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h5 class="text-xs font-extrabold text-slate-900">${t.title}</h5>
+            <button onclick="deleteTemplate('${t.id}')" class="text-xs text-rose-500 font-bold">Eliminar</button>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${t.body}</p>
+          <button onclick="copyTemplateText('${t.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold px-3 py-1.5 rounded-lg">Copiar mensaje</button>
+        </div>
+      `).join('');
+    }
+
+    function addTemplate() {
+      const title = document.getElementById('tplTitle').value.trim();
+      const body = document.getElementById('tplBody').value.trim();
+      if (!title || !body) return showToast('Completa título y mensaje');
+      state.templates.unshift({ id: 't_' + Date.now(), title, body });
+      document.getElementById('tplTitle').value = '';
+      document.getElementById('tplBody').value = '';
+      renderAdminTemplates();
+      pushStateToCloud(true);
+    }
+
+    function deleteTemplate(id) {
+      state.templates = state.templates.filter(t => t.id !== id);
+      renderAdminTemplates();
+      pushStateToCloud(true);
+    }
+
+    function copyTemplateText(id) {
+      const t = state.templates.find(x => x.id === id);
+      if (!t) return;
+      navigator.clipboard.writeText(t.body).then(() => showToast('Mensaje copiado'));
+    }
+
+    function loadSettingsForm() {
+      document.getElementById('cfgScriptUrl').value = getActiveScriptUrl();
+      document.getElementById('cfgStoreName').value = state.settings.storeName || '';
+      document.getElementById('cfgStoreSubtitle').value = state.settings.storeSubtitle || '';
+      document.getElementById('cfgWa1').value = state.settings.wa1 || '';
+      document.getElementById('cfgWa2').value = state.settings.wa2 || '';
+      document.getElementById('cfgCampaignBanner').value = state.settings.campaignBanner || '';
+      document.getElementById('cfgMsgHeader').value = state.settings.msgHeader || '';
+      document.getElementById('cfgMsgFooter').value = state.settings.msgFooter || '';
+      document.getElementById('cfgPin').value = state.settings.pin || '1234';
+    }
+
+    function saveSettings() {
+      state.settings.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
+      state.settings.storeName = document.getElementById('cfgStoreName').value.trim() || 'Abarrotes Mayorista';
+      state.settings.storeSubtitle = document.getElementById('cfgStoreSubtitle').value.trim();
+      state.settings.wa1 = document.getElementById('cfgWa1').value.trim();
+      state.settings.wa2 = document.getElementById('cfgWa2').value.trim();
+      state.settings.campaignBanner = document.getElementById('cfgCampaignBanner').value.trim();
+      state.settings.msgHeader = document.getElementById('cfgMsgHeader').value;
+      state.settings.msgFooter = document.getElementById('cfgMsgFooter').value;
+      state.settings.pin = document.getElementById('cfgPin').value.trim() || '1234';
+      applyHeaderInfo();
+      pushStateToCloud(true);
+    }
+
+    initApp();
+  </script>
 </body>
 </html>
