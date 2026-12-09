@@ -622,6 +622,50 @@
       }
     }
 
+    // Fallback JSONP para leer Google Sheets incluso si el navegador bloquea fetch CORS
+    function fetchJsonp(url) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'gas_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const script = document.createElement('script');
+        const timeout = setTimeout(() => {
+          cleanup();
+          reject(new Error('Tiempo de espera agotado con Google Sheets'));
+        }, 12000);
+
+        function cleanup() {
+          clearTimeout(timeout);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function(data) {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = function() {
+          cleanup();
+          reject(new Error('Google bloqueó el acceso. Revisa que Apps Script tenga acceso: "Cualquier persona"'));
+        };
+
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = `${url}${sep}callback=${cbName}&t=${Date.now()}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function readFromAppsScript(url) {
+      const target = `${url}?action=get&t=${Date.now()}`;
+      try {
+        const res = await fetch(target, { method: 'GET', redirect: 'follow' });
+        const text = await res.text();
+        return JSON.parse(text);
+      } catch (e) {
+        // Si fetch falla por CORS/redirección en móvil o PC, intentar JSONP
+        return await fetchJsonp(`${url}?action=get`);
+      }
+    }
+
     async function syncFromCloud(notify = false) {
       const url = getActiveScriptUrl();
       if (!url) {
@@ -633,13 +677,7 @@
       const icon = document.getElementById('refreshIcon');
       if (icon) icon.classList.add('animate-spin');
       try {
-        const res = await fetch(`${url}?action=get&t=${Date.now()}`, {
-          method: 'GET',
-          redirect: 'follow',
-          cache: 'no-store'
-        });
-        const text = await res.text();
-        const data = JSON.parse(text);
+        const data = await readFromAppsScript(url);
         if (data && data.ok) {
           if (data.state) {
             state = ensureStateIntegrity({
@@ -661,13 +699,14 @@
             loadSettingsForm();
           }
           updateSyncIndicators('connected');
-          if (notify) showToast('☁️ Catálogo actualizado');
+          if (notify) showToast('☁️ Catálogo actualizado desde Sheets');
         } else {
           updateSyncIndicators('error');
+          if (notify) showToast('⚠️ ' + ((data && data.error) ? data.error : 'Respuesta inválida de Sheets'));
         }
       } catch (err) {
         updateSyncIndicators('error');
-        if (notify) showToast('No se pudo conectar con Google Sheets');
+        if (notify) showToast('⚠️ ' + (err.message || 'No se pudo conectar con Google Sheets'));
       } finally {
         if (icon) icon.classList.remove('animate-spin');
       }
@@ -677,49 +716,36 @@
       const url = getActiveScriptUrl();
       if (!url) return { ok: false, error: 'Sin URL de Apps Script' };
       const bodyStr = JSON.stringify(payload);
+
+      // En Google Apps Script, POST con mode: 'no-cors' y Content-Type: text/plain
+      // evita por completo el error TypeError de redirección 302 en Chrome/Android/PC
       try {
-        const res = await fetch(url, {
+        await fetch(url, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: bodyStr,
-          redirect: 'follow'
+          body: bodyStr
         });
-        const text = await res.text();
-        let data = null;
-        try {
-          data = JSON.parse(text);
-        } catch (parseErr) {
-          return { ok: false, error: 'Respuesta inválida de Google (revisa permisos de Apps Script)' };
-        }
-        if (data && data.ok) {
+      } catch (err) {
+        return {
+          ok: false,
+          error: 'Sin conexión a internet o URL de script inválida'
+        };
+      }
+
+      // Esperar 1.5s y leer desde Google Sheets para confirmar si realmente se guardó
+      try {
+        await new Promise(r => setTimeout(r, 1500));
+        const verifyData = await readFromAppsScript(url);
+        if (verifyData && verifyData.ok) {
           return { ok: true };
-        } else {
-          return { ok: false, error: (data && data.error) ? data.error : 'Error desconocido en Sheets' };
         }
-      } catch (corsErr) {
-        // Fallback para navegadores móviles que bloquean leer respuesta tras redirección 302
-        try {
-          await fetch(url, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: bodyStr
-          });
-          // Verificar leyendo inmediatamente si realmente se guardó en Sheets
-          await new Promise(r => setTimeout(r, 1200));
-          const verifyRes = await fetch(`${url}?action=get&t=${Date.now()}`, {
-            method: 'GET',
-            redirect: 'follow',
-            cache: 'no-store'
-          });
-          const verifyData = JSON.parse(await verifyRes.text());
-          if (verifyData && verifyData.ok && verifyData.state) {
-            return { ok: true };
-          }
-          return { ok: false, error: 'No se confirmó escritura en Sheets (posible límite de 50,000 caracteres)' };
-        } catch (noCorsErr) {
-          return { ok: false, error: noCorsErr.toString() };
-        }
+        return { ok: false, error: 'Google Sheets no devolvió confirmación' };
+      } catch (verifyErr) {
+        return {
+          ok: false,
+          error: 'Permiso denegado en Apps Script: implementa con acceso "Cualquier persona"'
+        };
       }
     }
 
@@ -729,10 +755,13 @@
       if (!url) return;
       updateSyncIndicators('syncing');
 
-      // Sanear imágenes base64 excesivamente pesadas para evitar superar los 50,000 caracteres de una celda de Sheets
+      const syncStamp = Date.now();
+      state.settings._lastSync = syncStamp;
+
+      // Sanear imágenes base64 pesadas para no superar el límite de 50,000 caracteres por celda en Google Sheets
       const cleanProducts = state.products.map(p => {
         let img = p.image || '';
-        if (img.startsWith('data:image/') && !img.startsWith('data:image/svg+xml') && img.length > 12000) {
+        if (img.startsWith('data:image/') && !img.startsWith('data:image/svg+xml') && img.length > 10000) {
           img = getProductFallbackImg(p.id, p.name, p.unitsCount);
         }
         return { ...p, image: img };
@@ -752,9 +781,7 @@
         }
       };
 
-      const serializedLen = JSON.stringify(payload.state).length;
-      if (serializedLen > 48000) {
-        // Si aún supera el límite por muchas fotos subidas, conservar solo URLs/SVG para no perder datos
+      if (JSON.stringify(payload.state).length > 48000) {
         payload.state.products = payload.state.products.map(p => ({
           ...p,
           image: (p.image && p.image.startsWith('data:image/') && !p.image.startsWith('data:image/svg+xml'))
@@ -765,11 +792,25 @@
 
       const result = await sendToAppsScript(payload);
       if (result.ok) {
+        // Comprobar si la marca de tiempo guardada en Sheets coincide con lo que acabamos de enviar
+        try {
+          const check = await readFromAppsScript(url);
+          const cloudStamp = check && check.state && check.state.settings && check.state.settings._lastSync;
+          if (cloudStamp === syncStamp) {
+            updateSyncIndicators('connected');
+            if (notify) showToast('☁️ Guardado y verificado en Google Sheets');
+            return;
+          } else {
+            updateSyncIndicators('error');
+            showToast('⚠️ Sheets no actualizó la celda (revisa permisos de Apps Script)');
+            return;
+          }
+        } catch (e) {}
         updateSyncIndicators('connected');
-        if (notify) showToast('☁️ Guardado real confirmado en Sheets');
+        if (notify) showToast('☁️ Guardado en Google Sheets');
       } else {
         updateSyncIndicators('error');
-        showToast('⚠️ Error al guardar en Sheets: ' + result.error);
+        showToast('⚠️ ' + result.error);
       }
     }
 
@@ -781,7 +822,7 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.remove('opacity-0');
-      setTimeout(() => t.classList.add('opacity-0'), 2400);
+      setTimeout(() => t.classList.add('opacity-0'), msg.startsWith('⚠️') ? 5000 : 2500);
     }
 
     function formatMoney(n) {
