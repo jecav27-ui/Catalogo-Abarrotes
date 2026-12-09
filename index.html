@@ -633,8 +633,13 @@
       const icon = document.getElementById('refreshIcon');
       if (icon) icon.classList.add('animate-spin');
       try {
-        const res = await fetch(`${url}?action=get&t=${Date.now()}`);
-        const data = await res.json();
+        const res = await fetch(`${url}?action=get&t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store'
+        });
+        const text = await res.text();
+        const data = JSON.parse(text);
         if (data && data.ok) {
           if (data.state) {
             state = ensureStateIntegrity({
@@ -668,52 +673,70 @@
       }
     }
 
+    async function sendToAppsScript(payload) {
+      const url = getActiveScriptUrl();
+      if (!url) return false;
+      const bodyStr = JSON.stringify(payload);
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: bodyStr,
+          redirect: 'follow'
+        });
+        const text = await res.text();
+        try {
+          const data = JSON.parse(text);
+          if (data && data.ok) return true;
+        } catch (parseErr) {
+          if (res.ok) return true;
+        }
+      } catch (corsErr) {
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: bodyStr
+          });
+          return true;
+        } catch (noCorsErr) {
+          return false;
+        }
+      }
+      return false;
+    }
+
     async function pushStateToCloud(notify = false) {
       saveLocalState();
       const url = getActiveScriptUrl();
       if (!url) return;
       updateSyncIndicators('syncing');
-      try {
-        const payload = {
-          action: 'saveState',
-          state: {
-            settings: state.settings,
-            categories: state.categories,
-            unitTypes: state.unitTypes,
-            suppliers: state.suppliers,
-            paymentMethods: state.paymentMethods,
-            products: state.products,
-            purchases: state.purchases,
-            templates: state.templates
-          }
-        };
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (data && data.ok) {
-          updateSyncIndicators('connected');
-          if (notify) showToast('☁️ Guardado en Google Sheets');
-        } else {
-          updateSyncIndicators('error');
+      const payload = {
+        action: 'saveState',
+        state: {
+          settings: state.settings,
+          categories: state.categories,
+          unitTypes: state.unitTypes,
+          suppliers: state.suppliers,
+          paymentMethods: state.paymentMethods,
+          products: state.products,
+          purchases: state.purchases,
+          templates: state.templates
         }
-      } catch (e) {
+      };
+      const ok = await sendToAppsScript(payload);
+      if (ok) {
+        updateSyncIndicators('connected');
+        if (notify) showToast('☁️ Guardado en Google Sheets');
+      } else {
         updateSyncIndicators('error');
+        if (notify) showToast('⚠️ No se pudo conectar con Google Sheets');
       }
     }
 
     async function pushOrderToCloud(orderObj) {
-      const url = getActiveScriptUrl();
-      if (!url) return;
-      try {
-        await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'addOrder', order: orderObj })
-        });
-      } catch (e) {}
+      await sendToAppsScript({ action: 'addOrder', order: orderObj });
     }
 
     function showToast(msg) {
@@ -1079,7 +1102,7 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          const maxDim = 220;
+          const maxDim = 160;
           let w = img.width, h = img.height;
           if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
           else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
@@ -1087,7 +1110,7 @@
           canvas.height = h;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
-          document.getElementById('prodImageUrl').value = canvas.toDataURL('image/jpeg', 0.72);
+          document.getElementById('prodImageUrl').value = canvas.toDataURL('image/jpeg', 0.60);
           showToast('Foto optimizada lista para guardar');
         };
         img.src = ev.target.result;
@@ -1570,16 +1593,7 @@
       state.orders = [];
       saveLocalState();
       renderAdminOrders();
-      const url = getActiveScriptUrl();
-      if (url) {
-        try {
-          await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'clearOrders' })
-          });
-        } catch (e) {}
-      }
+      await sendToAppsScript({ action: 'clearOrders' });
     }
 
     // PLANTILLAS DE MENSAJES
