@@ -94,7 +94,7 @@
       <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Catálogo Disponible</h2>
       <span id="productCountBadge" class="text-xs font-semibold text-slate-500"></span>
     </div>
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5"></div>
   </main>
 
   <!-- BARRA FLOTANTE INFERIOR -->
@@ -218,12 +218,16 @@
             </div>
             <input type="hidden" id="editProdId" />
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del producto</label>
-                <input id="prodName" type="text" placeholder="Ej. Fideo Don Victorio Spaghetti 950g" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-1">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Marca (opcional)</label>
+                <input id="prodBrand" type="text" placeholder="Ej. GLORIA, PRIMOR" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs uppercase outline-none focus:border-blue-500" />
               </div>
-              <div>
+              <div class="sm:col-span-1">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del producto</label>
+                <input id="prodName" type="text" placeholder="Ej. Leche Azul Tarro 400g" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
+              </div>
+              <div class="sm:col-span-1">
                 <div class="flex items-center justify-between mb-1">
                   <label class="text-[11px] font-bold text-slate-600">Categoría</label>
                   <button type="button" onclick="promptAddCategory()" class="text-[11px] font-bold text-blue-600">+ Nueva</button>
@@ -501,14 +505,14 @@
     };
 
     const DEFAULT_PRODUCTS = [
-      { id: 'p1', name: 'Leche Gloria Azul Tarro 400g', category: 'Lácteos', unitType: 'Sixpack', unitsCount: 6, unitPrice: 3.33, packPrice: 20.00, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p1.url },
-      { id: 'p2', name: 'Panetón Buon Natale Bolsa 900g', category: 'Campaña', unitType: 'Pack', unitsCount: 6, unitPrice: 15.83, packPrice: 95.00, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p2.url },
-      { id: 'p3', name: 'Aceite Primor Tapa Verde 900ml', category: 'Aceites', unitType: 'Pack', unitsCount: 6, unitPrice: 8.00, packPrice: 48.00, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p3.url },
-      { id: 'p4', name: 'Fideo Don Victorio Spaghetti 950g', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 4.70, packPrice: 28.20, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p4.url },
-      { id: 'p5', name: 'Fideo Don Victorio Spaghetti 500g', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 3.20, packPrice: 19.20, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p5.url },
-      { id: 'p6', name: 'Fideo Don Victorio 250g (Surtido)', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 1.80, packPrice: 10.80, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p6.url },
-      { id: 'p7', name: 'Atún Primor Trozos en Aceite', category: 'Conservas', unitType: 'Sixpack', unitsCount: 6, unitPrice: 4.50, packPrice: 27.00, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p7.url },
-      { id: 'p8', name: 'Papel Higiénico Suave Naranja', category: 'Hogar', unitType: 'Paquete', unitsCount: 12, unitPrice: 0.60, packPrice: 7.20, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p8.url }
+      { id: 'p1', brand: 'GLORIA', name: 'Leche Gloria Azul Tarro 400g', category: 'Lácteos', unitType: 'Sixpack', unitsCount: 6, unitPrice: 3.33, packPrice: 20.00, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p1.url },
+      { id: 'p2', brand: 'BUON NATALE', name: 'Panetón Buon Natale Bolsa 900g', category: 'Campaña', unitType: 'Pack', unitsCount: 6, unitPrice: 15.83, packPrice: 95.00, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p2.url },
+      { id: 'p3', brand: 'PRIMOR', name: 'Aceite Primor Tapa Verde 900ml', category: 'Aceites', unitType: 'Pack', unitsCount: 6, unitPrice: 8.00, packPrice: 48.00, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p3.url },
+      { id: 'p4', brand: 'DON VICTORIO', name: 'Fideo Don Victorio Spaghetti 950g', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 4.70, packPrice: 28.20, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p4.url },
+      { id: 'p5', brand: 'DON VICTORIO', name: 'Fideo Don Victorio Spaghetti 500g', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 3.20, packPrice: 19.20, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p5.url },
+      { id: 'p6', brand: 'DON VICTORIO', name: 'Fideo Don Victorio 250g (Surtido)', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 1.80, packPrice: 10.80, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p6.url },
+      { id: 'p7', brand: 'PRIMOR', name: 'Atún Primor Trozos en Aceite', category: 'Conservas', unitType: 'Sixpack', unitsCount: 6, unitPrice: 4.50, packPrice: 27.00, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p7.url },
+      { id: 'p8', brand: 'SUAVE', name: 'Papel Higiénico Suave Naranja', category: 'Hogar', unitType: 'Paquete', unitsCount: 12, unitPrice: 0.60, packPrice: 7.20, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p8.url }
     ];
 
     const DEFAULT_STATE = {
@@ -866,13 +870,24 @@
       renderCatalog();
     }
 
+    function inferProductBrand(p) {
+      if (p.brand && p.brand.trim()) return p.brand.trim().toUpperCase();
+      const known = ['GLORIA', 'PRIMOR', 'DON VICTORIO', 'BELL\'S', 'BELLS', 'DULFINA', 'CARTAVIO', 'SUAVE', 'BOLIVAR', 'SAPOLIO', 'ALICORP', 'IDEAL', 'LAIVE', 'NESTLE', 'COSTEÑO', 'SAN JORGE', 'BUON NATALE', 'MOLITALIA', 'ANITA', 'CIL', 'ELITE'];
+      const upper = (p.name || '').toUpperCase();
+      for (const b of known) {
+        if (upper.includes(b)) return b;
+      }
+      return (p.category || 'MAYORISTA').toUpperCase();
+    }
+
     function renderCatalog() {
       const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
       const grid = document.getElementById('productGrid');
       const visibleProducts = state.products.filter(p => {
         if (!p.active) return false;
         const matchCat = selectedCategory === 'Todos' || p.category === selectedCategory;
-        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        const brandStr = (p.brand || '').toLowerCase();
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query) || brandStr.includes(query);
         return matchCat && matchQuery;
       });
 
@@ -888,47 +903,49 @@
 
       grid.innerHTML = visibleProducts.map(p => {
         const qty = cart[p.id] || 0;
-        const presentationBadge = p.unitsCount > 1 ? `${p.unitType} x${p.unitsCount} unid.` : `${p.unitType}`;
-        const unitLabel = p.unitsCount > 1 ? `Sale a ${formatMoney(p.unitPrice)} c/u` : `Precio por unidad`;
+        const brandLabel = inferProductBrand(p);
+        const presentationSub = p.unitsCount > 1 ? `${p.unitType} x ${p.unitsCount} Unid` : `${p.unitType}`;
+        const priceMain = `${formatMoney(p.packPrice)} x ${p.unitType}`;
+        const unitSub = p.unitsCount > 1 ? `${formatMoney(p.unitPrice)} x Und` : '';
         const fallback = getProductFallbackImg(p.id, p.name, p.unitsCount);
 
         return `
-        <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-2xs flex flex-col justify-between gap-3 transition hover:border-blue-300">
-          <div class="flex items-start gap-3">
-            <div class="w-20 h-20 rounded-xl bg-white border border-slate-100 p-1 flex items-center justify-center shrink-0 overflow-hidden">
-              <img src="${p.image}" onerror="this.onerror=null;this.src='${fallback}';" alt="${p.name}" class="w-full h-full object-contain" />
+        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 shadow-2xs flex flex-col justify-between transition hover:border-rose-300 hover:shadow-sm">
+          <div>
+            <!-- IMAGEN SUPERIOR CENTRADA -->
+            <div class="w-full h-32 sm:h-40 bg-white rounded-xl flex items-center justify-center p-2 mb-3 overflow-hidden">
+              <img src="${p.image}" onerror="this.onerror=null;this.src='${fallback}';" alt="${p.name}" class="max-h-full max-w-full object-contain" />
             </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">${p.category}</span>
-                <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-md">${presentationBadge}</span>
-              </div>
-              <h3 class="text-sm font-extrabold text-slate-900 leading-snug break-words">${p.name}</h3>
+
+            <!-- MARCA EN MAYÚSCULA -->
+            <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-0.5 truncate">${brandLabel}</p>
+
+            <!-- NOMBRE DEL PRODUCTO -->
+            <h3 class="text-[13px] sm:text-sm font-extrabold text-slate-900 leading-snug line-clamp-2 min-h-[2.3rem]">${p.name}</h3>
+
+            <!-- PRESENTACIÓN / EMPAQUE -->
+            <p class="text-[11px] sm:text-xs font-medium text-slate-500 mt-1">${presentationSub}</p>
+
+            <!-- BLOQUE DE PRECIO ROJO ESTILO RETAIL -->
+            <div class="mt-2.5 min-h-[2.4rem] flex flex-col justify-center">
+              <p class="text-[13px] sm:text-[15px] font-extrabold text-[#D3131E] leading-tight">${priceMain}</p>
+              ${unitSub ? `<p class="text-[11px] font-semibold text-slate-500 mt-0.5">${unitSub}</p>` : ''}
             </div>
           </div>
 
-          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
-            <div>
-              <div class="flex items-baseline gap-1.5">
-                <span class="text-lg font-extrabold text-slate-900">${formatMoney(p.packPrice)}</span>
-                <span class="text-[11px] font-semibold text-slate-400">/${p.unitType.toLowerCase()}</span>
+          <!-- BOTÓN PÍLDORA INFERIOR -->
+          <div class="mt-3 pt-1">
+            ${qty === 0 ? `
+              <button onclick="changeQty('${p.id}', 1)" class="w-full py-2 px-3 rounded-full border-[1.5px] border-[#B91C1C] bg-white hover:bg-[#B91C1C] text-[#B91C1C] hover:text-white text-xs font-extrabold tracking-wide uppercase transition active:scale-[0.98]">
+                AGREGAR
+              </button>
+            ` : `
+              <div class="w-full h-[34px] rounded-full border-[1.5px] border-[#B91C1C] bg-white flex items-center justify-between px-3">
+                <button onclick="changeQty('${p.id}', -1)" class="w-7 h-7 flex items-center justify-center text-[#B91C1C] font-extrabold text-base active:scale-90">−</button>
+                <span class="text-xs font-extrabold text-slate-900">${qty}</span>
+                <button onclick="changeQty('${p.id}', 1)" class="w-7 h-7 flex items-center justify-center text-blue-700 font-extrabold text-base active:scale-90">+</button>
               </div>
-              <span class="inline-block text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mt-0.5">${unitLabel}</span>
-            </div>
-
-            <div class="shrink-0">
-              ${qty === 0 ? `
-                <button onclick="changeQty('${p.id}', 1)" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition">
-                  + Agregar
-                </button>
-              ` : `
-                <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
-                  <button onclick="changeQty('${p.id}', -1)" class="w-8 h-8 rounded-lg bg-white text-slate-700 font-extrabold text-sm shadow-2xs flex items-center justify-center">-</button>
-                  <span class="w-8 text-center text-xs font-extrabold text-slate-900">${qty}</span>
-                  <button onclick="changeQty('${p.id}', 1)" class="w-8 h-8 rounded-lg bg-blue-600 text-white font-extrabold text-sm shadow-2xs flex items-center justify-center">+</button>
-                </div>
-              `}
-            </div>
+            `}
           </div>
         </div>`;
       }).join('');
@@ -1144,6 +1161,7 @@
         const p = state.products.find(x => x.id === productId);
         document.getElementById('productFormTitle').textContent = 'Editar Producto';
         document.getElementById('editProdId').value = p.id;
+        document.getElementById('prodBrand').value = p.brand || '';
         document.getElementById('prodName').value = p.name;
         document.getElementById('prodCategory').value = p.category;
         document.getElementById('prodUnitType').value = p.unitType;
@@ -1154,6 +1172,7 @@
       } else {
         document.getElementById('productFormTitle').textContent = 'Nuevo Producto';
         document.getElementById('editProdId').value = '';
+        document.getElementById('prodBrand').value = '';
         document.getElementById('prodName').value = '';
         document.getElementById('prodUnitsCount').value = 6;
         document.getElementById('prodUnitPrice').value = '';
@@ -1199,6 +1218,7 @@
 
     function saveProduct() {
       const id = document.getElementById('editProdId').value;
+      const brand = document.getElementById('prodBrand').value.trim().toUpperCase();
       const name = document.getElementById('prodName').value.trim();
       const category = document.getElementById('prodCategory').value;
       const unitType = document.getElementById('prodUnitType').value;
@@ -1222,7 +1242,7 @@
         if (idx !== -1) {
           state.products[idx] = {
             ...state.products[idx],
-            name, category, unitType, unitsCount, unitPrice, packPrice, stock,
+            brand, name, category, unitType, unitsCount, unitPrice, packPrice, stock,
             image: safeImg || state.products[idx].image
           };
         }
@@ -1230,6 +1250,7 @@
         const newId = 'p_' + Date.now();
         state.products.unshift({
           id: newId,
+          brand,
           name, category, unitType, unitsCount, unitPrice, packPrice,
           costPrice: 0,
           stock,
