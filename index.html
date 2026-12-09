@@ -1,4 +1,457 @@
-<script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Abarrotes Mayorista | Catálogo y Pedidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { background-color: #F4F6F9; color: #0F172A; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="min-h-screen pb-28">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="storeTitle" class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">Abarrotes Mayorista</h1>
+            <span id="syncDot" title="Estado de sincronización" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+          </div>
+          <p id="storeSubtitle" class="text-xs text-slate-500 font-medium truncate">Precios directos para tu bodega</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="syncFromCloud(true)" title="Actualizar precios" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-600 transition">
+          <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+        <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold transition">
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- BUSCADOR Y CATEGORÍAS -->
+    <div class="max-w-3xl mx-auto px-4 pb-3 space-y-2.5">
+      <div class="relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input id="searchInput" type="text" oninput="renderCatalog()" placeholder="Buscar producto (ej. Leche, Aceite, Fideo...)"
+          class="w-full pl-10 pr-4 py-2 bg-slate-100/90 border border-transparent focus:border-blue-500 focus:bg-white rounded-xl text-sm outline-none transition" />
+      </div>
+      <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+    </div>
+  </header>
+
+  <!-- BANNER DE CAMPAÑA -->
+  <div id="campaignBannerWrap" class="max-w-3xl mx-auto px-4 pt-3 hidden">
+    <div class="bg-blue-50 border border-blue-200/80 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 text-xs text-blue-900 font-medium">
+      <span class="text-base">📢</span>
+      <span id="campaignBannerText"></span>
+    </div>
+  </div>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <main class="max-w-3xl mx-auto px-4 pt-4">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Catálogo Disponible</h2>
+      <span id="productCountBadge" class="text-xs font-semibold text-slate-500"></span>
+    </div>
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+  </main>
+
+  <!-- BARRA FLOTANTE INFERIOR -->
+  <div id="floatingCartBar" class="fixed bottom-4 left-0 right-0 z-30 px-4 hidden">
+    <div class="max-w-3xl mx-auto">
+      <button onclick="openCartModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-2xl p-3.5 shadow-xl shadow-slate-900/20 flex items-center justify-between transition active:scale-[0.99]">
+        <div class="flex items-center gap-3">
+          <span id="cartTotalItems" class="bg-blue-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">0</span>
+          <div class="text-left">
+            <p class="text-xs text-slate-300 font-medium">Tu lista de pedido</p>
+            <p class="text-sm font-bold">Revisar y enviar</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="cartTotalAmount" class="text-base font-extrabold text-emerald-400">S/ 0.00</span>
+          <svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: LISTA DE PEDIDO -->
+  <div id="cartModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl animate-slide-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Tu Lista de Pedido</h3>
+          <p class="text-xs text-slate-500">Verifica cantidades antes de enviar</p>
+        </div>
+        <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">X</button>
+      </div>
+
+      <div id="cartItemsList" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+
+      <div class="p-5 border-t border-slate-100 bg-slate-50/80 rounded-b-3xl space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-slate-600">Total Estimado:</span>
+          <span id="modalCartTotal" class="text-xl font-extrabold text-slate-900">S/ 0.00</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="sendOrderWhatsApp(1)" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-3 rounded-xl shadow-sm transition active:scale-[0.98]">
+            <span>WhatsApp 1</span>
+          </button>
+          <button onclick="sendOrderWhatsApp(2)" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-3 rounded-xl shadow-sm transition active:scale-[0.98]">
+            <span>WhatsApp 2</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="copyOrderBtn" onclick="copyOrderText()" class="flex-1 py-2.5 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <span>Copiar lista para pegar</span>
+          </button>
+          <button onclick="clearCart()" class="py-2.5 px-3 rounded-xl text-rose-600 hover:bg-rose-50 font-bold text-xs transition">
+            Vaciar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ACCESO ADMIN -->
+  <div id="adminPinModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto font-extrabold text-xl">🔐</div>
+      <div>
+        <h3 class="text-lg font-extrabold text-slate-900">Panel Administrador</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Ingresa tu clave de acceso</p>
+      </div>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off"
+        onkeydown="if(event.key==='Enter') verifyAdminPin()"
+        class="w-full text-center text-xl tracking-[0.4em] font-extrabold py-2.5 rounded-xl border border-slate-200 focus:border-blue-600 outline-none" />
+      <p id="pinError" class="text-xs text-rose-600 font-semibold hidden">PIN incorrecto</p>
+      <div class="flex gap-2">
+        <button onclick="closeAdminPinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">Cancelar</button>
+        <button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs">Ingresar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PANEL ADMINISTRADOR COMPLETO -->
+  <div id="adminPanelModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center">
+    <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl h-[92vh] flex flex-col shadow-2xl animate-slide-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-lg font-extrabold text-slate-900">Administración</h3>
+            <span id="cloudBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">☁️ Conectado a Sheets</span>
+          </div>
+          <p class="text-xs text-slate-500">Catálogo, compras de abastecimiento, inventario y pedidos</p>
+        </div>
+        <button onclick="closeAdminPanel()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">X</button>
+      </div>
+
+      <!-- PESTAÑAS ADMIN -->
+      <div class="px-5 pt-2 border-b border-slate-100 flex gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="switchAdminTab('products')" id="tabBtn-products" class="admin-tab-btn px-3 py-2.5 text-xs font-extrabold border-b-2 border-blue-600 text-blue-600 whitespace-nowrap">📦 Productos</button>
+        <button onclick="switchAdminTab('inventory')" id="tabBtn-inventory" class="admin-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">📊 Inventario & Compras</button>
+        <button onclick="switchAdminTab('orders')" id="tabBtn-orders" class="admin-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">🧾 Pedidos</button>
+        <button onclick="switchAdminTab('templates')" id="tabBtn-templates" class="admin-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">💬 Mensajes</button>
+        <button onclick="switchAdminTab('settings')" id="tabBtn-settings" class="admin-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">☁️ Config.</button>
+      </div>
+
+      <!-- CONTENIDO PESTAÑAS -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+
+        <!-- TAB 1: PRODUCTOS -->
+        <div id="adminTab-products" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="openProductForm()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-xs">+ Nuevo Producto</button>
+            <button onclick="promptAddCategory()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2.5 rounded-xl">+ Categoría</button>
+          </div>
+
+          <!-- FORMULARIO CREAR / EDITAR PRODUCTO -->
+          <div id="productFormCard" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="productFormTitle" class="text-sm font-extrabold text-slate-800">Nuevo Producto</h4>
+              <button onclick="closeProductForm()" class="text-xs text-slate-400 hover:text-slate-600 font-bold">Cerrar X</button>
+            </div>
+            <input type="hidden" id="editProdId" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del producto</label>
+                <input id="prodName" type="text" placeholder="Ej. Fideo Don Victorio Spaghetti 950g" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-bold text-slate-600">Categoría</label>
+                  <button type="button" onclick="promptAddCategory()" class="text-[11px] font-bold text-blue-600">+ Nueva</button>
+                </div>
+                <select id="prodCategory" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500"></select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-bold text-slate-600">Presentación</label>
+                  <button type="button" onclick="promptAddUnitType()" class="text-[11px] font-bold text-blue-600">+ Nuevo</button>
+                </div>
+                <select id="prodUnitType" onchange="updateFormPreview()" class="w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Unidades que trae</label>
+                <input id="prodUnitsCount" type="number" min="1" value="6" oninput="updateFormPreview()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Precio venta c/u (S/)</label>
+                <input id="prodUnitPrice" type="number" step="0.01" min="0" placeholder="4.70" oninput="updateFormPreview()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+                <span class="text-emerald-800 font-medium">Precio venta pack:</span>
+                <strong id="formPackTotalPreview" class="text-emerald-700 font-extrabold text-sm">S/ 0.00</strong>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Stock actual (packs/cajas)</label>
+                <input id="prodStock" type="number" min="0" value="0" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">URL de imagen (opcional)</label>
+                <input id="prodImageUrl" type="text" placeholder="https://..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">O subir foto desde galería</label>
+                <input id="prodImageFile" type="file" accept="image/*" onchange="handleImageUpload(event)" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-600" />
+              </div>
+            </div>
+
+            <button onclick="saveProduct()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3 rounded-xl transition">Guardar y Sincronizar Producto</button>
+          </div>
+
+          <!-- LISTA ADMIN DE PRODUCTOS CON TOGGLE RÁPIDO -->
+          <div id="adminProductList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 2: INVENTARIO Y COMPRAS DE ABASTECIMIENTO -->
+        <div id="adminTab-inventory" class="hidden space-y-4">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-slate-900 text-white rounded-2xl p-3.5">
+              <p class="text-[11px] text-slate-300 font-medium">Capital en Inventario (Costo)</p>
+              <p id="invTotalCostValue" class="text-lg font-extrabold text-emerald-400 mt-0.5">S/ 0.00</p>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5">
+              <p class="text-[11px] text-blue-700 font-medium">Valor de Venta Estimado</p>
+              <p id="invTotalSaleValue" class="text-lg font-extrabold text-blue-900 mt-0.5">S/ 0.00</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Abastecimiento y Stock</h4>
+            <button onclick="togglePurchaseForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs">+ Registrar Compra</button>
+          </div>
+
+          <div id="purchaseFormCard" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h5 class="text-sm font-extrabold text-emerald-950">Registrar Compra de Abastecimiento</h5>
+              <button onclick="togglePurchaseForm(false)" class="text-xs text-slate-500 font-bold">Cerrar X</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-bold text-slate-700">Proveedor / Lugar</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="promptAddSupplier()" class="text-[11px] font-bold text-emerald-700 hover:underline">+ Nuevo</button>
+                    <button type="button" onclick="deleteSelectedSupplier()" class="text-[11px] font-bold text-rose-600 hover:underline">🗑️ Borrar</button>
+                  </div>
+                </div>
+                <select id="purSupplier" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-emerald-600"></select>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-bold text-slate-700">Tarjeta / Medio de pago</label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="promptAddPaymentMethod()" class="text-[11px] font-bold text-emerald-700 hover:underline">+ Nuevo</button>
+                    <button type="button" onclick="deleteSelectedPaymentMethod()" class="text-[11px] font-bold text-rose-600 hover:underline">🗑️ Borrar</button>
+                  </div>
+                </div>
+                <select id="purPaymentMethod" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-emerald-600"></select>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-bold text-slate-700">Productos comprados (ingresa el costo total por cada producto):</label>
+                <button type="button" onclick="addPurchaseLine()" class="text-[11px] font-extrabold text-blue-700 bg-blue-100/80 hover:bg-blue-100 px-2.5 py-1 rounded-lg">+ Agregar otro producto</button>
+              </div>
+              <div id="purchaseLinesContainer" class="space-y-2.5"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+              <div class="bg-white border border-emerald-200 rounded-xl px-3 py-2.5 flex items-center justify-between text-xs">
+                <span class="text-slate-600 font-semibold">Total general de compra:</span>
+                <strong id="purGrandTotalPreview" class="text-emerald-700 font-extrabold text-base">S/ 0.00</strong>
+              </div>
+              <div>
+                <input id="purNote" type="text" placeholder="Nota opcional (ej. Boleta, Factura, descuento...)" class="w-full px-3 py-2.5 bg-white border border-slate-200 rounded-xl text-xs outline-none" />
+              </div>
+            </div>
+
+            <button onclick="savePurchase()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">Guardar Compra y Sumar al Stock</button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h5 class="text-xs font-extrabold text-slate-700">📦 Stock Actual en Almacén</h5>
+              <button onclick="resetAllStockToZero()" class="text-[11px] font-bold text-slate-500 hover:text-rose-600">Poner todos en 0</button>
+            </div>
+            <div id="inventoryStockList" class="space-y-2"></div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <h5 class="text-xs font-extrabold text-slate-700">🧾 Historial de Compras Realizadas</h5>
+              <button onclick="clearPurchases()" class="text-[11px] font-bold text-rose-600 hover:underline">Limpiar historial</button>
+            </div>
+            <div id="purchasesHistoryList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PEDIDOS DE CLIENTES -->
+        <div id="adminTab-orders" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold text-slate-500">Historial compartido de pedidos</p>
+            <div class="flex items-center gap-3">
+              <button onclick="syncFromCloud(true)" class="text-xs font-bold text-blue-600 hover:underline">Actualizar</button>
+              <button onclick="clearOrders()" class="text-xs font-bold text-rose-600 hover:underline">Limpiar</button>
+            </div>
+          </div>
+          <div id="adminOrdersList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 4: MENSAJES PREDETERMINADOS -->
+        <div id="adminTab-templates" class="hidden space-y-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+            <h4 class="text-xs font-extrabold text-slate-800">Nueva plantilla de respuesta</h4>
+            <input id="tplTitle" type="text" placeholder="Título (ej. Confirmación de entrega)" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none" />
+            <textarea id="tplBody" rows="2" placeholder="Escribe el mensaje para tus clientes..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none"></textarea>
+            <button onclick="addTemplate()" class="bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Guardar plantilla</button>
+          </div>
+          <div id="adminTemplatesList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 5: CONFIGURACIÓN -->
+        <div id="adminTab-settings" class="hidden space-y-4">
+          <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-extrabold text-blue-950">☁️ URL de Google Apps Script</label>
+              <button type="button" onclick="pushStateToCloud(true)" class="text-[11px] font-bold text-blue-700 underline">Subir datos actuales</button>
+            </div>
+            <input id="cfgScriptUrl" type="url" class="w-full px-3 py-2 bg-white border border-blue-200 rounded-xl text-xs outline-none focus:border-blue-600" />
+            <p class="text-[11px] text-blue-800 leading-relaxed">Cada cambio de precios, stock o compras se sincroniza automáticamente en todos los dispositivos.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nombre de la tienda</label>
+              <input id="cfgStoreName" type="text" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Subtítulo</label>
+              <input id="cfgStoreSubtitle" type="text" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp 1 (Ej. 987654321)</label>
+              <input id="cfgWa1" type="tel" placeholder="987654321" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp 2 (Ej. 912345678)</label>
+              <input id="cfgWa2" type="tel" placeholder="912345678" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Aviso de campaña en catálogo (opcional)</label>
+            <input id="cfgCampaignBanner" type="text" placeholder="Ej. Pedidos hasta el jueves, reparto viernes en la mañana" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Cabecera del mensaje de pedido</label>
+            <textarea id="cfgMsgHeader" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Pie del mensaje de pedido / Campañas</label>
+            <textarea id="cfgMsgFooter" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Cambiar PIN de Administrador</label>
+            <input id="cfgPin" type="text" maxlength="6" placeholder="Nuevo PIN" class="w-36 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none" />
+          </div>
+
+          <button onclick="saveSettings()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">Guardar y Sincronizar Configuración</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
     const HARDCODED_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAT27jvAnQf1DyByZzzyje3I9ORR3soERpYbhMSGPS31pX0NlFQ3K1XIqIySUbZciW/exec";
 
     function makeFallbackSvg(bg, accent, label, badge) {
