@@ -194,6 +194,7 @@
       <!-- PESTAÑAS ADMIN -->
       <div class="px-5 pt-2 border-b border-slate-100 flex gap-2 overflow-x-auto no-scrollbar">
         <button onclick="switchAdminTab('products')" id="tabBtn-products" class="admin-tab-btn px-3 py-2.5 text-xs font-extrabold border-b-2 border-blue-600 text-blue-600 whitespace-nowrap">📦 Productos</button>
+        <button onclick="switchAdminTab('sales')" id="tabBtn-sales" class="admin-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">💰 Ventas</button>
         <button onclick="switchAdminTab('inventory')" id="tabBtn-inventory" class="admin-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">📊 Inventario & Compras</button>
         <button onclick="switchAdminTab('orders')" id="tabBtn-orders" class="admin-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">🧾 Pedidos</button>
         <button onclick="switchAdminTab('templates')" id="tabBtn-templates" class="admin-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">💬 Mensajes</button>
@@ -283,6 +284,125 @@
           <div id="adminProductList" class="space-y-2.5"></div>
         </div>
 
+        <!-- TAB VENTAS -->
+        <div id="adminTab-sales" class="hidden space-y-4">
+          <!-- Selector de Periodo Mensual para Ventas -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold text-slate-700">📅 Periodo:</span>
+              <select id="salesPeriodFilter" onchange="renderSalesTab()" class="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-emerald-600"></select>
+            </div>
+            <button type="button" onclick="promptAddCustomPeriod('sales')" class="text-[11px] font-bold text-blue-600 hover:underline">+ Otro mes</button>
+          </div>
+
+          <!-- Resumen Financiero del Periodo -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-emerald-600 text-white rounded-2xl p-3">
+              <p class="text-[10px] text-emerald-100 font-semibold">Ingresos Ventas</p>
+              <p id="salesPeriodIncome" class="text-sm sm:text-base font-extrabold mt-0.5">S/ 0.00</p>
+            </div>
+            <div class="bg-slate-800 text-white rounded-2xl p-3">
+              <p class="text-[10px] text-slate-300 font-semibold">Compras del Mes</p>
+              <p id="salesPeriodExpense" class="text-sm sm:text-base font-extrabold text-amber-300 mt-0.5">S/ 0.00</p>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3">
+              <p class="text-[10px] text-blue-700 font-semibold">Balance / Utilidad</p>
+              <p id="salesPeriodBalance" class="text-sm sm:text-base font-extrabold text-blue-900 mt-0.5">S/ 0.00</p>
+            </div>
+          </div>
+
+          <!-- Acciones para registrar venta -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Registro de Ventas</h4>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleImportOrderBox()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs">📥 Jalar de Pedido</button>
+              <button onclick="toggleManualSaleForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs">+ Venta Manual</button>
+            </div>
+          </div>
+
+          <!-- CAJA: JALAR PEDIDO A VENTA -->
+          <div id="importOrderBox" class="hidden bg-blue-50/80 border border-blue-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h5 class="text-sm font-extrabold text-blue-950">Convertir Pedido de Cliente en Venta</h5>
+              <button onclick="toggleImportOrderBox(false)" class="text-xs text-slate-500 font-bold">Cerrar X</button>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Selecciona el pedido recibido:</label>
+              <select id="importOrderSelect" onchange="previewImportOrder()" class="w-full px-3 py-2 bg-white border border-blue-200 rounded-xl text-xs font-semibold outline-none"></select>
+            </div>
+            <div id="importOrderPreview" class="bg-white border border-blue-100 rounded-xl p-2.5 text-xs text-slate-600 space-y-1"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Cliente / Bodega</label>
+                <input id="impSaleClient" type="text" placeholder="Ej. Bodega Doña María" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Medio de cobro</label>
+                <select id="impSalePayment" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Periodo contable</label>
+                <select id="impSalePeriod" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold outline-none"></select>
+              </div>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input id="impSaleDeductStock" type="checkbox" checked class="rounded text-blue-600" />
+              <span>Descontar cantidades del stock de almacén</span>
+            </label>
+            <button onclick="confirmImportOrderToSale()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">Confirmar Venta e Ingresar a Caja</button>
+          </div>
+
+          <!-- FORMULARIO: VENTA MANUAL (DIRECTA / FUERA DE APP) -->
+          <div id="manualSaleFormCard" class="hidden bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h5 class="text-sm font-extrabold text-emerald-950">Registrar Venta Directa (Fuera de la App)</h5>
+              <button onclick="toggleManualSaleForm(false)" class="text-xs text-slate-500 font-bold">Cerrar X</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Cliente / Bodega (opcional)</label>
+                <input id="manSaleClient" type="text" placeholder="Ej. Cliente mostrador / Tienda" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Medio de cobro</label>
+                <select id="manSalePayment" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Periodo contable</label>
+                <select id="manSalePeriod" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold outline-none"></select>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-bold text-slate-700">Productos vendidos:</label>
+                <button type="button" onclick="addSaleLine()" class="text-[11px] font-extrabold text-blue-700 bg-blue-100/80 hover:bg-blue-100 px-2.5 py-1 rounded-lg">+ Agregar producto</button>
+              </div>
+              <div id="saleLinesContainer" class="space-y-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+              <div class="bg-white border border-emerald-200 rounded-xl px-3 py-2.5 flex items-center justify-between text-xs">
+                <span class="text-slate-600 font-semibold">Total ingreso venta:</span>
+                <strong id="manSaleGrandTotal" class="text-emerald-700 font-extrabold text-base">S/ 0.00</strong>
+              </div>
+              <div>
+                <input id="manSaleNote" type="text" placeholder="Nota opcional (ej. Venta directa WhatsApp / presencial)" class="w-full px-3 py-2.5 bg-white border border-slate-200 rounded-xl text-xs outline-none" />
+              </div>
+            </div>
+
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input id="manSaleDeductStock" type="checkbox" checked class="rounded text-emerald-600" />
+              <span>Descontar cantidades del stock de almacén</span>
+            </label>
+
+            <button onclick="saveManualSale()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">Guardar Venta en Ingresos</button>
+          </div>
+
+          <!-- LISTADO DE VENTAS DEL PERIODO -->
+          <div id="salesHistoryList" class="space-y-2.5"></div>
+        </div>
+
         <!-- TAB 2: INVENTARIO Y COMPRAS DE ABASTECIMIENTO -->
         <div id="adminTab-inventory" class="hidden space-y-4">
           <div class="grid grid-cols-2 gap-2.5">
@@ -307,13 +427,13 @@
               <button onclick="togglePurchaseForm(false)" class="text-xs text-slate-500 font-bold">Cerrar X</button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <div class="flex items-center justify-between mb-1">
                   <label class="text-[11px] font-bold text-slate-700">Proveedor / Lugar</label>
-                  <div class="flex items-center gap-2">
+                  <div class="flex items-center gap-1.5">
                     <button type="button" onclick="promptAddSupplier()" class="text-[11px] font-bold text-emerald-700 hover:underline">+ Nuevo</button>
-                    <button type="button" onclick="deleteSelectedSupplier()" class="text-[11px] font-bold text-rose-600 hover:underline">🗑️ Borrar</button>
+                    <button type="button" onclick="deleteSelectedSupplier()" class="text-[11px] font-bold text-rose-600 hover:underline">🗑️</button>
                   </div>
                 </div>
                 <select id="purSupplier" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-emerald-600"></select>
@@ -321,13 +441,18 @@
 
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <label class="text-[11px] font-bold text-slate-700">Tarjeta / Medio de pago</label>
-                  <div class="flex items-center gap-2">
+                  <label class="text-[11px] font-bold text-slate-700">Tarjeta / Medio pago</label>
+                  <div class="flex items-center gap-1.5">
                     <button type="button" onclick="promptAddPaymentMethod()" class="text-[11px] font-bold text-emerald-700 hover:underline">+ Nuevo</button>
-                    <button type="button" onclick="deleteSelectedPaymentMethod()" class="text-[11px] font-bold text-rose-600 hover:underline">🗑️ Borrar</button>
+                    <button type="button" onclick="deleteSelectedPaymentMethod()" class="text-[11px] font-bold text-rose-600 hover:underline">🗑️</button>
                   </div>
                 </div>
                 <select id="purPaymentMethod" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-emerald-600"></select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Periodo mensual</label>
+                <select id="purPeriod" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-emerald-600"></select>
               </div>
             </div>
 
@@ -361,8 +486,11 @@
           </div>
 
           <div class="space-y-2 pt-2 border-t border-slate-100">
-            <div class="flex items-center justify-between">
-              <h5 class="text-xs font-extrabold text-slate-700">🧾 Historial de Compras Realizadas</h5>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h5 class="text-xs font-extrabold text-slate-700">🧾 Historial de Compras</h5>
+                <select id="purchasesPeriodFilter" onchange="renderInventoryTab()" class="px-2.5 py-1 bg-slate-100 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-800 outline-none"></select>
+              </div>
               <button onclick="clearPurchases()" class="text-[11px] font-bold text-rose-600 hover:underline">Limpiar historial</button>
             </div>
             <div id="purchasesHistoryList" class="space-y-2"></div>
@@ -371,8 +499,11 @@
 
         <!-- TAB 3: PEDIDOS DE CLIENTES -->
         <div id="adminTab-orders" class="hidden space-y-3">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold text-slate-500">Historial compartido de pedidos</p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-600">📅 Periodo:</span>
+              <select id="ordersPeriodFilter" onchange="renderAdminOrders()" class="px-2.5 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none"></select>
+            </div>
             <div class="flex items-center gap-3">
               <button onclick="syncFromCloud(true)" class="text-xs font-bold text-blue-600 hover:underline">Actualizar</button>
               <button onclick="clearOrders()" class="text-xs font-bold text-rose-600 hover:underline">Limpiar</button>
@@ -541,7 +672,9 @@
         'Yape / Plin',
         'Efectivo'
       ],
+      periods: ['Noviembre 26', 'Diciembre 26', 'Enero 27', 'Febrero 27', 'Marzo 27'],
       products: DEFAULT_PRODUCTS,
+      sales: [],
       purchases: [],
       orders: [],
       templates: [
@@ -566,8 +699,10 @@
         ...DEFAULT_STATE,
         ...rawState,
         settings: { ...DEFAULT_STATE.settings, ...(rawState.settings || {}) },
+        periods: Array.isArray(rawState.periods) && rawState.periods.length ? rawState.periods : [...DEFAULT_STATE.periods],
         suppliers: Array.isArray(rawState.suppliers) && rawState.suppliers.length ? rawState.suppliers : [...DEFAULT_STATE.suppliers],
         paymentMethods: Array.isArray(rawState.paymentMethods) && rawState.paymentMethods.length ? rawState.paymentMethods : [...DEFAULT_STATE.paymentMethods],
+        sales: Array.isArray(rawState.sales) ? rawState.sales : [],
         purchases: Array.isArray(rawState.purchases) ? rawState.purchases : [],
         orders: Array.isArray(rawState.orders) ? rawState.orders : []
       };
@@ -697,6 +832,7 @@
           renderCatalog();
           if (!document.getElementById('adminPanelModal').classList.contains('hidden')) {
             renderAdminProducts();
+            renderSalesTab();
             renderInventoryTab();
             renderAdminOrders();
             renderAdminTemplates();
@@ -777,9 +913,11 @@
           settings: state.settings,
           categories: state.categories,
           unitTypes: state.unitTypes,
+          periods: state.periods,
           suppliers: state.suppliers,
           paymentMethods: state.paymentMethods,
           products: cleanProducts,
+          sales: state.sales,
           purchases: state.purchases,
           templates: state.templates
         }
@@ -1050,9 +1188,10 @@
           subtotal
         }))
       };
+      if (!orderObj.period) orderObj.period = getCurrentPeriodKey();
       state.orders.unshift(orderObj);
       saveLocalState();
-      pushOrderToCloud(orderObj);
+      pushOrderToCloud(orderObj).catch(() => {});
     }
 
     function normalizePeruvianPhone(raw) {
@@ -1066,13 +1205,20 @@
       const rawPhone = slot === 1 ? state.settings.wa1 : state.settings.wa2;
       const phone = normalizePeruvianPhone(rawPhone);
       if (!phone) {
-        showToast(`Configura el número de WhatsApp ${slot} en Admin`);
+        showToast(`⚠️ Configura el número de WhatsApp ${slot} en Admin -> Config.`);
         return;
       }
       const text = buildOrderMessage();
-      recordOrder(`WhatsApp ${slot}`);
-      const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(text)}`;
-      window.open(url, '_blank');
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      try {
+        recordOrder(`WhatsApp ${slot}`);
+      } catch (e) {
+        console.error('Error registrando pedido:', e);
+      }
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win || win.closed || typeof win.closed === 'undefined') {
+        window.location.href = url;
+      }
     }
 
     function copyOrderText() {
@@ -1115,6 +1261,7 @@
     function openAdminPanel() {
       loadSettingsForm();
       renderAdminProducts();
+      renderSalesTab();
       renderInventoryTab();
       renderAdminOrders();
       renderAdminTemplates();
@@ -1131,7 +1278,7 @@
     }
 
     function switchAdminTab(tab) {
-      ['products', 'inventory', 'orders', 'templates', 'settings'].forEach(t => {
+      ['products', 'sales', 'inventory', 'orders', 'templates', 'settings'].forEach(t => {
         document.getElementById(`adminTab-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tabBtn-${t}`);
         if (t === tab) {
@@ -1143,6 +1290,8 @@
         }
       });
       if (tab === 'inventory') renderInventoryTab();
+      if (tab === 'sales') renderSalesTab();
+      if (tab === 'orders') renderAdminOrders();
     }
 
     // PRODUCTOS ADMIN
@@ -1287,28 +1436,59 @@
       pushStateToCloud(true);
     }
 
+    function moveProductOrder(index, direction) {
+      const target = index + direction;
+      if (target < 0 || target >= state.products.length) return;
+      const temp = state.products[index];
+      state.products[index] = state.products[target];
+      state.products[target] = temp;
+      renderAdminProducts();
+      renderCatalog();
+      pushStateToCloud(false);
+    }
+
+    function moveProductToTop(index) {
+      if (index <= 0 || index >= state.products.length) return;
+      const [item] = state.products.splice(index, 1);
+      state.products.unshift(item);
+      renderAdminProducts();
+      renderCatalog();
+      pushStateToCloud(false);
+      showToast('📌 Movido al 1er lugar del catálogo');
+    }
+
     function renderAdminProducts() {
       const list = document.getElementById('adminProductList');
-      list.innerHTML = state.products.map(p => {
+      list.innerHTML = state.products.map((p, idx) => {
         const pres = p.unitsCount > 1 ? `${p.unitType} x${p.unitsCount}` : p.unitType;
         const fallback = getProductFallbackImg(p.id, p.name, p.unitsCount);
         return `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border ${p.active ? 'bg-white border-slate-200' : 'bg-slate-50 border-slate-200/60 opacity-65'}">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <img src="${p.image}" onerror="this.onerror=null;this.src='${fallback}';" class="w-12 h-12 rounded-xl object-contain bg-white border border-slate-100 shrink-0" />
+        <div class="flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-2xl border ${p.active ? 'bg-white border-slate-200' : 'bg-slate-50 border-slate-200/60 opacity-65'}">
+          <!-- Controles de Prioridad / Orden -->
+          <div class="flex flex-col items-center gap-0.5 shrink-0 pr-1 border-r border-slate-100">
+            <button onclick="moveProductOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Subir prioridad"
+              class="w-6 h-5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700 disabled:opacity-30 text-[10px] font-extrabold flex items-center justify-center">▲</button>
+            <span class="text-[10px] font-extrabold text-slate-400">#${idx + 1}</span>
+            <button onclick="moveProductOrder(${idx}, 1)" ${idx === state.products.length - 1 ? 'disabled' : ''} title="Bajar prioridad"
+              class="w-6 h-5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700 disabled:opacity-30 text-[10px] font-extrabold flex items-center justify-center">▼</button>
+          </div>
+
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <img src="${p.image}" onerror="this.onerror=null;this.src='${fallback}';" class="w-11 h-11 rounded-xl object-contain bg-white border border-slate-100 shrink-0" />
             <div class="min-w-0">
-              <p class="text-xs font-extrabold text-slate-900 leading-snug">${p.name}</p>
+              <p class="text-xs font-extrabold text-slate-900 leading-snug truncate">${p.name}</p>
               <p class="text-[11px] text-slate-500">${p.category} · ${pres} · <strong>${formatMoney(p.packPrice)}</strong> · Stock: <strong class="text-blue-600">${p.stock || 0}</strong></p>
             </div>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${idx > 0 ? `<button onclick="moveProductToTop(${idx})" title="Enviar al 1er puesto" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-[11px] font-extrabold">🔝</button>` : ''}
             <button onclick="toggleProductActive('${p.id}')" title="${p.active ? 'Pausar producto' : 'Activar producto'}"
-              class="w-11 h-6 rounded-full p-0.5 transition ${p.active ? 'bg-emerald-500' : 'bg-slate-300'} flex items-center">
-              <span class="w-5 h-5 rounded-full bg-white shadow-xs transform transition ${p.active ? 'translate-x-5' : 'translate-x-0'}"></span>
+              class="w-10 h-5 rounded-full p-0.5 transition ${p.active ? 'bg-emerald-500' : 'bg-slate-300'} flex items-center">
+              <span class="w-4 h-4 rounded-full bg-white shadow-xs transform transition ${p.active ? 'translate-x-5' : 'translate-x-0'}"></span>
             </button>
-            <button onclick="openProductForm('${p.id}')" class="p-2 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-blue-600 text-xs font-bold">✏️</button>
-            <button onclick="deleteProduct('${p.id}')" class="p-2 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold">🗑️</button>
+            <button onclick="openProductForm('${p.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-blue-600 text-xs font-bold">✏️</button>
+            <button onclick="deleteProduct('${p.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold">🗑️</button>
           </div>
         </div>`;
       }).join('');
@@ -1336,6 +1516,366 @@
         document.getElementById('prodUnitType').value = clean;
         pushStateToCloud(true);
       }
+    }
+
+
+    // PERIODOS MENSUALES Y GESTIÓN DE VENTAS
+    const MONTHS_ES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+
+    function getCurrentPeriodKey() {
+      const now = new Date();
+      const monthName = MONTHS_ES[now.getMonth()];
+      const shortYear = String(now.getFullYear()).slice(-2);
+      const label = `${monthName} ${shortYear}`;
+      if (!state.periods.includes(label)) {
+        state.periods.push(label);
+      }
+      return label;
+    }
+
+    function inferPeriodFromRecord(rec) {
+      if (rec && rec.period) return rec.period;
+      // Intentar detectar mes/año si la fecha tiene formato dd/mm/yy o dd/mm/yyyy
+      if (rec && rec.date) {
+        const m = String(rec.date).match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+        if (m) {
+          const monthIdx = Math.max(0, Math.min(11, parseInt(m[2], 10) - 1));
+          const yr = m[3].slice(-2);
+          return `${MONTHS_ES[monthIdx]} ${yr}`;
+        }
+      }
+      return getCurrentPeriodKey();
+    }
+
+    function populatePeriodSelect(selectEl, includeAll = false, defaultVal = null) {
+      if (!selectEl) return;
+      const current = defaultVal || selectEl.value || getCurrentPeriodKey();
+      const options = [];
+      if (includeAll) options.push(`<option value="ALL">Todos los periodos</option>`);
+      state.periods.forEach(p => {
+        options.push(`<option value="${p}">${p}</option>`);
+      });
+      selectEl.innerHTML = options.join('');
+      if (includeAll && current === 'ALL') selectEl.value = 'ALL';
+      else if (state.periods.includes(current)) selectEl.value = current;
+      else selectEl.value = getCurrentPeriodKey();
+    }
+
+    function promptAddCustomPeriod(context) {
+      const val = prompt('Escribe el nuevo periodo mensual (ej. Abril 27, Mayo 27):');
+      if (!val || !val.trim()) return;
+      const clean = val.trim();
+      if (!state.periods.includes(clean)) {
+        state.periods.push(clean);
+        pushStateToCloud(false);
+      }
+      if (context === 'sales') {
+        populatePeriodSelect(document.getElementById('salesPeriodFilter'), true, clean);
+        renderSalesTab();
+      }
+      showToast(`Periodo "${clean}" agregado`);
+    }
+
+    let manualSaleDraftLines = [];
+
+    function renderSalesTab() {
+      const filterEl = document.getElementById('salesPeriodFilter');
+      populatePeriodSelect(filterEl, true, filterEl.value || getCurrentPeriodKey());
+      const selectedPeriod = filterEl.value;
+
+      const filteredSales = state.sales.filter(s => selectedPeriod === 'ALL' || inferPeriodFromRecord(s) === selectedPeriod);
+      const filteredPurchases = state.purchases.filter(p => selectedPeriod === 'ALL' || inferPeriodFromRecord(p) === selectedPeriod);
+
+      const totalIncome = filteredSales.reduce((acc, s) => acc + (Number(s.total) || 0), 0);
+      const totalExpense = filteredPurchases.reduce((acc, p) => acc + (Number(p.totalCost) || 0), 0);
+      const balance = totalIncome - totalExpense;
+
+      document.getElementById('salesPeriodIncome').textContent = formatMoney(totalIncome);
+      document.getElementById('salesPeriodExpense').textContent = formatMoney(totalExpense);
+      const balEl = document.getElementById('salesPeriodBalance');
+      balEl.textContent = (balance >= 0 ? '+' : '') + formatMoney(balance);
+      balEl.className = `text-sm sm:text-base font-extrabold mt-0.5 ${balance >= 0 ? 'text-blue-900' : 'text-rose-600'}`;
+
+      const list = document.getElementById('salesHistoryList');
+      if (!filteredSales.length) {
+        list.innerHTML = `<div class="text-center py-7 bg-slate-50 rounded-2xl text-xs text-slate-400">No hay ventas registradas en ${selectedPeriod === 'ALL' ? 'ningún periodo' : selectedPeriod}.</div>`;
+        return;
+      }
+
+      list.innerHTML = filteredSales.map(s => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2 shadow-2xs">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-md font-extrabold">${s.id}</span>
+              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-bold">📅 ${inferPeriodFromRecord(s)}</span>
+              <span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md font-bold">💳 ${s.paymentMethod || 'Efectivo'}</span>
+              ${s.sourceOrderId ? `<span class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md font-bold">Pedido ${s.sourceOrderId}</span>` : `<span class="bg-amber-50 text-amber-700 px-2 py-0.5 rounded-md font-bold">Venta Directa</span>`}
+            </div>
+            <button onclick="deleteSale('${s.id}')" class="text-[11px] text-rose-500 hover:underline font-bold shrink-0">Eliminar</button>
+          </div>
+          ${s.client ? `<p class="text-xs font-extrabold text-slate-800">🏪 Cliente: ${s.client}</p>` : ''}
+          <div class="text-xs text-slate-600 space-y-0.5">
+            ${(s.items || []).map(it => `<div>• <strong>${it.qty}x</strong> ${it.name} (${it.pres || ''}) — <strong>${formatMoney(it.subtotal)}</strong></div>`).join('')}
+          </div>
+          <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-[11px] text-slate-400">${s.date} ${s.note ? `· <em>${s.note}</em>` : ''}</span>
+            <span class="font-extrabold text-emerald-700 text-sm">Ingreso: ${formatMoney(s.total)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleImportOrderBox(forceState = null) {
+      const box = document.getElementById('importOrderBox');
+      const show = forceState !== null ? forceState : box.classList.contains('hidden');
+      if (show) {
+        document.getElementById('manualSaleFormCard').classList.add('hidden');
+        if (!state.orders.length) {
+          showToast('Aún no hay pedidos recibidos en la app para jalar');
+          return;
+        }
+        const sel = document.getElementById('importOrderSelect');
+        sel.innerHTML = state.orders.map(o => {
+          const alreadyConverted = state.sales.some(s => s.sourceOrderId === o.id);
+          return `<option value="${o.id}">${o.id} (${o.date}) — ${formatMoney(o.total)} ${alreadyConverted ? '✅ Ya registrado' : ''}</option>`;
+        }).join('');
+
+        const paySel = document.getElementById('impSalePayment');
+        paySel.innerHTML = state.paymentMethods.map(m => `<option value="${m}">${m}</option>`).join('');
+
+        populatePeriodSelect(document.getElementById('impSalePeriod'), false, getCurrentPeriodKey());
+        document.getElementById('impSaleClient').value = '';
+        previewImportOrder();
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function previewImportOrder() {
+      const orderId = document.getElementById('importOrderSelect').value;
+      const ord = state.orders.find(o => o.id === orderId);
+      const box = document.getElementById('importOrderPreview');
+      if (!ord) { box.innerHTML = ''; return; }
+      box.innerHTML = `
+        <div class="font-bold text-slate-800 mb-1">Detalle del pedido (${ord.channel}):</div>
+        ${(ord.items || []).map(i => `<div>• ${i.qty}x ${i.name} (${i.pres}) — <strong>${formatMoney(i.subtotal)}</strong></div>`).join('')}
+        <div class="pt-1 border-t border-slate-100 font-extrabold text-emerald-700">Total a ingresar: ${formatMoney(ord.total)}</div>
+      `;
+    }
+
+    function confirmImportOrderToSale() {
+      const orderId = document.getElementById('importOrderSelect').value;
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+
+      const client = document.getElementById('impSaleClient').value.trim();
+      const paymentMethod = document.getElementById('impSalePayment').value;
+      const period = document.getElementById('impSalePeriod').value;
+      const deductStock = document.getElementById('impSaleDeductStock').checked;
+
+      const saleItems = (ord.items || []).map(it => {
+        const prod = state.products.find(p => p.name === it.name);
+        if (deductStock && prod) {
+          prod.stock = Math.max(0, (prod.stock || 0) - (it.qty || 0));
+        }
+        return {
+          productId: prod ? prod.id : '',
+          name: it.name,
+          pres: it.pres,
+          qty: it.qty,
+          subtotal: Number(it.subtotal || 0)
+        };
+      });
+
+      const saleObj = {
+        id: 'VTA-' + Date.now().toString().slice(-5),
+        date: new Date().toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' }),
+        period,
+        sourceOrderId: ord.id,
+        client,
+        paymentMethod,
+        note: `Importado de ${ord.channel}`,
+        total: Number(ord.total || 0),
+        items: saleItems
+      };
+
+      state.sales.unshift(saleObj);
+      toggleImportOrderBox(false);
+      populatePeriodSelect(document.getElementById('salesPeriodFilter'), true, period);
+      renderSalesTab();
+      renderAdminProducts();
+      renderInventoryTab();
+      pushStateToCloud(true);
+      showToast('✅ Pedido convertido en venta e ingresado a caja');
+    }
+
+    function toggleManualSaleForm(forceState = null) {
+      const card = document.getElementById('manualSaleFormCard');
+      const show = forceState !== null ? forceState : card.classList.contains('hidden');
+      if (show) {
+        document.getElementById('importOrderBox').classList.add('hidden');
+        const paySel = document.getElementById('manSalePayment');
+        paySel.innerHTML = state.paymentMethods.map(m => `<option value="${m}">${m}</option>`).join('');
+        populatePeriodSelect(document.getElementById('manSalePeriod'), false, getCurrentPeriodKey());
+        document.getElementById('manSaleClient').value = '';
+        document.getElementById('manSaleNote').value = '';
+        const firstProd = state.products[0];
+        manualSaleDraftLines = [{
+          productId: firstProd ? firstProd.id : '',
+          qty: 1,
+          subtotal: firstProd ? firstProd.packPrice : 0
+        }];
+        renderManualSaleLines();
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    }
+
+    function addSaleLine() {
+      const firstProd = state.products[0];
+      manualSaleDraftLines.push({
+        productId: firstProd ? firstProd.id : '',
+        qty: 1,
+        subtotal: firstProd ? firstProd.packPrice : 0
+      });
+      renderManualSaleLines();
+    }
+
+    function removeSaleLine(idx) {
+      if (manualSaleDraftLines.length <= 1) return;
+      manualSaleDraftLines.splice(idx, 1);
+      renderManualSaleLines();
+    }
+
+    function updateSaleLine(idx, field, val) {
+      const line = manualSaleDraftLines[idx];
+      if (!line) return;
+      line[field] = val;
+      if (field === 'productId' || field === 'qty') {
+        const prod = state.products.find(p => p.id === line.productId);
+        const q = Math.max(1, parseInt(line.qty) || 1);
+        if (prod) line.subtotal = Number((prod.packPrice * q).toFixed(2));
+        renderManualSaleLines();
+        return;
+      }
+      updateManualSaleTotal();
+    }
+
+    function renderManualSaleLines() {
+      const container = document.getElementById('saleLinesContainer');
+      const options = state.products.map(p => {
+        const pres = p.unitsCount > 1 ? `${p.unitType} x${p.unitsCount}` : p.unitType;
+        return `<option value="${p.id}">${p.name} (${pres}) - ${formatMoney(p.packPrice)}</option>`;
+      }).join('');
+
+      container.innerHTML = manualSaleDraftLines.map((line, idx) => `
+        <div class="bg-white border border-emerald-200/90 rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase text-emerald-700">Ítem #${idx + 1}</span>
+            ${manualSaleDraftLines.length > 1 ? `<button type="button" onclick="removeSaleLine(${idx})" class="text-[11px] font-bold text-rose-500">Quitar X</button>` : ''}
+          </div>
+          <select onchange="updateSaleLine(${idx}, 'productId', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold outline-none">
+            ${options}
+          </select>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Cantidad (packs)</label>
+              <input type="number" min="1" value="${line.qty}" oninput="updateSaleLine(${idx}, 'qty', this.value)"
+                class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Monto cobrado (S/)</label>
+              <input type="number" step="0.01" min="0" value="${line.subtotal}" oninput="updateSaleLine(${idx}, 'subtotal', this.value)"
+                class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold outline-none" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const sels = container.querySelectorAll('select');
+      manualSaleDraftLines.forEach((l, i) => { if (sels[i]) sels[i].value = l.productId; });
+      updateManualSaleTotal();
+    }
+
+    function updateManualSaleTotal() {
+      const total = manualSaleDraftLines.reduce((acc, l) => acc + (parseFloat(l.subtotal) || 0), 0);
+      document.getElementById('manSaleGrandTotal').textContent = formatMoney(total);
+    }
+
+    function saveManualSale() {
+      const client = document.getElementById('manSaleClient').value.trim();
+      const paymentMethod = document.getElementById('manSalePayment').value;
+      const period = document.getElementById('manSalePeriod').value;
+      const note = document.getElementById('manSaleNote').value.trim();
+      const deductStock = document.getElementById('manSaleDeductStock').checked;
+
+      const items = [];
+      let total = 0;
+
+      for (const line of manualSaleDraftLines) {
+        const prod = state.products.find(p => p.id === line.productId);
+        const qty = Math.max(1, parseInt(line.qty) || 0);
+        const sub = parseFloat(line.subtotal) || 0;
+        if (!prod || qty <= 0 || sub <= 0) {
+          showToast('Completa cantidad y monto en todos los productos');
+          return;
+        }
+        const pres = prod.unitsCount > 1 ? `${prod.unitType} x${prod.unitsCount}` : prod.unitType;
+        items.push({
+          productId: prod.id,
+          name: prod.name,
+          pres,
+          qty,
+          subtotal: Number(sub.toFixed(2))
+        });
+        total += sub;
+      }
+
+      if (deductStock) {
+        items.forEach(it => {
+          const prod = state.products.find(p => p.id === it.productId);
+          if (prod) prod.stock = Math.max(0, (prod.stock || 0) - it.qty);
+        });
+      }
+
+      const saleObj = {
+        id: 'VTA-' + Date.now().toString().slice(-5),
+        date: new Date().toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' }),
+        period,
+        sourceOrderId: '',
+        client,
+        paymentMethod,
+        note,
+        total: Number(total.toFixed(2)),
+        items
+      };
+
+      state.sales.unshift(saleObj);
+      toggleManualSaleForm(false);
+      populatePeriodSelect(document.getElementById('salesPeriodFilter'), true, period);
+      renderSalesTab();
+      renderAdminProducts();
+      renderInventoryTab();
+      pushStateToCloud(true);
+      showToast('✅ Venta manual registrada en ingresos');
+    }
+
+    function deleteSale(saleId) {
+      if (!confirm('¿Eliminar esta venta? (Si descontó stock, se devolverá al almacén)')) return;
+      const idx = state.sales.findIndex(s => s.id === saleId);
+      if (idx === -1) return;
+      const sale = state.sales[idx];
+      (sale.items || []).forEach(it => {
+        const prod = state.products.find(p => p.id === it.productId || p.name === it.name);
+        if (prod) prod.stock = (prod.stock || 0) + (it.qty || 0);
+      });
+      state.sales.splice(idx, 1);
+      renderSalesTab();
+      renderAdminProducts();
+      renderInventoryTab();
+      pushStateToCloud(true);
     }
 
     // INVENTARIO Y COMPRAS DE ABASTECIMIENTO
@@ -1406,6 +1946,7 @@
       const show = forceState !== null ? forceState : card.classList.contains('hidden');
       if (show) {
         populatePurchaseSelects();
+        populatePeriodSelect(document.getElementById('purPeriod'), false, getCurrentPeriodKey());
         document.getElementById('purNote').value = '';
         const defaultProdId = state.products.length ? state.products[0].id : '';
         purchaseDraftLines = [{ productId: defaultProdId, qty: 1, totalLineCost: '' }];
@@ -1540,9 +2081,11 @@
         }
       });
 
+      const period = document.getElementById('purPeriod').value || getCurrentPeriodKey();
       const purchaseObj = {
         id: 'CMP-' + Date.now().toString().slice(-5),
         date: new Date().toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' }),
+        period,
         supplier,
         paymentMethod,
         note,
@@ -1639,13 +2182,18 @@
       document.getElementById('invTotalCostValue').textContent = formatMoney(totalCostVal);
       document.getElementById('invTotalSaleValue').textContent = formatMoney(totalSaleVal);
 
+      const purFilterEl = document.getElementById('purchasesPeriodFilter');
+      populatePeriodSelect(purFilterEl, true, purFilterEl.value || 'ALL');
+      const selectedPurPeriod = purFilterEl.value;
+      const visiblePurchases = state.purchases.filter(pur => selectedPurPeriod === 'ALL' || inferPeriodFromRecord(pur) === selectedPurPeriod);
+
       const historyList = document.getElementById('purchasesHistoryList');
-      if (!state.purchases.length) {
-        historyList.innerHTML = `<div class="text-center py-6 bg-slate-50 rounded-2xl text-xs text-slate-400">Aún no registras compras de abastecimiento.</div>`;
+      if (!visiblePurchases.length) {
+        historyList.innerHTML = `<div class="text-center py-6 bg-slate-50 rounded-2xl text-xs text-slate-400">No hay compras registradas en este periodo.</div>`;
         return;
       }
 
-      historyList.innerHTML = state.purchases.map(pur => {
+      historyList.innerHTML = visiblePurchases.map(pur => {
         const itemsHtml = Array.isArray(pur.items)
           ? pur.items.map(it => `<div class="text-xs text-slate-700">• <strong>${it.qty}x</strong> ${it.productName} (${it.pres}) — Costo pack: <strong>${formatMoney(it.unitCost)}</strong> (Subtotal: <strong>${formatMoney(it.totalCost)}</strong>)</div>`).join('')
           : `<div class="text-xs text-slate-700">• <strong>${pur.qty}x</strong> ${pur.productName} (${pur.pres}) — Costo pack: <strong>${formatMoney(pur.unitCost)}</strong></div>`;
@@ -1654,6 +2202,7 @@
         <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="bg-slate-200/80 text-slate-800 px-2 py-0.5 rounded-md font-extrabold">📅 ${inferPeriodFromRecord(pur)}</span>
               <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-md font-bold text-slate-800">🏪 ${pur.supplier}</span>
               <span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md font-bold">💳 ${pur.paymentMethod}</span>
             </div>
@@ -1670,15 +2219,23 @@
 
     // PEDIDOS DE CLIENTES
     function renderAdminOrders() {
+      const ordFilterEl = document.getElementById('ordersPeriodFilter');
+      populatePeriodSelect(ordFilterEl, true, ordFilterEl.value || 'ALL');
+      const selectedOrdPeriod = ordFilterEl.value;
+      const visibleOrders = state.orders.filter(o => selectedOrdPeriod === 'ALL' || inferPeriodFromRecord(o) === selectedOrdPeriod);
+
       const list = document.getElementById('adminOrdersList');
-      if (!state.orders.length) {
-        list.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Aún no hay pedidos registrados.</div>`;
+      if (!visibleOrders.length) {
+        list.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No hay pedidos registrados en este periodo.</div>`;
         return;
       }
-      list.innerHTML = state.orders.map(o => `
+      list.innerHTML = visibleOrders.map(o => `
         <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-slate-900">${o.id} · <span class="text-blue-600">${o.channel}</span></span>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-extrabold text-slate-900">${o.id} · <span class="text-blue-600">${o.channel}</span></span>
+              <span class="text-[10px] font-bold bg-white border border-slate-200 px-2 py-0.5 rounded-md text-slate-600">📅 ${inferPeriodFromRecord(o)}</span>
+            </div>
             <span class="text-[11px] text-slate-500">${o.date}</span>
           </div>
           <div class="text-xs text-slate-600 space-y-0.5">
