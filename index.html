@@ -152,11 +152,11 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <a id="waBtn1" href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" onclick="return launchWhatsAppOrder(event, 1)"
+          <a id="waBtn1" href="#" target="_blank" rel="noopener noreferrer" onclick="return launchWhatsAppOrder(event, 1)"
             class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-3 rounded-xl shadow-sm transition active:scale-[0.98] text-center no-underline cursor-pointer">
             <span>📲 WhatsApp 1</span>
           </a>
-          <a id="waBtn2" href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" onclick="return launchWhatsAppOrder(event, 2)"
+          <a id="waBtn2" href="#" target="_blank" rel="noopener noreferrer" onclick="return launchWhatsAppOrder(event, 2)"
             class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-3 rounded-xl shadow-sm transition active:scale-[0.98] text-center no-underline cursor-pointer">
             <span>📲 WhatsApp 2</span>
           </a>
@@ -1253,7 +1253,7 @@
       const phone = normalizePeruvianPhone(rawPhone);
       if (!phone) return '';
       const text = buildOrderMessage();
-      return `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(text)}`;
+      return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
     }
 
     function updateWhatsAppLinks() {
@@ -1298,42 +1298,35 @@
     }
 
     function launchWhatsAppOrder(event, slot) {
+      // Construir el destino justo al hacer clic para usar la activación real del usuario.
+      // Evitamos window.open(): en algunos navegadores/webviews devuelve null con
+      // noopener y provoca que la ventana se cierre o que se navegue al marco incorrecto.
       const rawPhone = slot === 1 ? state.settings.wa1 : state.settings.wa2;
       const phone = normalizePeruvianPhone(rawPhone);
+
       if (!phone) {
         if (event) event.preventDefault();
         showToast(`⚠️ Falta configurar el número de WhatsApp ${slot} en Admin -> Config.`);
         return false;
       }
 
-      const text = buildOrderMessage();
-      const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(text)}`;
-
-      // Copiar respaldo silencioso al portapapeles por si el cliente abre WhatsApp manualmente
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(() => {});
-        }
-      } catch (e) {}
-
-      try {
-        recordOrder(`WhatsApp ${slot}`);
-      } catch (e) {}
-
-      const btn = document.getElementById(`waBtn${slot}`);
-      if (btn) btn.href = url;
-
-      // Si estamos dentro de un iframe o webview embebido, forzar apertura directa
-      if (window.top !== window.self) {
+      const { items } = getCartSummary();
+      if (!items.length) {
         if (event) event.preventDefault();
-        const win = window.open(url, '_blank', 'noopener,noreferrer');
-        if (!win) {
-          try { window.top.location.href = url; } catch (e) { window.location.href = url; }
-        }
+        showToast('Agrega al menos un producto antes de enviar tu pedido.');
         return false;
       }
 
-      // En móvil normal o PC, dejar que el enlace <a href="https://api.whatsapp.com/send?..."> abra WhatsApp directamente en un solo toque
+      const text = buildOrderMessage();
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      const btn = document.getElementById(`waBtn${slot}`);
+      if (btn) btn.href = url;
+
+      // Registrar sin esperar a la sincronización en la nube: no debe bloquear
+      // ni reemplazar la navegación que el navegador realiza por el enlace.
+      try { recordOrder(`WhatsApp ${slot}`); } catch (e) { console.warn('No se pudo registrar el pedido:', e); }
+
+      // Dejar que el navegador abra el enlace <a target="_blank"> directamente.
       return true;
     }
 
