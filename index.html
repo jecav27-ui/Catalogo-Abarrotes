@@ -104,19 +104,9 @@
 
   <!-- CATÁLOGO DE PRODUCTOS -->
   <main class="max-w-3xl mx-auto px-4 pt-4">
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <div class="flex items-center gap-2">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Catálogo Disponible</h2>
-        <span id="productCountBadge" class="text-xs font-semibold text-slate-500"></span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <button onclick="openCatalogPdfPreview()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 text-[11px] font-extrabold transition">
-          <span>📄 Catálogo PDF</span>
-        </button>
-        <button onclick="openCatalogWhatsAppModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 text-[11px] font-extrabold transition">
-          <span>📲 Lista WhatsApp</span>
-        </button>
-      </div>
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Catálogo Disponible</h2>
+      <span id="productCountBadge" class="text-xs font-semibold text-slate-500"></span>
     </div>
     <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5"></div>
   </main>
@@ -1694,28 +1684,16 @@
         const lines = items.map(p => {
           const pres = p.unitsCount > 1 ? `${p.unitType} x${p.unitsCount}` : p.unitType;
           const unitInfo = p.unitsCount > 1 ? ` (${formatMoney(p.unitPrice)} c/u)` : '';
-          return `• *${p.name}*
-  ${pres}: *${formatMoney(p.packPrice)}*${unitInfo}`;
+          return `• *${p.name}*\n  ${pres}: *${formatMoney(p.packPrice)}*${unitInfo}`;
         });
-        return `📦 *${cat}*
-${lines.join('
-')}`;
+        return `📦 *${cat}*\n${lines.join('\n')}`;
       });
 
       const footer = state.settings.campaignBanner
-        ? `
-📢 ${state.settings.campaignBanner}
-`
+        ? `\n📢 ${state.settings.campaignBanner}\n`
         : '';
 
-      return `🛒 *LISTA DE PRECIOS - ${storeName}*
-📅 Actualizado: ${todayStr}
-${footer}
-${sections.join('
-
-')}
-
-📲 ¡Escríbeme por aquí para hacer tu pedido!`;
+      return `🛒 *LISTA DE PRECIOS - ${storeName}*\n📅 Actualizado: ${todayStr}\n${footer}\n${sections.join('\n\n')}\n\n📲 ¡Escríbeme por aquí para hacer tu pedido!`;
     }
 
     function openCatalogWhatsAppModal() {
