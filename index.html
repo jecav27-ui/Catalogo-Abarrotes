@@ -138,12 +138,14 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="sendOrderWhatsApp(1)" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-3 rounded-xl shadow-sm transition active:scale-[0.98]">
+          <a id="waBtn1" href="#" target="_blank" rel="noopener noreferrer" onclick="return handleWhatsAppLinkClick(event, 1)"
+            class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-3 rounded-xl shadow-sm transition active:scale-[0.98] text-center no-underline cursor-pointer">
             <span>WhatsApp 1</span>
-          </button>
-          <button onclick="sendOrderWhatsApp(2)" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-3 rounded-xl shadow-sm transition active:scale-[0.98]">
+          </a>
+          <a id="waBtn2" href="#" target="_blank" rel="noopener noreferrer" onclick="return handleWhatsAppLinkClick(event, 2)"
+            class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-3 rounded-xl shadow-sm transition active:scale-[0.98] text-center no-underline cursor-pointer">
             <span>WhatsApp 2</span>
-          </button>
+          </a>
         </div>
 
         <div class="flex items-center gap-2">
@@ -698,7 +700,11 @@
       const merged = {
         ...DEFAULT_STATE,
         ...rawState,
-        settings: { ...DEFAULT_STATE.settings, ...(rawState.settings || {}) },
+        settings: {
+          ...DEFAULT_STATE.settings,
+          ...(rawState.settings || {}),
+          msgHeader: ((rawState.settings && rawState.settings.msgHeader) || DEFAULT_STATE.settings.msgHeader).replace(/\uFFFD+/g, '🛒')
+        },
         periods: Array.isArray(rawState.periods) && rawState.periods.length ? rawState.periods : [...DEFAULT_STATE.periods],
         suppliers: Array.isArray(rawState.suppliers) && rawState.suppliers.length ? rawState.suppliers : [...DEFAULT_STATE.suppliers],
         paymentMethods: Array.isArray(rawState.paymentMethods) && rawState.paymentMethods.length ? rawState.paymentMethods : [...DEFAULT_STATE.paymentMethods],
@@ -1087,6 +1093,7 @@
           </div>
         </div>`;
       }).join('');
+      updateWhatsAppLinks();
     }
 
     function changeQty(productId, delta) {
@@ -1164,13 +1171,42 @@
       closeCartModal();
     }
 
+    function sanitizeWhatsAppText(str) {
+      return String(str || '').replace(/\uFFFD+/g, '').trim();
+    }
+
     function buildOrderMessage() {
       const { items, totalAmount } = getCartSummary();
       const lines = items.map(({ prod, qty, subtotal }) => {
         const pres = prod.unitsCount > 1 ? `${prod.unitType} x${prod.unitsCount}` : prod.unitType;
-        return `• ${qty}x ${prod.name} (${pres}) — *${formatMoney(subtotal)}*`;
+        return `- ${qty}x ${prod.name} (${pres}) = *${formatMoney(subtotal)}*`;
       });
-      return `${state.settings.msgHeader}\n\n${lines.join('\n')}\n\n*TOTAL ESTIMADO: ${formatMoney(totalAmount)}*\n\n${state.settings.msgFooter}`;
+      const header = sanitizeWhatsAppText(state.settings.msgHeader) || '*NUEVO PEDIDO MAYORISTA*\nHola, te envio mi lista de productos:';
+      const footer = sanitizeWhatsAppText(state.settings.msgFooter) || 'Quedo atento para coordinar la entrega. ¡Gracias!';
+      return `${header}\n\n${lines.join('\n')}\n\n*TOTAL ESTIMADO: ${formatMoney(totalAmount)}*\n\n${footer}`;
+    }
+
+    function getWhatsAppDirectUrl(slot) {
+      const rawPhone = slot === 1 ? state.settings.wa1 : state.settings.wa2;
+      const phone = normalizePeruvianPhone(rawPhone);
+      if (!phone) return '';
+      const text = buildOrderMessage();
+      return `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(text)}`;
+    }
+
+    function updateWhatsAppLinks() {
+      [1, 2].forEach(slot => {
+        const btn = document.getElementById(`waBtn${slot}`);
+        if (!btn) return;
+        const url = getWhatsAppDirectUrl(slot);
+        if (url) {
+          btn.href = url;
+          btn.removeAttribute('data-missing');
+        } else {
+          btn.href = '#';
+          btn.setAttribute('data-missing', '1');
+        }
+      });
     }
 
     function recordOrder(channel) {
@@ -1201,24 +1237,32 @@
       return digits;
     }
 
-    function sendOrderWhatsApp(slot) {
-      const rawPhone = slot === 1 ? state.settings.wa1 : state.settings.wa2;
-      const phone = normalizePeruvianPhone(rawPhone);
-      if (!phone) {
+    function handleWhatsAppLinkClick(event, slot) {
+      const url = getWhatsAppDirectUrl(slot);
+      if (!url) {
+        if (event) event.preventDefault();
         showToast(`⚠️ Configura el número de WhatsApp ${slot} en Admin -> Config.`);
-        return;
+        return false;
       }
-      const text = buildOrderMessage();
-      const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      const btn = document.getElementById(`waBtn${slot}`);
+      if (btn) btn.href = url;
       try {
         recordOrder(`WhatsApp ${slot}`);
       } catch (e) {
         console.error('Error registrando pedido:', e);
       }
-      const win = window.open(url, '_blank', 'noopener,noreferrer');
-      if (!win || win.closed || typeof win.closed === 'undefined') {
-        window.location.href = url;
+      // Dejar que el enlace <a href="..." target="_blank"> abra WhatsApp nativamente sin bloqueo de popups
+      return true;
+    }
+
+    function sendOrderWhatsApp(slot) {
+      const url = getWhatsAppDirectUrl(slot);
+      if (!url) {
+        showToast(`⚠️ Configura el número de WhatsApp ${slot} en Admin -> Config.`);
+        return;
       }
+      try { recordOrder(`WhatsApp ${slot}`); } catch (e) {}
+      window.location.href = url;
     }
 
     function copyOrderText() {
