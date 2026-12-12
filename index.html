@@ -87,7 +87,7 @@
         <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
-        <input id="searchInput" type="text" oninput="renderCatalog()" placeholder="Buscar producto (ej. Leche, Aceite, Fideo...)"
+        <input id="searchInput" type="text" oninput="renderCatalog()" placeholder="Buscar producto (ej. Leche, Aceite, Fideo, Arroz...)"
           class="w-full pl-10 pr-4 py-2 bg-slate-100/90 border border-transparent focus:border-blue-500 focus:bg-white rounded-xl text-sm outline-none transition" />
       </div>
       <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
@@ -152,11 +152,11 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <a id="waBtn1" href="#" target="_blank" rel="noopener noreferrer" onclick="return launchWhatsAppOrder(event, 1)"
+          <a id="waBtn1" href="https://wa.me/" onclick="return launchWhatsAppOrder(event, 1)"
             class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-3 rounded-xl shadow-sm transition active:scale-[0.98] text-center no-underline cursor-pointer">
             <span>📲 WhatsApp 1</span>
           </a>
-          <a id="waBtn2" href="#" target="_blank" rel="noopener noreferrer" onclick="return launchWhatsAppOrder(event, 2)"
+          <a id="waBtn2" href="https://wa.me/" onclick="return launchWhatsAppOrder(event, 2)"
             class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-3 rounded-xl shadow-sm transition active:scale-[0.98] text-center no-underline cursor-pointer">
             <span>📲 WhatsApp 2</span>
           </a>
@@ -202,7 +202,7 @@
             <h3 class="text-lg font-extrabold text-slate-900">Administración</h3>
             <span id="cloudBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">☁️ Conectado a Sheets</span>
           </div>
-          <p class="text-xs text-slate-500">Catálogo, compras de abastecimiento, inventario y pedidos</p>
+          <p class="text-xs text-slate-500">Catálogo, inventario Jesús / Deysi, ventas y pedidos</p>
         </div>
         <button onclick="closeAdminPanel()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">X</button>
       </div>
@@ -277,14 +277,18 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
               <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
                 <span class="text-emerald-800 font-medium">Precio venta pack:</span>
                 <strong id="formPackTotalPreview" class="text-emerald-700 font-extrabold text-sm">S/ 0.00</strong>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Stock actual (packs/cajas)</label>
-                <input id="prodStock" type="number" min="0" value="0" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
+                <label class="block text-[11px] font-bold text-blue-700 mb-1">Stock Jesús</label>
+                <input id="prodStockJesus" type="number" min="0" value="0" class="w-full px-3 py-2 bg-white border border-blue-200 rounded-xl text-xs font-bold outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-purple-700 mb-1">Stock Deysi</label>
+                <input id="prodStockDeysi" type="number" min="0" value="0" class="w-full px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs font-bold outline-none focus:border-purple-500" />
               </div>
             </div>
 
@@ -317,19 +321,30 @@
             <button type="button" onclick="promptAddCustomPeriod('sales')" class="text-[11px] font-bold text-blue-600 hover:underline">+ Otro mes</button>
           </div>
 
-          <!-- Resumen Financiero del Periodo -->
-          <div class="grid grid-cols-3 gap-2">
+          <!-- Resumen Financiero del Periodo + Desglose Jesús y Deysi -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
             <div class="bg-emerald-600 text-white rounded-2xl p-3">
-              <p class="text-[10px] text-emerald-100 font-semibold">Ingresos Ventas</p>
+              <p class="text-[10px] text-emerald-100 font-semibold">Ingresos Ventas Total</p>
               <p id="salesPeriodIncome" class="text-sm sm:text-base font-extrabold mt-0.5">S/ 0.00</p>
+            </div>
+            <div class="bg-blue-600 text-white rounded-2xl p-3">
+              <p class="text-[10px] text-blue-100 font-semibold">👤 Vendido Jesús</p>
+              <p id="salesPeriodJesus" class="text-sm sm:text-base font-extrabold mt-0.5">S/ 0.00</p>
+            </div>
+            <div class="bg-purple-600 text-white rounded-2xl p-3">
+              <p class="text-[10px] text-purple-100 font-semibold">👩 Vendido Deysi</p>
+              <p id="salesPeriodDeysi" class="text-sm sm:text-base font-extrabold mt-0.5">S/ 0.00</p>
             </div>
             <div class="bg-slate-800 text-white rounded-2xl p-3">
               <p class="text-[10px] text-slate-300 font-semibold">Compras del Mes</p>
               <p id="salesPeriodExpense" class="text-sm sm:text-base font-extrabold text-amber-300 mt-0.5">S/ 0.00</p>
             </div>
-            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3">
-              <p class="text-[10px] text-blue-700 font-semibold">Balance / Utilidad</p>
-              <p id="salesPeriodBalance" class="text-sm sm:text-base font-extrabold text-blue-900 mt-0.5">S/ 0.00</p>
+            <div class="col-span-2 bg-blue-50 border border-blue-200 rounded-2xl p-3 flex items-center justify-between">
+              <div>
+                <p class="text-[10px] text-blue-700 font-semibold">Balance / Flujo del Periodo</p>
+                <p id="salesPeriodBalance" class="text-sm sm:text-base font-extrabold text-blue-900 mt-0.5">S/ 0.00</p>
+              </div>
+              <span class="text-[10px] font-bold text-blue-700 bg-white px-2.5 py-1 rounded-lg border border-blue-200">Ventas − Compras</span>
             </div>
           </div>
 
@@ -342,7 +357,7 @@
             </div>
           </div>
 
-          <!-- CAJA: JALAR PEDIDO A VENTA -->
+          <!-- CAJA: JALAR PEDIDO A VENTA CON ASIGNACIÓN JESÚS / DEYSI POR PRODUCTO -->
           <div id="importOrderBox" class="hidden bg-blue-50/80 border border-blue-200 rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <h5 class="text-sm font-extrabold text-blue-950">Convertir Pedido de Cliente en Venta</h5>
@@ -352,7 +367,33 @@
               <label class="block text-[11px] font-bold text-slate-700 mb-1">Selecciona el pedido recibido:</label>
               <select id="importOrderSelect" onchange="previewImportOrder()" class="w-full px-3 py-2 bg-white border border-blue-200 rounded-xl text-xs font-semibold outline-none"></select>
             </div>
-            <div id="importOrderPreview" class="bg-white border border-blue-100 rounded-xl p-2.5 text-xs text-slate-600 space-y-1"></div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-bold text-slate-700">Elige de quién sale cada producto (Jesús o Deysi):</label>
+                <div class="flex gap-1">
+                  <button type="button" onclick="setAllImportOwner('Jesús')" class="text-[10px] font-extrabold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">Todo Jesús</button>
+                  <button type="button" onclick="setAllImportOwner('Deysi')" class="text-[10px] font-extrabold bg-purple-100 text-purple-800 px-2 py-0.5 rounded">Todo Deysi</button>
+                </div>
+              </div>
+              <div id="importOrderLinesContainer" class="space-y-2"></div>
+            </div>
+
+            <div class="bg-white border border-blue-200 rounded-xl p-3 grid grid-cols-3 gap-2 text-center text-xs">
+              <div>
+                <p class="text-[10px] text-slate-500 font-semibold">Total Pedido</p>
+                <p id="impOrderGrandTotal" class="font-extrabold text-slate-900 text-sm">S/ 0.00</p>
+              </div>
+              <div>
+                <p class="text-[10px] text-blue-600 font-semibold">👤 Venta Jesús</p>
+                <p id="impOrderJesusTotal" class="font-extrabold text-blue-700 text-sm">S/ 0.00</p>
+              </div>
+              <div>
+                <p class="text-[10px] text-purple-600 font-semibold">👩 Venta Deysi</p>
+                <p id="impOrderDeysiTotal" class="font-extrabold text-purple-700 text-sm">S/ 0.00</p>
+              </div>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Cliente / Bodega</label>
@@ -369,7 +410,7 @@
             </div>
             <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
               <input id="impSaleDeductStock" type="checkbox" checked class="rounded text-blue-600" />
-              <span>Descontar cantidades del stock de almacén</span>
+              <span>Descontar cantidades del inventario correspondiente (Jesús / Deysi)</span>
             </label>
             <button onclick="confirmImportOrderToSale()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">Confirmar Venta e Ingresar a Caja</button>
           </div>
@@ -397,25 +438,34 @@
 
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <label class="text-[11px] font-bold text-slate-700">Productos vendidos:</label>
+                <label class="text-[11px] font-bold text-slate-700">Productos vendidos (elige si sale de Jesús o Deysi):</label>
                 <button type="button" onclick="addSaleLine()" class="text-[11px] font-extrabold text-blue-700 bg-blue-100/80 hover:bg-blue-100 px-2.5 py-1 rounded-lg">+ Agregar producto</button>
               </div>
               <div id="saleLinesContainer" class="space-y-2"></div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
-              <div class="bg-white border border-emerald-200 rounded-xl px-3 py-2.5 flex items-center justify-between text-xs">
-                <span class="text-slate-600 font-semibold">Total ingreso venta:</span>
-                <strong id="manSaleGrandTotal" class="text-emerald-700 font-extrabold text-base">S/ 0.00</strong>
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 grid grid-cols-3 gap-2 text-center text-xs">
+              <div>
+                <p class="text-[10px] text-slate-500 font-semibold">Total Pedido</p>
+                <p id="manSaleGrandTotal" class="font-extrabold text-emerald-700 text-sm">S/ 0.00</p>
               </div>
               <div>
-                <input id="manSaleNote" type="text" placeholder="Nota opcional (ej. Venta directa WhatsApp / presencial)" class="w-full px-3 py-2.5 bg-white border border-slate-200 rounded-xl text-xs outline-none" />
+                <p class="text-[10px] text-blue-600 font-semibold">👤 Venta Jesús</p>
+                <p id="manSaleJesusTotal" class="font-extrabold text-blue-700 text-sm">S/ 0.00</p>
               </div>
+              <div>
+                <p class="text-[10px] text-purple-600 font-semibold">👩 Venta Deysi</p>
+                <p id="manSaleDeysiTotal" class="font-extrabold text-purple-700 text-sm">S/ 0.00</p>
+              </div>
+            </div>
+
+            <div>
+              <input id="manSaleNote" type="text" placeholder="Nota opcional (ej. Venta directa WhatsApp / presencial)" class="w-full px-3 py-2.5 bg-white border border-slate-200 rounded-xl text-xs outline-none" />
             </div>
 
             <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
               <input id="manSaleDeductStock" type="checkbox" checked class="rounded text-emerald-600" />
-              <span>Descontar cantidades del stock de almacén</span>
+              <span>Descontar cantidades del inventario correspondiente (Jesús / Deysi)</span>
             </label>
 
             <button onclick="saveManualSale()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">Guardar Venta en Ingresos</button>
@@ -427,20 +477,60 @@
 
         <!-- TAB 2: INVENTARIO Y COMPRAS DE ABASTECIMIENTO -->
         <div id="adminTab-inventory" class="hidden space-y-4">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="bg-slate-900 text-white rounded-2xl p-3.5">
-              <p class="text-[11px] text-slate-300 font-medium">Capital en Inventario (Costo)</p>
-              <p id="invTotalCostValue" class="text-lg font-extrabold text-emerald-400 mt-0.5">S/ 0.00</p>
+          <!-- Sub-pestañas de Inventario: Total (Jesús + Deysi) | Jesús | Deysi -->
+          <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200">
+            <button type="button" onclick="switchInventoryOwnerView('ALL')" id="invViewBtn-ALL"
+              class="py-2 px-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-2xs transition">
+              📊 Total (J+D)
+            </button>
+            <button type="button" onclick="switchInventoryOwnerView('Jesús')" id="invViewBtn-Jesús"
+              class="py-2 px-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white/70 transition">
+              👤 Inv. Jesús
+            </button>
+            <button type="button" onclick="switchInventoryOwnerView('Deysi')" id="invViewBtn-Deysi"
+              class="py-2 px-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white/70 transition">
+              👩 Inv. Deysi
+            </button>
+          </div>
+
+          <!-- KPIs Dinámicos según vista (Total, Jesús o Deysi) -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-slate-900 text-white rounded-2xl p-3">
+              <p id="invKpiUnitsLabel" class="text-[10px] text-slate-300 font-medium">Stock Consolidado</p>
+              <p id="invTotalUnitsValue" class="text-base sm:text-lg font-extrabold text-white mt-0.5">0 und.</p>
+              <p id="invKpiUnitsSub" class="text-[10px] text-slate-400 mt-0.5">J: 0 · D: 0</p>
             </div>
-            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5">
-              <p class="text-[11px] text-blue-700 font-medium">Valor de Venta Estimado</p>
-              <p id="invTotalSaleValue" class="text-lg font-extrabold text-blue-900 mt-0.5">S/ 0.00</p>
+            <div class="bg-emerald-950 text-white rounded-2xl p-3">
+              <p class="text-[10px] text-emerald-200 font-medium">Capital (Costo)</p>
+              <p id="invTotalCostValue" class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5">S/ 0.00</p>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3">
+              <p class="text-[10px] text-blue-700 font-medium">Valor Venta Est.</p>
+              <p id="invTotalSaleValue" class="text-base sm:text-lg font-extrabold text-blue-900 mt-0.5">S/ 0.00</p>
             </div>
           </div>
 
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Abastecimiento y Stock</h4>
-            <button onclick="togglePurchaseForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs">+ Registrar Compra</button>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 id="invSectionHeading" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Inventario Total (Jesús + Deysi)</h4>
+            <div class="flex items-center gap-1.5">
+              <button onclick="toggleQuickOwnerAddBox()" id="quickOwnerAddBtn" class="hidden bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs">+ Agregar Stock</button>
+              <button onclick="togglePurchaseForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs">+ Registrar Compra</button>
+            </div>
+          </div>
+
+          <!-- CAJA RÁPIDA PARA AGREGAR STOCK DIRECTO A JESÚS O DEYSI -->
+          <div id="quickOwnerAddBox" class="hidden bg-blue-50 border border-blue-200 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h5 id="quickOwnerAddTitle" class="text-xs font-extrabold text-blue-950">Agregar producto al inventario</h5>
+              <button onclick="toggleQuickOwnerAddBox(false)" class="text-xs text-slate-500 font-bold">Cerrar X</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="quickOwnerProdSelect" class="sm:col-span-2 px-3 py-2 bg-white border border-blue-200 rounded-xl text-xs font-semibold outline-none"></select>
+              <div class="flex gap-1.5">
+                <input id="quickOwnerQtyInput" type="number" min="1" value="1" class="w-20 px-2.5 py-2 bg-white border border-blue-200 rounded-xl text-xs font-extrabold text-center outline-none" />
+                <button onclick="confirmQuickOwnerAdd()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-3 py-2 rounded-xl">Sumar</button>
+              </div>
+            </div>
           </div>
 
           <div id="purchaseFormCard" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3.5">
@@ -449,7 +539,22 @@
               <button onclick="togglePurchaseForm(false)" class="text-xs text-slate-500 font-bold">Cerrar X</button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">¿A qué inventario ingresa esta compra?</label>
+                <select id="purOwner" class="w-full px-3 py-2 bg-white border border-emerald-300 rounded-xl text-xs font-extrabold text-slate-900 outline-none focus:border-emerald-600">
+                  <option value="Jesús">👤 Inventario de Jesús</option>
+                  <option value="Deysi">👩 Inventario de Deysi</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Periodo mensual</label>
+                <select id="purPeriod" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-emerald-600"></select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <div class="flex items-center justify-between mb-1">
                   <label class="text-[11px] font-bold text-slate-700">Proveedor / Lugar</label>
@@ -470,11 +575,6 @@
                   </div>
                 </div>
                 <select id="purPaymentMethod" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-emerald-600"></select>
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Periodo mensual</label>
-                <select id="purPeriod" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-emerald-600"></select>
               </div>
             </div>
 
@@ -501,7 +601,7 @@
 
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <h5 class="text-xs font-extrabold text-slate-700">📦 Stock Actual en Almacén</h5>
+              <h5 id="invListSubtitle" class="text-xs font-extrabold text-slate-700">📦 Stock Consolidado en Almacén</h5>
               <button onclick="resetAllStockToZero()" class="text-[11px] font-bold text-slate-500 hover:text-rose-600">Poner todos en 0</button>
             </div>
             <div id="inventoryStockList" class="space-y-2"></div>
@@ -619,9 +719,7 @@
         </div>
       </div>
       <div class="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-100">
-        <div id="printableCatalogSheet" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 mx-auto max-w-2xl space-y-4">
-          <!-- Renderizado dinámico del catálogo imprimible -->
-        </div>
+        <div id="printableCatalogSheet" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 mx-auto max-w-2xl space-y-4"></div>
       </div>
     </div>
   </div>
@@ -674,7 +772,7 @@
       },
       p3: {
         url: 'https://plazavea.vteximg.com.br/arquivos/ids/25568957-450-450/20117615.jpg',
-        fallback: makeFallbackSvg('#ECFDF5', '#059669', 'ACEITE PRIMOR', 'x6')
+        fallback: makeFallbackSvg('#ECFDF5', '#059669', 'PRIMOR VERDE', 'x12')
       },
       p4: {
         url: 'https://plazavea.vteximg.com.br/arquivos/ids/27629699-450-450/20118952.jpg',
@@ -682,7 +780,7 @@
       },
       p5: {
         url: 'https://plazavea.vteximg.com.br/arquivos/ids/27629697-450-450/92710.jpg',
-        fallback: makeFallbackSvg('#FFFBEB', '#B45309', 'SPAGHETTI 500g', 'x6')
+        fallback: makeFallbackSvg('#FFFBEB', '#B45309', 'LINGUINI 500g', 'x6')
       },
       p6: {
         url: 'https://plazavea.vteximg.com.br/arquivos/ids/27629705-450-450/20194494.jpg',
@@ -694,19 +792,49 @@
       },
       p8: {
         url: 'https://plazavea.vteximg.com.br/arquivos/ids/26938556-450-450/20188732.jpg',
-        fallback: makeFallbackSvg('#FFF7ED', '#EA580C', 'SUAVE NARANJA', 'x12')
-      }
+        fallback: makeFallbackSvg('#FFF7ED', '#EA580C', 'SUAVE x12', 'x3')
+      },
+      p_dorada: { url: '', fallback: makeFallbackSvg('#FEF9C3', '#CA8A04', 'PRIMOR DORADA', 'x12') },
+      p_pudin: { url: '', fallback: makeFallbackSvg('#FDF4FF', '#9333EA', 'PUDÍN ROYAL', 'x6') },
+      p_durazno: { url: '', fallback: makeFallbackSvg('#FFF7ED', '#EA580C', 'DURAZNO 820g', 'x6') },
+      p_mazamorra: { url: '', fallback: makeFallbackSvg('#FAF5FF', '#7E22CE', 'MAZAMORRA', 'x6') },
+      p_nick: { url: '', fallback: makeFallbackSvg('#FEF2F2', '#DC2626', 'GALLETA NICK', 'x6') },
+      p_manjar: { url: '', fallback: makeFallbackSvg('#FFFBEB', '#B45309', 'MANJAR NESTLÉ', 'x6') },
+      p_soda: { url: '', fallback: makeFallbackSvg('#EFF6FF', '#2563EB', 'SODA S. JORGE', 'x6') },
+      p_condensada: { url: '', fallback: makeFallbackSvg('#F0FDF4', '#16A34A', 'LECHE COND.', 'x6') },
+      p_azucar: { url: '', fallback: makeFallbackSvg('#F8FAFC', '#475569', 'AZÚCAR 1KG', 'x6') },
+      p_arroz: { url: '', fallback: makeFallbackSvg('#FEF2F2', '#B91C1C', 'ARROZ FARAÓN', 'x6') },
+      p_suave40: { url: '', fallback: makeFallbackSvg('#FFF7ED', '#C2410C', 'SUAVE x40', 'x1') },
+      p_winters_trad: { url: '', fallback: makeFallbackSvg('#FEF3C7', '#78350F', 'WINTERS TRAD.', 'x6') },
+      p_winters_can: { url: '', fallback: makeFallbackSvg('#FEF3C7', '#92400E', 'WINTERS CAN.', 'x6') }
     };
 
+    const EXCEL_CATALOG_SEED = [
+      { id: 'p_dorada', brand: 'PRIMOR', name: 'Aceite Primor tapa dorada (900ml)', category: 'Aceites', unitType: 'Caja', unitsCount: 12, unitPrice: 8.50, packPrice: 102.00, costPrice: 88.80, stockJesus: 4, stockDeysi: 0, stock: 4, active: true, image: REAL_PRODUCT_IMAGES.p_dorada.fallback },
+      { id: 'p3', brand: 'PRIMOR', name: 'Aceite Primor tapa verde (900ml)', category: 'Aceites', unitType: 'Caja', unitsCount: 12, unitPrice: 8.00, packPrice: 96.00, costPrice: 88.08, stockJesus: 0, stockDeysi: 6, stock: 6, active: true, image: REAL_PRODUCT_IMAGES.p3.url },
+      { id: 'p4', brand: 'DON VICTORIO', name: 'Fideo Spaghetti D.V. (950g)', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 4.70, packPrice: 28.20, costPrice: 23.28, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p4.url },
+      { id: 'p_pudin', brand: 'ROYAL', name: 'Pudín Chocolate Royal (110g)', category: 'Postres y Dulces', unitType: 'Pack', unitsCount: 6, unitPrice: 3.40, packPrice: 20.40, costPrice: 16.32, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p_pudin.fallback },
+      { id: 'p_durazno', brand: 'CONSERVAS', name: 'Durazno conserva (820g)', category: 'Conservas', unitType: 'Pack', unitsCount: 6, unitPrice: 6.50, packPrice: 39.00, costPrice: 35.70, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p_durazno.fallback },
+      { id: 'p_mazamorra', brand: 'ROYAL', name: 'Mazamorra Morada Royal (140g)', category: 'Postres y Dulces', unitType: 'Pack', unitsCount: 6, unitPrice: 3.40, packPrice: 20.40, costPrice: 17.64, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p_mazamorra.fallback },
+      { id: 'p_nick', brand: 'COSTA', name: 'Galleta Nick x6', category: 'Galletas y Chocolates', unitType: 'Pack', unitsCount: 6, unitPrice: 3.50, packPrice: 21.00, costPrice: 18.42, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p_nick.fallback },
+      { id: 'p_manjar', brand: 'NESTLÉ', name: 'Manjar Blanco Nestlé (200g)', category: 'Lácteos', unitType: 'Pack', unitsCount: 6, unitPrice: 4.60, packPrice: 27.60, costPrice: 25.20, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p_manjar.fallback },
+      { id: 'p_soda', brand: 'SAN JORGE', name: 'Galleta San Jorge Soda (x7)', category: 'Galletas y Chocolates', unitType: 'Pack', unitsCount: 6, unitPrice: 3.80, packPrice: 22.80, costPrice: 20.46, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p_soda.fallback },
+      { id: 'p_condensada', brand: 'NESTLÉ', name: 'Leche condensada bolsa Nestlé (180g)', category: 'Lácteos', unitType: 'Pack', unitsCount: 6, unitPrice: 3.80, packPrice: 22.80, costPrice: 20.52, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p_condensada.fallback },
+      { id: 'p5', brand: 'DON VICTORIO', name: 'Fideo Linguini D.V. (500g)', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 3.00, packPrice: 18.00, costPrice: 15.78, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p5.url },
+      { id: 'p7', brand: 'PRIMOR', name: 'Atún trozos Primor x6', category: 'Conservas', unitType: 'Sixpack', unitsCount: 1, unitPrice: 27.00, packPrice: 27.00, costPrice: 24.93, stockJesus: 4, stockDeysi: 4, stock: 8, active: true, image: REAL_PRODUCT_IMAGES.p7.url },
+      { id: 'p_azucar', brand: 'AZÚCAR', name: 'Azúcar 1kg', category: 'Abarrotes Básicos', unitType: 'Pack', unitsCount: 6, unitPrice: 4.00, packPrice: 24.00, costPrice: 22.08, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p_azucar.fallback },
+      { id: 'p_arroz', brand: 'FARAÓN', name: 'Arroz Faraón Extra Añejo (750g)', category: 'Abarrotes Básicos', unitType: 'Pack', unitsCount: 6, unitPrice: 3.50, packPrice: 21.00, costPrice: 19.26, stockJesus: 6, stockDeysi: 0, stock: 6, active: true, image: REAL_PRODUCT_IMAGES.p_arroz.fallback },
+      { id: 'p6', brand: 'DON VICTORIO', name: 'Fideo Canuto/Tornillo/Codo (250g)', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 1.60, packPrice: 9.60, costPrice: 8.28, stockJesus: 6, stockDeysi: 0, stock: 6, active: true, image: REAL_PRODUCT_IMAGES.p6.url },
+      { id: 'p1', brand: 'GLORIA', name: 'Leche Gloria Azul six pack', category: 'Lácteos', unitType: 'Sixpack', unitsCount: 1, unitPrice: 20.00, packPrice: 20.00, costPrice: 17.50, stockJesus: 14, stockDeysi: 13, stock: 27, active: true, image: REAL_PRODUCT_IMAGES.p1.url },
+      { id: 'p_suave40', brand: 'SUAVE', name: 'Papel Higiénico Suave x40', category: 'Hogar', unitType: 'Paquete', unitsCount: 1, unitPrice: 17.00, packPrice: 17.00, costPrice: 15.00, stockJesus: 5, stockDeysi: 0, stock: 5, active: true, image: REAL_PRODUCT_IMAGES.p_suave40.fallback },
+      { id: 'p_winters_trad', brand: 'WINTERS', name: 'Chocolate Tableta Winters 80g (Trad.)', category: 'Galletas y Chocolates', unitType: 'Pack', unitsCount: 6, unitPrice: 2.30, packPrice: 13.80, costPrice: 12.60, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p_winters_trad.fallback },
+      { id: 'p_winters_can', brand: 'WINTERS', name: 'Chocolate Tableta Winter 80g (Can./Clavo)', category: 'Galletas y Chocolates', unitType: 'Pack', unitsCount: 6, unitPrice: 2.30, packPrice: 13.80, costPrice: 12.60, stockJesus: 7, stockDeysi: 0, stock: 7, active: true, image: REAL_PRODUCT_IMAGES.p_winters_can.fallback },
+      { id: 'p8', brand: 'SUAVE', name: 'Papel Higiénico Suave (x12)', category: 'Hogar', unitType: 'Fardo', unitsCount: 3, unitPrice: 7.20, packPrice: 21.60, costPrice: 20.49, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p8.url }
+    ];
+
     const DEFAULT_PRODUCTS = [
-      { id: 'p1', brand: 'GLORIA', name: 'Leche Gloria Azul Tarro 400g', category: 'Lácteos', unitType: 'Sixpack', unitsCount: 6, unitPrice: 3.33, packPrice: 20.00, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p1.url },
-      { id: 'p2', brand: 'BUON NATALE', name: 'Panetón Buon Natale Bolsa 900g', category: 'Campaña', unitType: 'Pack', unitsCount: 6, unitPrice: 15.83, packPrice: 95.00, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p2.url },
-      { id: 'p3', brand: 'PRIMOR', name: 'Aceite Primor Tapa Verde 900ml', category: 'Aceites', unitType: 'Pack', unitsCount: 6, unitPrice: 8.00, packPrice: 48.00, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p3.url },
-      { id: 'p4', brand: 'DON VICTORIO', name: 'Fideo Don Victorio Spaghetti 950g', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 4.70, packPrice: 28.20, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p4.url },
-      { id: 'p5', brand: 'DON VICTORIO', name: 'Fideo Don Victorio Spaghetti 500g', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 3.20, packPrice: 19.20, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p5.url },
-      { id: 'p6', brand: 'DON VICTORIO', name: 'Fideo Don Victorio 250g (Surtido)', category: 'Fideos', unitType: 'Pack', unitsCount: 6, unitPrice: 1.80, packPrice: 10.80, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p6.url },
-      { id: 'p7', brand: 'PRIMOR', name: 'Atún Primor Trozos en Aceite', category: 'Conservas', unitType: 'Sixpack', unitsCount: 6, unitPrice: 4.50, packPrice: 27.00, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p7.url },
-      { id: 'p8', brand: 'SUAVE', name: 'Papel Higiénico Suave Naranja', category: 'Hogar', unitType: 'Paquete', unitsCount: 12, unitPrice: 0.60, packPrice: 7.20, costPrice: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p8.url }
+      ...EXCEL_CATALOG_SEED,
+      { id: 'p2', brand: 'BUON NATALE', name: 'Panetón Buon Natale Bolsa 900g', category: 'Campaña', unitType: 'Pack', unitsCount: 6, unitPrice: 15.83, packPrice: 95.00, costPrice: 0, stockJesus: 0, stockDeysi: 0, stock: 0, active: true, image: REAL_PRODUCT_IMAGES.p2.url }
     ];
 
     const DEFAULT_STATE = {
@@ -721,7 +849,7 @@
         msgFooter: 'Quedo atento para coordinar el día de entrega en mi tienda. ¡Gracias!',
         pin: '1234'
       },
-      categories: ['Todos', 'Lácteos', 'Aceites', 'Fideos', 'Conservas', 'Hogar', 'Campaña'],
+      categories: ['Todos', 'Aceites', 'Lácteos', 'Fideos', 'Abarrotes Básicos', 'Conservas', 'Postres y Dulces', 'Galletas y Chocolates', 'Hogar', 'Campaña'],
       unitTypes: ['Pack', 'Sixpack', 'Caja', 'Paquete', 'Bolsa', 'Fardo', 'Saco', 'Unidad'],
       suppliers: ['Makro Arequipa', 'Mercado San Camilo', 'Distribuidora Alicorp', 'Distribuidora Gloria', 'Mayorista Andrés Avelino'],
       paymentMethods: [
@@ -752,15 +880,21 @@
     let cart = {};
     let selectedCategory = 'Todos';
     let purchaseDraftLines = [];
+    let currentInvOwnerView = 'ALL'; // 'ALL' | 'Jesús' | 'Deysi'
 
     function getActiveScriptUrl() {
       return (HARDCODED_SCRIPT_URL || state.settings.scriptUrl || '').trim();
     }
 
     function ensureStateIntegrity(rawState) {
+      const baseCats = ['Todos', 'Aceites', 'Lácteos', 'Fideos', 'Abarrotes Básicos', 'Conservas', 'Postres y Dulces', 'Galletas y Chocolates', 'Hogar', 'Campaña'];
+      const rawCats = Array.isArray(rawState.categories) && rawState.categories.length ? rawState.categories : [];
+      const mergedCats = Array.from(new Set([...baseCats, ...rawCats]));
+
       const merged = {
         ...DEFAULT_STATE,
         ...rawState,
+        categories: mergedCats,
         settings: {
           ...DEFAULT_STATE.settings,
           ...(rawState.settings || {}),
@@ -774,17 +908,40 @@
         orders: Array.isArray(rawState.orders) ? rawState.orders : []
       };
 
-      merged.products = (merged.products || []).map(p => {
+      const seedById = {};
+      EXCEL_CATALOG_SEED.forEach(sp => { seedById[sp.id] = sp; });
+
+      const existingList = Array.isArray(merged.products) ? merged.products : [];
+      const seenIds = new Set();
+
+      merged.products = existingList.map(p => {
+        seenIds.add(p.id);
+        const seed = seedById[p.id];
         let img = p.image || '';
         if (REAL_PRODUCT_IMAGES[p.id] && (!img || img.startsWith('data:image/svg+xml'))) {
-          img = REAL_PRODUCT_IMAGES[p.id].url;
+          img = REAL_PRODUCT_IMAGES[p.id].url || REAL_PRODUCT_IMAGES[p.id].fallback;
         }
+
+        const hasSplitStock = typeof p.stockJesus === 'number' || typeof p.stockDeysi === 'number';
+        let stockJesus = hasSplitStock ? Number(p.stockJesus || 0) : (seed ? seed.stockJesus : Number(p.stock || 0));
+        let stockDeysi = hasSplitStock ? Number(p.stockDeysi || 0) : (seed ? seed.stockDeysi : 0);
+        const totalStock = stockJesus + stockDeysi;
+
         return {
+          ...(seed || {}),
           ...p,
           image: img,
-          stock: typeof p.stock === 'number' ? p.stock : 0,
-          costPrice: typeof p.costPrice === 'number' ? p.costPrice : 0
+          costPrice: (typeof p.costPrice === 'number' && p.costPrice > 0) ? p.costPrice : (seed ? seed.costPrice : 0),
+          stockJesus,
+          stockDeysi,
+          stock: totalStock
         };
+      });
+
+      EXCEL_CATALOG_SEED.forEach(sp => {
+        if (!seenIds.has(sp.id)) {
+          merged.products.push({ ...sp });
+        }
       });
 
       if (HARDCODED_SCRIPT_URL) merged.settings.scriptUrl = HARDCODED_SCRIPT_URL;
@@ -828,7 +985,6 @@
       }
     }
 
-    // Fallback JSONP para leer Google Sheets incluso si el navegador bloquea fetch CORS
     function fetchJsonp(url) {
       return new Promise((resolve, reject) => {
         const cbName = 'gas_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
@@ -867,7 +1023,6 @@
         const text = await res.text();
         return JSON.parse(text);
       } catch (e) {
-        // Si fetch falla por CORS/redirección en móvil o PC, intentar JSONP
         return await fetchJsonp(`${url}?action=get`);
       }
     }
@@ -924,8 +1079,6 @@
       if (!url) return { ok: false, error: 'Sin URL de Apps Script' };
       const bodyStr = JSON.stringify(payload);
 
-      // En Google Apps Script, POST con mode: 'no-cors' y Content-Type: text/plain
-      // evita por completo el error TypeError de redirección 302 en Chrome/Android/PC
       try {
         await fetch(url, {
           method: 'POST',
@@ -940,7 +1093,6 @@
         };
       }
 
-      // Esperar 1.5s y leer desde Google Sheets para confirmar si realmente se guardó
       try {
         await new Promise(r => setTimeout(r, 1500));
         const verifyData = await readFromAppsScript(url);
@@ -965,7 +1117,6 @@
       const syncStamp = Date.now();
       state.settings._lastSync = syncStamp;
 
-      // Sanear imágenes base64 pesadas para no superar el límite de 50,000 caracteres por celda en Google Sheets
       const cleanProducts = state.products.map(p => {
         let img = p.image || '';
         if (img.startsWith('data:image/') && !img.startsWith('data:image/svg+xml') && img.length > 10000) {
@@ -1001,7 +1152,6 @@
 
       const result = await sendToAppsScript(payload);
       if (result.ok) {
-        // Comprobar si la marca de tiempo guardada en Sheets coincide con lo que acabamos de enviar
         try {
           const check = await readFromAppsScript(url);
           const cloudStamp = check && check.state && check.state.settings && check.state.settings._lastSync;
@@ -1077,7 +1227,7 @@
 
     function inferProductBrand(p) {
       if (p.brand && p.brand.trim()) return p.brand.trim().toUpperCase();
-      const known = ['GLORIA', 'PRIMOR', 'DON VICTORIO', 'BELL\'S', 'BELLS', 'DULFINA', 'CARTAVIO', 'SUAVE', 'BOLIVAR', 'SAPOLIO', 'ALICORP', 'IDEAL', 'LAIVE', 'NESTLE', 'COSTEÑO', 'SAN JORGE', 'BUON NATALE', 'MOLITALIA', 'ANITA', 'CIL', 'ELITE'];
+      const known = ['GLORIA', 'PRIMOR', 'DON VICTORIO', 'BELL\'S', 'BELLS', 'DULFINA', 'CARTAVIO', 'SUAVE', 'BOLIVAR', 'SAPOLIO', 'ALICORP', 'IDEAL', 'LAIVE', 'NESTLE', 'NESTLÉ', 'COSTEÑO', 'SAN JORGE', 'BUON NATALE', 'MOLITALIA', 'ANITA', 'CIL', 'ELITE', 'ROYAL', 'FARAÓN', 'WINTERS'];
       const upper = (p.name || '').toUpperCase();
       for (const b of known) {
         if (upper.includes(b)) return b;
@@ -1117,28 +1267,20 @@
         return `
         <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 shadow-2xs flex flex-col justify-between transition hover:border-rose-300 hover:shadow-sm">
           <div>
-            <!-- IMAGEN SUPERIOR CENTRADA -->
             <div class="w-full h-32 sm:h-40 bg-white rounded-xl flex items-center justify-center p-2 mb-3 overflow-hidden">
-              <img src="${p.image}" onerror="this.onerror=null;this.src='${fallback}';" alt="${p.name}" class="max-h-full max-w-full object-contain" />
+              <img src="${p.image || fallback}" onerror="this.onerror=null;this.src='${fallback}';" alt="${p.name}" class="max-h-full max-w-full object-contain" />
             </div>
 
-            <!-- MARCA EN MAYÚSCULA -->
             <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-0.5 truncate">${brandLabel}</p>
-
-            <!-- NOMBRE DEL PRODUCTO -->
             <h3 class="text-[13px] sm:text-sm font-extrabold text-slate-900 leading-snug line-clamp-2 min-h-[2.3rem]">${p.name}</h3>
-
-            <!-- PRESENTACIÓN / EMPAQUE -->
             <p class="text-[11px] sm:text-xs font-medium text-slate-500 mt-1">${presentationSub}</p>
 
-            <!-- BLOQUE DE PRECIO ROJO ESTILO RETAIL -->
             <div class="mt-2.5 min-h-[2.4rem] flex flex-col justify-center">
               <p class="text-[13px] sm:text-[15px] font-extrabold text-[#D3131E] leading-tight">${priceMain}</p>
               ${unitSub ? `<p class="text-[11px] font-semibold text-slate-500 mt-0.5">${unitSub}</p>` : ''}
             </div>
           </div>
 
-          <!-- BOTÓN PÍLDORA INFERIOR -->
           <div class="mt-3 pt-1">
             ${qty === 0 ? `
               <button onclick="changeQty('${p.id}', 1)" class="w-full py-2 px-3 rounded-full border-[1.5px] border-[#B91C1C] bg-white hover:bg-[#B91C1C] text-[#B91C1C] hover:text-white text-xs font-extrabold tracking-wide uppercase transition active:scale-[0.98]">
@@ -1278,6 +1420,7 @@
         channel,
         total: totalAmount,
         items: items.map(({ prod, qty, subtotal }) => ({
+          productId: prod.id,
           name: prod.name,
           pres: prod.unitsCount > 1 ? `${prod.unitType} x${prod.unitsCount}` : prod.unitType,
           qty,
@@ -1298,36 +1441,56 @@
     }
 
     function launchWhatsAppOrder(event, slot) {
-      // Construir el destino justo al hacer clic para usar la activación real del usuario.
-      // Evitamos window.open(): en algunos navegadores/webviews devuelve null con
-      // noopener y provoca que la ventana se cierre o que se navegue al marco incorrecto.
+      if (event) event.preventDefault();
       const rawPhone = slot === 1 ? state.settings.wa1 : state.settings.wa2;
       const phone = normalizePeruvianPhone(rawPhone);
-
       if (!phone) {
-        if (event) event.preventDefault();
         showToast(`⚠️ Falta configurar el número de WhatsApp ${slot} en Admin -> Config.`);
         return false;
       }
 
-      const { items } = getCartSummary();
-      if (!items.length) {
-        if (event) event.preventDefault();
-        showToast('Agrega al menos un producto antes de enviar tu pedido.');
-        return false;
+      const text = buildOrderMessage();
+      const encoded = encodeURIComponent(text);
+      const waMeUrl = `https://wa.me/${phone}?text=${encoded}`;
+      const appSchemeUrl = `whatsapp://send?phone=${phone}&text=${encoded}`;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+      } catch (e) {}
+
+      try {
+        recordOrder(`WhatsApp ${slot}`);
+      } catch (e) {}
+
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+
+      if (window.top !== window.self) {
+        try {
+          window.top.location.href = isMobile ? appSchemeUrl : waMeUrl;
+          if (isMobile) {
+            setTimeout(() => {
+              if (!document.hidden) {
+                try { window.top.location.href = waMeUrl; } catch (e) {}
+              }
+            }, 900);
+          }
+          return false;
+        } catch (e) {}
       }
 
-      const text = buildOrderMessage();
-      const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-      const btn = document.getElementById(`waBtn${slot}`);
-      if (btn) btn.href = url;
-
-      // Registrar sin esperar a la sincronización en la nube: no debe bloquear
-      // ni reemplazar la navegación que el navegador realiza por el enlace.
-      try { recordOrder(`WhatsApp ${slot}`); } catch (e) { console.warn('No se pudo registrar el pedido:', e); }
-
-      // Dejar que el navegador abra el enlace <a target="_blank"> directamente.
-      return true;
+      if (isMobile) {
+        window.location.href = appSchemeUrl;
+        setTimeout(() => {
+          if (!document.hidden) {
+            window.location.href = waMeUrl;
+          }
+        }, 900);
+      } else {
+        window.location.assign(waMeUrl);
+      }
+      return false;
     }
 
     function copyOrderText() {
@@ -1425,7 +1588,8 @@
         document.getElementById('prodUnitType').value = p.unitType;
         document.getElementById('prodUnitsCount').value = p.unitsCount;
         document.getElementById('prodUnitPrice').value = p.unitPrice;
-        document.getElementById('prodStock').value = p.stock || 0;
+        document.getElementById('prodStockJesus').value = p.stockJesus || 0;
+        document.getElementById('prodStockDeysi').value = p.stockDeysi || 0;
         document.getElementById('prodImageUrl').value = p.image.startsWith('data:') ? '' : p.image;
       } else {
         document.getElementById('productFormTitle').textContent = 'Nuevo Producto';
@@ -1434,7 +1598,8 @@
         document.getElementById('prodName').value = '';
         document.getElementById('prodUnitsCount').value = 6;
         document.getElementById('prodUnitPrice').value = '';
-        document.getElementById('prodStock').value = 0;
+        document.getElementById('prodStockJesus').value = 0;
+        document.getElementById('prodStockDeysi').value = 0;
         document.getElementById('prodImageUrl').value = '';
       }
       updateFormPreview();
@@ -1483,7 +1648,9 @@
       const unitsCount = Math.max(1, parseInt(document.getElementById('prodUnitsCount').value) || 1);
       const unitPrice = parseFloat(document.getElementById('prodUnitPrice').value) || 0;
       const packPrice = Number((unitsCount * unitPrice).toFixed(2));
-      const stock = Math.max(0, parseInt(document.getElementById('prodStock').value) || 0);
+      const stockJesus = Math.max(0, parseInt(document.getElementById('prodStockJesus').value) || 0);
+      const stockDeysi = Math.max(0, parseInt(document.getElementById('prodStockDeysi').value) || 0);
+      const stock = stockJesus + stockDeysi;
       const imgInput = document.getElementById('prodImageUrl').value.trim();
 
       if (!name || unitPrice <= 0) {
@@ -1500,7 +1667,7 @@
         if (idx !== -1) {
           state.products[idx] = {
             ...state.products[idx],
-            brand, name, category, unitType, unitsCount, unitPrice, packPrice, stock,
+            brand, name, category, unitType, unitsCount, unitPrice, packPrice, stockJesus, stockDeysi, stock,
             image: safeImg || state.products[idx].image
           };
         }
@@ -1511,6 +1678,8 @@
           brand,
           name, category, unitType, unitsCount, unitPrice, packPrice,
           costPrice: 0,
+          stockJesus,
+          stockDeysi,
           stock,
           active: true,
           image: safeImg || getProductFallbackImg(newId, name, unitsCount)
@@ -1548,7 +1717,8 @@
       document.getElementById('prodUnitType').value = p.unitType;
       document.getElementById('prodUnitsCount').value = p.unitsCount;
       document.getElementById('prodUnitPrice').value = p.unitPrice;
-      document.getElementById('prodStock').value = p.stock || 0;
+      document.getElementById('prodStockJesus').value = p.stockJesus || 0;
+      document.getElementById('prodStockDeysi').value = p.stockDeysi || 0;
       document.getElementById('prodImageUrl').value = p.image || '';
       updateFormPreview();
       card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1575,7 +1745,6 @@
       const wa2 = state.settings.wa2 ? ` / ${state.settings.wa2}` : '';
       const contactLine = (wa1 || wa2) ? `${wa1}${wa2}` : 'Pedidos directos por WhatsApp';
 
-      // Agrupar productos disponibles por categoría manteniendo el orden del catálogo
       const grouped = {};
       activeProducts.forEach(p => {
         const cat = p.category || 'General';
@@ -1689,7 +1858,7 @@
       document.getElementById('catalogWaTextarea').value = text;
       const shareBtn = document.getElementById('shareCatalogWaLink');
       if (shareBtn) {
-        shareBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+        shareBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
       }
       document.getElementById('catalogWaModal').classList.remove('hidden');
     }
@@ -1736,9 +1905,10 @@
       list.innerHTML = state.products.map((p, idx) => {
         const pres = p.unitsCount > 1 ? `${p.unitType} x${p.unitsCount}` : p.unitType;
         const fallback = getProductFallbackImg(p.id, p.name, p.unitsCount);
+        const sJ = p.stockJesus || 0;
+        const sD = p.stockDeysi || 0;
         return `
         <div class="flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-2xl border ${p.active ? 'bg-white border-slate-200' : 'bg-slate-50 border-slate-200/60 opacity-65'}">
-          <!-- Controles de Prioridad / Orden -->
           <div class="flex flex-col items-center gap-0.5 shrink-0 pr-1 border-r border-slate-100">
             <button onclick="moveProductOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Subir prioridad"
               class="w-6 h-5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700 disabled:opacity-30 text-[10px] font-extrabold flex items-center justify-center">▲</button>
@@ -1748,10 +1918,10 @@
           </div>
 
           <div class="flex items-center gap-2.5 min-w-0 flex-1">
-            <img src="${p.image}" onerror="this.onerror=null;this.src='${fallback}';" class="w-11 h-11 rounded-xl object-contain bg-white border border-slate-100 shrink-0" />
+            <img src="${p.image || fallback}" onerror="this.onerror=null;this.src='${fallback}';" class="w-11 h-11 rounded-xl object-contain bg-white border border-slate-100 shrink-0" />
             <div class="min-w-0">
               <p class="text-xs font-extrabold text-slate-900 leading-snug truncate">${p.name}</p>
-              <p class="text-[11px] text-slate-500">${p.category} · ${pres} · <strong>${formatMoney(p.packPrice)}</strong> · Stock: <strong class="text-blue-600">${p.stock || 0}</strong></p>
+              <p class="text-[11px] text-slate-500">${p.category} · ${pres} · <strong>${formatMoney(p.packPrice)}</strong> · Stock: <strong class="text-slate-900">${sJ + sD}</strong> <span class="text-blue-700 font-bold">(J:${sJ}</span> / <span class="text-purple-700 font-bold">D:${sD})</span></p>
             </div>
           </div>
 
@@ -1793,8 +1963,7 @@
       }
     }
 
-
-    // PERIODOS MENSUALES Y GESTIÓN DE VENTAS
+    // PERIODOS MENSUALES Y GESTIÓN DE VENTAS (CON DESGLOSE JESÚS / DEYSI)
     const MONTHS_ES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
     function getCurrentPeriodKey() {
@@ -1810,7 +1979,6 @@
 
     function inferPeriodFromRecord(rec) {
       if (rec && rec.period) return rec.period;
-      // Intentar detectar mes/año si la fecha tiene formato dd/mm/yy o dd/mm/yyyy
       if (rec && rec.date) {
         const m = String(rec.date).match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
         if (m) {
@@ -1851,6 +2019,22 @@
       showToast(`Periodo "${clean}" agregado`);
     }
 
+    function computeSaleBreakdown(sale) {
+      let jesus = 0;
+      let deysi = 0;
+      (sale.items || []).forEach(it => {
+        const sub = Number(it.subtotal) || 0;
+        if (it.owner === 'Deysi') deysi += sub;
+        else jesus += sub;
+      });
+      return {
+        total: Number(sale.total) || (jesus + deysi),
+        jesus: Number(jesus.toFixed(2)),
+        deysi: Number(deysi.toFixed(2))
+      };
+    }
+
+    let importOrderDraftLines = [];
     let manualSaleDraftLines = [];
 
     function renderSalesTab() {
@@ -1861,11 +2045,22 @@
       const filteredSales = state.sales.filter(s => selectedPeriod === 'ALL' || inferPeriodFromRecord(s) === selectedPeriod);
       const filteredPurchases = state.purchases.filter(p => selectedPeriod === 'ALL' || inferPeriodFromRecord(p) === selectedPeriod);
 
-      const totalIncome = filteredSales.reduce((acc, s) => acc + (Number(s.total) || 0), 0);
+      let totalIncome = 0;
+      let totalJesusIncome = 0;
+      let totalDeysiIncome = 0;
+      filteredSales.forEach(s => {
+        const bd = computeSaleBreakdown(s);
+        totalIncome += bd.total;
+        totalJesusIncome += bd.jesus;
+        totalDeysiIncome += bd.deysi;
+      });
+
       const totalExpense = filteredPurchases.reduce((acc, p) => acc + (Number(p.totalCost) || 0), 0);
       const balance = totalIncome - totalExpense;
 
       document.getElementById('salesPeriodIncome').textContent = formatMoney(totalIncome);
+      document.getElementById('salesPeriodJesus').textContent = formatMoney(totalJesusIncome);
+      document.getElementById('salesPeriodDeysi').textContent = formatMoney(totalDeysiIncome);
       document.getElementById('salesPeriodExpense').textContent = formatMoney(totalExpense);
       const balEl = document.getElementById('salesPeriodBalance');
       balEl.textContent = (balance >= 0 ? '+' : '') + formatMoney(balance);
@@ -1877,7 +2072,9 @@
         return;
       }
 
-      list.innerHTML = filteredSales.map(s => `
+      list.innerHTML = filteredSales.map(s => {
+        const bd = computeSaleBreakdown(s);
+        return `
         <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2 shadow-2xs">
           <div class="flex items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
@@ -1889,15 +2086,37 @@
             <button onclick="deleteSale('${s.id}')" class="text-[11px] text-rose-500 hover:underline font-bold shrink-0">Eliminar</button>
           </div>
           ${s.client ? `<p class="text-xs font-extrabold text-slate-800">🏪 Cliente: ${s.client}</p>` : ''}
-          <div class="text-xs text-slate-600 space-y-0.5">
-            ${(s.items || []).map(it => `<div>• <strong>${it.qty}x</strong> ${it.name} (${it.pres || ''}) — <strong>${formatMoney(it.subtotal)}</strong></div>`).join('')}
+          <div class="text-xs text-slate-600 space-y-1">
+            ${(s.items || []).map(it => {
+              const ownerTag = it.owner === 'Deysi'
+                ? `<span class="inline-block bg-purple-100 text-purple-800 text-[10px] font-extrabold px-1.5 py-0.2 rounded">👩 Deysi</span>`
+                : `<span class="inline-block bg-blue-100 text-blue-800 text-[10px] font-extrabold px-1.5 py-0.2 rounded">👤 Jesús</span>`;
+              return `<div class="flex items-center justify-between gap-2">
+                <span>• <strong>${it.qty}x</strong> ${it.name} (${it.pres || ''}) ${ownerTag}</span>
+                <strong class="text-slate-800 shrink-0">${formatMoney(it.subtotal)}</strong>
+              </div>`;
+            }).join('')}
           </div>
-          <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="text-[11px] text-slate-400">${s.date} ${s.note ? `· <em>${s.note}</em>` : ''}</span>
-            <span class="font-extrabold text-emerald-700 text-sm">Ingreso: ${formatMoney(s.total)}</span>
+          <div class="bg-slate-50 rounded-xl p-2 grid grid-cols-3 gap-1.5 text-center text-[11px] border border-slate-100">
+            <div>
+              <span class="text-slate-400 block text-[10px]">Total Pedido</span>
+              <strong class="text-emerald-700 font-extrabold text-xs">${formatMoney(bd.total)}</strong>
+            </div>
+            <div>
+              <span class="text-blue-600 block text-[10px]">👤 Jesús</span>
+              <strong class="text-blue-800 font-extrabold text-xs">${formatMoney(bd.jesus)}</strong>
+            </div>
+            <div>
+              <span class="text-purple-600 block text-[10px]">👩 Deysi</span>
+              <strong class="text-purple-800 font-extrabold text-xs">${formatMoney(bd.deysi)}</strong>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>${s.date} ${s.note ? `· <em>${s.note}</em>` : ''}</span>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function toggleImportOrderBox(forceState = null) {
@@ -1930,35 +2149,139 @@
     function previewImportOrder() {
       const orderId = document.getElementById('importOrderSelect').value;
       const ord = state.orders.find(o => o.id === orderId);
-      const box = document.getElementById('importOrderPreview');
-      if (!ord) { box.innerHTML = ''; return; }
-      box.innerHTML = `
-        <div class="font-bold text-slate-800 mb-1">Detalle del pedido (${ord.channel}):</div>
-        ${(ord.items || []).map(i => `<div>• ${i.qty}x ${i.name} (${i.pres}) — <strong>${formatMoney(i.subtotal)}</strong></div>`).join('')}
-        <div class="pt-1 border-t border-slate-100 font-extrabold text-emerald-700">Total a ingresar: ${formatMoney(ord.total)}</div>
-      `;
+      if (!ord) return;
+      importOrderDraftLines = (ord.items || []).map(it => {
+        const prod = state.products.find(p => p.id === it.productId || p.name === it.name);
+        let defaultOwner = 'Jesús';
+        if (prod && (prod.stockJesus || 0) < (it.qty || 1) && (prod.stockDeysi || 0) >= (it.qty || 1)) {
+          defaultOwner = 'Deysi';
+        }
+        return {
+          productId: prod ? prod.id : (it.productId || ''),
+          name: it.name,
+          pres: it.pres,
+          qty: Number(it.qty || 1),
+          subtotal: Number(it.subtotal || 0),
+          owner: defaultOwner
+        };
+      });
+      renderImportOrderLines();
+    }
+
+    function setAllImportOwner(owner) {
+      importOrderDraftLines.forEach(l => { l.owner = owner; });
+      renderImportOrderLines();
+    }
+
+    function updateImportOrderLineOwner(idx, owner) {
+      if (importOrderDraftLines[idx]) {
+        importOrderDraftLines[idx].owner = owner;
+        updateImportOrderTotals();
+      }
+    }
+
+    function splitImportOrderLine(idx) {
+      const line = importOrderDraftLines[idx];
+      if (!line || line.qty < 2) {
+        showToast('Necesitas al menos 2 unidades para dividir entre Jesús y Deysi');
+        return;
+      }
+      const q1 = Math.ceil(line.qty / 2);
+      const q2 = line.qty - q1;
+      const unitVal = line.subtotal / line.qty;
+      line.qty = q1;
+      line.subtotal = Number((unitVal * q1).toFixed(2));
+      line.owner = 'Jesús';
+      importOrderDraftLines.splice(idx + 1, 0, {
+        ...line,
+        qty: q2,
+        subtotal: Number((unitVal * q2).toFixed(2)),
+        owner: 'Deysi'
+      });
+      renderImportOrderLines();
+    }
+
+    function updateImportOrderLineQty(idx, newQty) {
+      const line = importOrderDraftLines[idx];
+      if (!line) return;
+      const oldQty = Math.max(1, line.qty || 1);
+      const unitVal = line.subtotal / oldQty;
+      const q = Math.max(1, parseInt(newQty) || 1);
+      line.qty = q;
+      line.subtotal = Number((unitVal * q).toFixed(2));
+      renderImportOrderLines();
+    }
+
+    function renderImportOrderLines() {
+      const container = document.getElementById('importOrderLinesContainer');
+      container.innerHTML = importOrderDraftLines.map((it, idx) => {
+        const prod = state.products.find(p => p.id === it.productId || p.name === it.name);
+        const stockHint = prod ? `(Stock J:${prod.stockJesus||0} / D:${prod.stockDeysi||0})` : '';
+        return `
+        <div class="bg-white border border-blue-100 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="min-w-0 flex-1">
+            <p class="font-extrabold text-slate-900 truncate">${it.name}</p>
+            <p class="text-[11px] text-slate-500">${it.pres} · <strong>${formatMoney(it.subtotal)}</strong> <span class="text-[10px] text-slate-400">${stockHint}</span></p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <input type="number" min="1" value="${it.qty}" onchange="updateImportOrderLineQty(${idx}, this.value)"
+              class="w-12 px-1.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-extrabold text-center" />
+            <select onchange="updateImportOrderLineOwner(${idx}, this.value)"
+              class="px-2 py-1 rounded-lg text-xs font-extrabold border outline-none ${it.owner === 'Deysi' ? 'bg-purple-50 border-purple-300 text-purple-800' : 'bg-blue-50 border-blue-300 text-blue-800'}">
+              <option value="Jesús" ${it.owner === 'Jesús' ? 'selected' : ''}>👤 Jesús</option>
+              <option value="Deysi" ${it.owner === 'Deysi' ? 'selected' : ''}>👩 Deysi</option>
+            </select>
+            ${it.qty >= 2 ? `<button type="button" onclick="splitImportOrderLine(${idx})" title="Dividir entre Jesús y Deysi" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-700">✂️ Dividir</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+      updateImportOrderTotals();
+    }
+
+    function updateImportOrderTotals() {
+      let total = 0, jesus = 0, deysi = 0;
+      importOrderDraftLines.forEach(it => {
+        const sub = Number(it.subtotal) || 0;
+        total += sub;
+        if (it.owner === 'Deysi') deysi += sub;
+        else jesus += sub;
+      });
+      document.getElementById('impOrderGrandTotal').textContent = formatMoney(total);
+      document.getElementById('impOrderJesusTotal').textContent = formatMoney(jesus);
+      document.getElementById('impOrderDeysiTotal').textContent = formatMoney(deysi);
     }
 
     function confirmImportOrderToSale() {
       const orderId = document.getElementById('importOrderSelect').value;
       const ord = state.orders.find(o => o.id === orderId);
-      if (!ord) return;
+      if (!ord || !importOrderDraftLines.length) return;
 
       const client = document.getElementById('impSaleClient').value.trim();
       const paymentMethod = document.getElementById('impSalePayment').value;
       const period = document.getElementById('impSalePeriod').value;
       const deductStock = document.getElementById('impSaleDeductStock').checked;
 
-      const saleItems = (ord.items || []).map(it => {
-        const prod = state.products.find(p => p.name === it.name);
+      let total = 0, jesusTotal = 0, deysiTotal = 0;
+      const saleItems = importOrderDraftLines.map(it => {
+        const prod = state.products.find(p => p.id === it.productId || p.name === it.name);
         if (deductStock && prod) {
-          prod.stock = Math.max(0, (prod.stock || 0) - (it.qty || 0));
+          if (it.owner === 'Deysi') {
+            prod.stockDeysi = Math.max(0, (prod.stockDeysi || 0) - it.qty);
+          } else {
+            prod.stockJesus = Math.max(0, (prod.stockJesus || 0) - it.qty);
+          }
+          prod.stock = (prod.stockJesus || 0) + (prod.stockDeysi || 0);
         }
+        total += it.subtotal;
+        if (it.owner === 'Deysi') deysiTotal += it.subtotal;
+        else jesusTotal += it.subtotal;
+
         return {
           productId: prod ? prod.id : '',
           name: it.name,
           pres: it.pres,
           qty: it.qty,
+          owner: it.owner || 'Jesús',
           subtotal: Number(it.subtotal || 0)
         };
       });
@@ -1971,7 +2294,9 @@
         client,
         paymentMethod,
         note: `Importado de ${ord.channel}`,
-        total: Number(ord.total || 0),
+        total: Number(total.toFixed(2)),
+        jesusTotal: Number(jesusTotal.toFixed(2)),
+        deysiTotal: Number(deysiTotal.toFixed(2)),
         items: saleItems
       };
 
@@ -1982,7 +2307,7 @@
       renderAdminProducts();
       renderInventoryTab();
       pushStateToCloud(true);
-      showToast('✅ Pedido convertido en venta e ingresado a caja');
+      showToast('✅ Pedido registrado con desglose Jesús / Deysi');
     }
 
     function toggleManualSaleForm(forceState = null) {
@@ -1998,6 +2323,7 @@
         const firstProd = state.products[0];
         manualSaleDraftLines = [{
           productId: firstProd ? firstProd.id : '',
+          owner: 'Jesús',
           qty: 1,
           subtotal: firstProd ? firstProd.packPrice : 0
         }];
@@ -2012,6 +2338,7 @@
       const firstProd = state.products[0];
       manualSaleDraftLines.push({
         productId: firstProd ? firstProd.id : '',
+        owner: 'Jesús',
         qty: 1,
         subtotal: firstProd ? firstProd.packPrice : 0
       });
@@ -2035,6 +2362,10 @@
         renderManualSaleLines();
         return;
       }
+      if (field === 'owner') {
+        renderManualSaleLines();
+        return;
+      }
       updateManualSaleTotal();
     }
 
@@ -2042,7 +2373,7 @@
       const container = document.getElementById('saleLinesContainer');
       const options = state.products.map(p => {
         const pres = p.unitsCount > 1 ? `${p.unitType} x${p.unitsCount}` : p.unitType;
-        return `<option value="${p.id}">${p.name} (${pres}) - ${formatMoney(p.packPrice)}</option>`;
+        return `<option value="${p.id}">${p.name} (${pres}) [J:${p.stockJesus||0} | D:${p.stockDeysi||0}] - ${formatMoney(p.packPrice)}</option>`;
       }).join('');
 
       container.innerHTML = manualSaleDraftLines.map((line, idx) => `
@@ -2054,14 +2385,22 @@
           <select onchange="updateSaleLine(${idx}, 'productId', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold outline-none">
             ${options}
           </select>
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Cantidad (packs)</label>
+              <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Sale de:</label>
+              <select onchange="updateSaleLine(${idx}, 'owner', this.value)"
+                class="w-full px-2 py-1.5 rounded-lg text-xs font-extrabold border outline-none ${line.owner === 'Deysi' ? 'bg-purple-50 border-purple-300 text-purple-800' : 'bg-blue-50 border-blue-300 text-blue-800'}">
+                <option value="Jesús" ${line.owner === 'Jesús' ? 'selected' : ''}>👤 Jesús</option>
+                <option value="Deysi" ${line.owner === 'Deysi' ? 'selected' : ''}>👩 Deysi</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Cantidad</label>
               <input type="number" min="1" value="${line.qty}" oninput="updateSaleLine(${idx}, 'qty', this.value)"
                 class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold outline-none" />
             </div>
             <div>
-              <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Monto cobrado (S/)</label>
+              <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Monto (S/)</label>
               <input type="number" step="0.01" min="0" value="${line.subtotal}" oninput="updateSaleLine(${idx}, 'subtotal', this.value)"
                 class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold outline-none" />
             </div>
@@ -2070,13 +2409,23 @@
       `).join('');
 
       const sels = container.querySelectorAll('select');
-      manualSaleDraftLines.forEach((l, i) => { if (sels[i]) sels[i].value = l.productId; });
+      manualSaleDraftLines.forEach((l, i) => {
+        if (sels[i * 2]) sels[i * 2].value = l.productId;
+      });
       updateManualSaleTotal();
     }
 
     function updateManualSaleTotal() {
-      const total = manualSaleDraftLines.reduce((acc, l) => acc + (parseFloat(l.subtotal) || 0), 0);
+      let total = 0, jesus = 0, deysi = 0;
+      manualSaleDraftLines.forEach(l => {
+        const sub = parseFloat(l.subtotal) || 0;
+        total += sub;
+        if (l.owner === 'Deysi') deysi += sub;
+        else jesus += sub;
+      });
       document.getElementById('manSaleGrandTotal').textContent = formatMoney(total);
+      document.getElementById('manSaleJesusTotal').textContent = formatMoney(jesus);
+      document.getElementById('manSaleDeysiTotal').textContent = formatMoney(deysi);
     }
 
     function saveManualSale() {
@@ -2087,12 +2436,13 @@
       const deductStock = document.getElementById('manSaleDeductStock').checked;
 
       const items = [];
-      let total = 0;
+      let total = 0, jesusTotal = 0, deysiTotal = 0;
 
       for (const line of manualSaleDraftLines) {
         const prod = state.products.find(p => p.id === line.productId);
         const qty = Math.max(1, parseInt(line.qty) || 0);
         const sub = parseFloat(line.subtotal) || 0;
+        const owner = line.owner === 'Deysi' ? 'Deysi' : 'Jesús';
         if (!prod || qty <= 0 || sub <= 0) {
           showToast('Completa cantidad y monto en todos los productos');
           return;
@@ -2103,15 +2453,25 @@
           name: prod.name,
           pres,
           qty,
+          owner,
           subtotal: Number(sub.toFixed(2))
         });
         total += sub;
+        if (owner === 'Deysi') deysiTotal += sub;
+        else jesusTotal += sub;
       }
 
       if (deductStock) {
         items.forEach(it => {
           const prod = state.products.find(p => p.id === it.productId);
-          if (prod) prod.stock = Math.max(0, (prod.stock || 0) - it.qty);
+          if (prod) {
+            if (it.owner === 'Deysi') {
+              prod.stockDeysi = Math.max(0, (prod.stockDeysi || 0) - it.qty);
+            } else {
+              prod.stockJesus = Math.max(0, (prod.stockJesus || 0) - it.qty);
+            }
+            prod.stock = (prod.stockJesus || 0) + (prod.stockDeysi || 0);
+          }
         });
       }
 
@@ -2124,6 +2484,8 @@
         paymentMethod,
         note,
         total: Number(total.toFixed(2)),
+        jesusTotal: Number(jesusTotal.toFixed(2)),
+        deysiTotal: Number(deysiTotal.toFixed(2)),
         items
       };
 
@@ -2134,17 +2496,21 @@
       renderAdminProducts();
       renderInventoryTab();
       pushStateToCloud(true);
-      showToast('✅ Venta manual registrada en ingresos');
+      showToast('✅ Venta registrada con desglose Jesús / Deysi');
     }
 
     function deleteSale(saleId) {
-      if (!confirm('¿Eliminar esta venta? (Si descontó stock, se devolverá al almacén)')) return;
+      if (!confirm('¿Eliminar esta venta? (Se devolverá el stock al inventario correspondiente)')) return;
       const idx = state.sales.findIndex(s => s.id === saleId);
       if (idx === -1) return;
       const sale = state.sales[idx];
       (sale.items || []).forEach(it => {
         const prod = state.products.find(p => p.id === it.productId || p.name === it.name);
-        if (prod) prod.stock = (prod.stock || 0) + (it.qty || 0);
+        if (prod) {
+          if (it.owner === 'Deysi') prod.stockDeysi = (prod.stockDeysi || 0) + (it.qty || 0);
+          else prod.stockJesus = (prod.stockJesus || 0) + (it.qty || 0);
+          prod.stock = (prod.stockJesus || 0) + (prod.stockDeysi || 0);
+        }
       });
       state.sales.splice(idx, 1);
       renderSalesTab();
@@ -2153,7 +2519,61 @@
       pushStateToCloud(true);
     }
 
-    // INVENTARIO Y COMPRAS DE ABASTECIMIENTO
+    // INVENTARIO (TOTAL + JESÚS + DEYSI) Y COMPRAS DE ABASTECIMIENTO
+    function switchInventoryOwnerView(view) {
+      currentInvOwnerView = view;
+      ['ALL', 'Jesús', 'Deysi'].forEach(v => {
+        const btn = document.getElementById(`invViewBtn-${v}`);
+        if (!btn) return;
+        if (v === view) {
+          btn.className = v === 'Jesús'
+            ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-2xs transition'
+            : v === 'Deysi'
+              ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-purple-600 text-white shadow-2xs transition'
+              : 'py-2 px-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-2xs transition';
+        } else {
+          btn.className = 'py-2 px-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white/70 transition';
+        }
+      });
+      document.getElementById('quickOwnerAddBox').classList.add('hidden');
+      renderInventoryTab();
+    }
+
+    function toggleQuickOwnerAddBox(forceState = null) {
+      const box = document.getElementById('quickOwnerAddBox');
+      const show = forceState !== null ? forceState : box.classList.contains('hidden');
+      if (show && currentInvOwnerView !== 'ALL') {
+        document.getElementById('quickOwnerAddTitle').textContent = `Agregar stock al inventario de ${currentInvOwnerView}`;
+        const sel = document.getElementById('quickOwnerProdSelect');
+        sel.innerHTML = state.products.map(p => {
+          const cur = currentInvOwnerView === 'Jesús' ? (p.stockJesus || 0) : (p.stockDeysi || 0);
+          return `<option value="${p.id}">${p.name} (Actual ${currentInvOwnerView}: ${cur})</option>`;
+        }).join('');
+        document.getElementById('quickOwnerQtyInput').value = 1;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function confirmQuickOwnerAdd() {
+      if (currentInvOwnerView === 'ALL') return;
+      const prodId = document.getElementById('quickOwnerProdSelect').value;
+      const qty = Math.max(1, parseInt(document.getElementById('quickOwnerQtyInput').value) || 0);
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod || qty <= 0) return;
+
+      if (currentInvOwnerView === 'Jesús') prod.stockJesus = (prod.stockJesus || 0) + qty;
+      else prod.stockDeysi = (prod.stockDeysi || 0) + qty;
+      prod.stock = (prod.stockJesus || 0) + (prod.stockDeysi || 0);
+
+      toggleQuickOwnerAddBox(false);
+      renderInventoryTab();
+      renderAdminProducts();
+      pushStateToCloud(true);
+      showToast(`✅ +${qty} sumado al inventario de ${currentInvOwnerView}`);
+    }
+
     function populatePurchaseSelects() {
       const supSel = document.getElementById('purSupplier');
       const prevSup = supSel.value;
@@ -2222,6 +2642,9 @@
       if (show) {
         populatePurchaseSelects();
         populatePeriodSelect(document.getElementById('purPeriod'), false, getCurrentPeriodKey());
+        if (currentInvOwnerView === 'Jesús' || currentInvOwnerView === 'Deysi') {
+          document.getElementById('purOwner').value = currentInvOwnerView;
+        }
         document.getElementById('purNote').value = '';
         const defaultProdId = state.products.length ? state.products[0].id : '';
         purchaseDraftLines = [{ productId: defaultProdId, qty: 1, totalLineCost: '' }];
@@ -2270,7 +2693,7 @@
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Cantidad comprada (packs)</label>
+              <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Cantidad comprada</label>
               <input type="number" min="1" value="${line.qty}" oninput="updatePurchaseLine(${idx}, 'qty', this.value)"
                 class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold outline-none focus:border-emerald-600" />
             </div>
@@ -2319,6 +2742,7 @@
     }
 
     function savePurchase() {
+      const owner = document.getElementById('purOwner').value === 'Deysi' ? 'Deysi' : 'Jesús';
       const supplier = document.getElementById('purSupplier').value;
       const paymentMethod = document.getElementById('purPaymentMethod').value;
       const note = document.getElementById('purNote').value.trim();
@@ -2351,7 +2775,9 @@
       validItems.forEach(item => {
         const prod = state.products.find(p => p.id === item.productId);
         if (prod) {
-          prod.stock = (prod.stock || 0) + item.qty;
+          if (owner === 'Deysi') prod.stockDeysi = (prod.stockDeysi || 0) + item.qty;
+          else prod.stockJesus = (prod.stockJesus || 0) + item.qty;
+          prod.stock = (prod.stockJesus || 0) + (prod.stockDeysi || 0);
           prod.costPrice = item.unitCost;
         }
       });
@@ -2361,6 +2787,7 @@
         id: 'CMP-' + Date.now().toString().slice(-5),
         date: new Date().toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' }),
         period,
+        owner,
         supplier,
         paymentMethod,
         note,
@@ -2373,41 +2800,50 @@
       renderInventoryTab();
       renderAdminProducts();
       pushStateToCloud(true);
-      showToast(`✅ Compra guardada y sumada al stock`);
+      showToast(`✅ Compra sumada al inventario de ${owner}`);
     }
 
-    function adjustStockManual(productId, delta) {
+    function adjustOwnerStock(productId, owner, delta) {
       const p = state.products.find(x => x.id === productId);
       if (!p) return;
-      p.stock = Math.max(0, (p.stock || 0) + delta);
+      if (owner === 'Deysi') p.stockDeysi = Math.max(0, (p.stockDeysi || 0) + delta);
+      else p.stockJesus = Math.max(0, (p.stockJesus || 0) + delta);
+      p.stock = (p.stockJesus || 0) + (p.stockDeysi || 0);
       renderInventoryTab();
       renderAdminProducts();
       pushStateToCloud(false);
     }
 
     function resetAllStockToZero() {
-      if (!confirm('¿Poner el stock de TODOS los productos en 0?')) return;
-      state.products.forEach(p => { p.stock = 0; });
+      const targetName = currentInvOwnerView === 'ALL' ? 'TODOS (Jesús y Deysi)' : currentInvOwnerView;
+      if (!confirm(`¿Poner el stock de ${targetName} en 0?`)) return;
+      state.products.forEach(p => {
+        if (currentInvOwnerView === 'ALL' || currentInvOwnerView === 'Jesús') p.stockJesus = 0;
+        if (currentInvOwnerView === 'ALL' || currentInvOwnerView === 'Deysi') p.stockDeysi = 0;
+        p.stock = (p.stockJesus || 0) + (p.stockDeysi || 0);
+      });
       renderInventoryTab();
       renderAdminProducts();
       pushStateToCloud(true);
-      showToast('Stock reiniciado a 0');
+      showToast(`Stock de ${targetName} reiniciado a 0`);
     }
 
     function deletePurchase(purchaseId) {
-      if (!confirm('¿Eliminar este registro de compra? (También restará las cantidades del stock actual)')) return;
+      if (!confirm('¿Eliminar este registro de compra? (También restará las cantidades del stock correspondiente)')) return;
       const idx = state.purchases.findIndex(x => x.id === purchaseId);
       if (idx === -1) return;
       const pur = state.purchases[idx];
+      const owner = pur.owner === 'Deysi' ? 'Deysi' : 'Jesús';
 
       if (Array.isArray(pur.items)) {
         pur.items.forEach(it => {
           const prod = state.products.find(p => p.id === it.productId);
-          if (prod) prod.stock = Math.max(0, (prod.stock || 0) - (it.qty || 0));
+          if (prod) {
+            if (owner === 'Deysi') prod.stockDeysi = Math.max(0, (prod.stockDeysi || 0) - (it.qty || 0));
+            else prod.stockJesus = Math.max(0, (prod.stockJesus || 0) - (it.qty || 0));
+            prod.stock = (prod.stockJesus || 0) + (prod.stockDeysi || 0);
+          }
         });
-      } else if (pur.productId) {
-        const prod = state.products.find(p => p.id === pur.productId);
-        if (prod) prod.stock = Math.max(0, (prod.stock || 0) - (pur.qty || 0));
       }
 
       state.purchases.splice(idx, 1);
@@ -2426,32 +2862,98 @@
     function renderInventoryTab() {
       let totalCostVal = 0;
       let totalSaleVal = 0;
+      let sumJesusUnits = 0;
+      let sumDeysiUnits = 0;
+
+      state.products.forEach(p => {
+        sumJesusUnits += (p.stockJesus || 0);
+        sumDeysiUnits += (p.stockDeysi || 0);
+      });
+
+      const quickBtn = document.getElementById('quickOwnerAddBtn');
+      if (currentInvOwnerView === 'ALL') {
+        quickBtn.classList.add('hidden');
+        document.getElementById('invSectionHeading').textContent = 'Inventario Consolidado (Jesús + Deysi)';
+        document.getElementById('invListSubtitle').textContent = '📦 Stock Total en Almacén (Jesús + Deysi)';
+        document.getElementById('invKpiUnitsLabel').textContent = 'Stock Total (J + D)';
+        document.getElementById('invTotalUnitsValue').textContent = `${sumJesusUnits + sumDeysiUnits} und.`;
+        document.getElementById('invKpiUnitsSub').textContent = `👤 J: ${sumJesusUnits} · 👩 D: ${sumDeysiUnits}`;
+      } else {
+        quickBtn.classList.remove('hidden');
+        quickBtn.textContent = `+ Agregar a ${currentInvOwnerView}`;
+        document.getElementById('invSectionHeading').textContent = `Inventario Exclusivo de ${currentInvOwnerView}`;
+        document.getElementById('invListSubtitle').textContent = `📦 Stock en Almacén de ${currentInvOwnerView}`;
+        document.getElementById('invKpiUnitsLabel').textContent = `Stock ${currentInvOwnerView}`;
+        const ownerUnits = currentInvOwnerView === 'Jesús' ? sumJesusUnits : sumDeysiUnits;
+        document.getElementById('invTotalUnitsValue').textContent = `${ownerUnits} und.`;
+        document.getElementById('invKpiUnitsSub').textContent = currentInvOwnerView === 'Jesús' ? 'Almacén Jesús' : 'Almacén Deysi';
+      }
 
       const stockList = document.getElementById('inventoryStockList');
       stockList.innerHTML = state.products.map(p => {
-        const stock = p.stock || 0;
+        const sJ = p.stockJesus || 0;
+        const sD = p.stockDeysi || 0;
+        const activeStock = currentInvOwnerView === 'Jesús' ? sJ : currentInvOwnerView === 'Deysi' ? sD : (sJ + sD);
         const cost = p.costPrice || 0;
         const margin = cost > 0 ? (p.packPrice - cost) : 0;
-        totalCostVal += stock * cost;
-        totalSaleVal += stock * p.packPrice;
+        totalCostVal += activeStock * cost;
+        totalSaleVal += activeStock * p.packPrice;
         const pres = p.unitsCount > 1 ? `${p.unitType} x${p.unitsCount}` : p.unitType;
 
-        return `
-        <div class="bg-white border border-slate-200 rounded-2xl p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0 flex-1">
-            <p class="text-xs font-extrabold text-slate-900 leading-snug">${p.name} <span class="font-medium text-slate-400">(${pres})</span></p>
-            <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-slate-500 mt-0.5">
-              <span>Costo pack: <strong>${cost > 0 ? formatMoney(cost) : '—'}</strong></span>
-              <span>Venta pack: <strong>${formatMoney(p.packPrice)}</strong></span>
-              ${cost > 0 ? `<span class="text-emerald-700 font-bold">Ganancia: +${formatMoney(margin)}/pack</span>` : ''}
+        if (currentInvOwnerView === 'ALL') {
+          return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-3 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <p class="text-xs font-extrabold text-slate-900 leading-snug">${p.name} <span class="font-medium text-slate-400">(${pres})</span></p>
+                <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-slate-500 mt-0.5">
+                  <span>Costo: <strong>${cost > 0 ? formatMoney(cost) : '—'}</strong></span>
+                  <span>Venta: <strong>${formatMoney(p.packPrice)}</strong></span>
+                  ${cost > 0 ? `<span class="text-emerald-700 font-bold">Ganancia: +${formatMoney(margin)}</span>` : ''}
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold shrink-0 ${(sJ + sD) === 0 ? 'bg-rose-50 text-rose-600' : 'bg-slate-900 text-white'}">
+                Total: ${sJ + sD}
+              </span>
             </div>
-          </div>
-          <div class="flex items-center gap-1.5 bg-slate-100 rounded-xl p-1 border border-slate-200 shrink-0">
-            <button onclick="adjustStockManual('${p.id}', -1)" class="w-6 h-6 rounded-lg bg-white text-slate-700 font-extrabold text-xs shadow-2xs">-</button>
-            <span class="px-2 text-xs font-extrabold ${stock === 0 ? 'text-rose-600' : 'text-slate-900'}">${stock}</span>
-            <button onclick="adjustStockManual('${p.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-900 text-white font-extrabold text-xs shadow-2xs">+</button>
-          </div>
-        </div>`;
+            <div class="grid grid-cols-2 gap-2 pt-1.5 border-t border-slate-100">
+              <div class="flex items-center justify-between bg-blue-50/80 border border-blue-200/80 rounded-xl px-2.5 py-1">
+                <span class="text-[11px] font-extrabold text-blue-800">👤 Jesús:</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="adjustOwnerStock('${p.id}', 'Jesús', -1)" class="w-6 h-6 rounded-lg bg-white text-blue-800 font-extrabold text-xs shadow-2xs">-</button>
+                  <span class="w-5 text-center text-xs font-extrabold text-blue-950">${sJ}</span>
+                  <button onclick="adjustOwnerStock('${p.id}', 'Jesús', 1)" class="w-6 h-6 rounded-lg bg-blue-600 text-white font-extrabold text-xs shadow-2xs">+</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between bg-purple-50/80 border border-purple-200/80 rounded-xl px-2.5 py-1">
+                <span class="text-[11px] font-extrabold text-purple-800">👩 Deysi:</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="adjustOwnerStock('${p.id}', 'Deysi', -1)" class="w-6 h-6 rounded-lg bg-white text-purple-800 font-extrabold text-xs shadow-2xs">-</button>
+                  <span class="w-5 text-center text-xs font-extrabold text-purple-950">${sD}</span>
+                  <button onclick="adjustOwnerStock('${p.id}', 'Deysi', 1)" class="w-6 h-6 rounded-lg bg-purple-600 text-white font-extrabold text-xs shadow-2xs">+</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        } else {
+          const isDeysi = currentInvOwnerView === 'Deysi';
+          return `
+          <div class="bg-white border ${isDeysi ? 'border-purple-200' : 'border-blue-200'} rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-extrabold text-slate-900 leading-snug">${p.name} <span class="font-medium text-slate-400">(${pres})</span></p>
+              <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-slate-500 mt-0.5">
+                <span>Costo: <strong>${cost > 0 ? formatMoney(cost) : '—'}</strong></span>
+                <span>Venta: <strong>${formatMoney(p.packPrice)}</strong></span>
+                <span class="text-slate-400">(Total almacén: ${sJ + sD})</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 ${isDeysi ? 'bg-purple-50 border-purple-200' : 'bg-blue-50 border-blue-200'} rounded-xl p-1 border shrink-0">
+              <button onclick="adjustOwnerStock('${p.id}', '${currentInvOwnerView}', -1)" class="w-6 h-6 rounded-lg bg-white text-slate-700 font-extrabold text-xs shadow-2xs">-</button>
+              <span class="px-2 text-xs font-extrabold ${activeStock === 0 ? 'text-rose-600' : (isDeysi ? 'text-purple-900' : 'text-blue-900')}">${activeStock}</span>
+              <button onclick="adjustOwnerStock('${p.id}', '${currentInvOwnerView}', 1)" class="w-6 h-6 rounded-lg ${isDeysi ? 'bg-purple-600' : 'bg-blue-600'} text-white font-extrabold text-xs shadow-2xs">+</button>
+            </div>
+          </div>`;
+        }
       }).join('');
 
       document.getElementById('invTotalCostValue').textContent = formatMoney(totalCostVal);
@@ -2460,23 +2962,31 @@
       const purFilterEl = document.getElementById('purchasesPeriodFilter');
       populatePeriodSelect(purFilterEl, true, purFilterEl.value || 'ALL');
       const selectedPurPeriod = purFilterEl.value;
-      const visiblePurchases = state.purchases.filter(pur => selectedPurPeriod === 'ALL' || inferPeriodFromRecord(pur) === selectedPurPeriod);
+      const visiblePurchases = state.purchases.filter(pur => {
+        const matchPeriod = selectedPurPeriod === 'ALL' || inferPeriodFromRecord(pur) === selectedPurPeriod;
+        const matchOwner = currentInvOwnerView === 'ALL' || (pur.owner || 'Jesús') === currentInvOwnerView;
+        return matchPeriod && matchOwner;
+      });
 
       const historyList = document.getElementById('purchasesHistoryList');
       if (!visiblePurchases.length) {
-        historyList.innerHTML = `<div class="text-center py-6 bg-slate-50 rounded-2xl text-xs text-slate-400">No hay compras registradas en este periodo.</div>`;
+        historyList.innerHTML = `<div class="text-center py-6 bg-slate-50 rounded-2xl text-xs text-slate-400">No hay compras registradas en esta vista/periodo.</div>`;
         return;
       }
 
       historyList.innerHTML = visiblePurchases.map(pur => {
+        const ownerBadge = pur.owner === 'Deysi'
+          ? `<span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md font-extrabold">👩 Deysi</span>`
+          : `<span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-md font-extrabold">👤 Jesús</span>`;
         const itemsHtml = Array.isArray(pur.items)
-          ? pur.items.map(it => `<div class="text-xs text-slate-700">• <strong>${it.qty}x</strong> ${it.productName} (${it.pres}) — Costo pack: <strong>${formatMoney(it.unitCost)}</strong> (Subtotal: <strong>${formatMoney(it.totalCost)}</strong>)</div>`).join('')
-          : `<div class="text-xs text-slate-700">• <strong>${pur.qty}x</strong> ${pur.productName} (${pur.pres}) — Costo pack: <strong>${formatMoney(pur.unitCost)}</strong></div>`;
+          ? pur.items.map(it => `<div class="text-xs text-slate-700">• <strong>${it.qty}x</strong> ${it.productName} (${it.pres}) — Costo: <strong>${formatMoney(it.unitCost)}</strong> (Sub: <strong>${formatMoney(it.totalCost)}</strong>)</div>`).join('')
+          : '';
 
         return `
         <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              ${ownerBadge}
               <span class="bg-slate-200/80 text-slate-800 px-2 py-0.5 rounded-md font-extrabold">📅 ${inferPeriodFromRecord(pur)}</span>
               <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-md font-bold text-slate-800">🏪 ${pur.supplier}</span>
               <span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md font-bold">💳 ${pur.paymentMethod}</span>
