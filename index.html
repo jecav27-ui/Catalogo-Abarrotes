@@ -233,77 +233,10 @@
             </div>
           </div>
 
-          <!-- FORMULARIO CREAR / EDITAR PRODUCTO -->
-          <div id="productFormCard" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 id="productFormTitle" class="text-sm font-extrabold text-slate-800">Nuevo Producto</h4>
-              <button onclick="closeProductForm()" class="text-xs text-slate-400 hover:text-slate-600 font-bold">Cerrar X</button>
-            </div>
-            <input type="hidden" id="editProdId" />
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="sm:col-span-1">
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Marca (opcional)</label>
-                <input id="prodBrand" type="text" placeholder="Ej. GLORIA, PRIMOR" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs uppercase outline-none focus:border-blue-500" />
-              </div>
-              <div class="sm:col-span-1">
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del producto</label>
-                <input id="prodName" type="text" placeholder="Ej. Leche Azul Tarro 400g" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
-              </div>
-              <div class="sm:col-span-1">
-                <div class="flex items-center justify-between mb-1">
-                  <label class="text-[11px] font-bold text-slate-600">Categoría</label>
-                  <button type="button" onclick="promptAddCategory()" class="text-[11px] font-bold text-blue-600">+ Nueva</button>
-                </div>
-                <select id="prodCategory" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500"></select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2.5">
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <label class="text-[11px] font-bold text-slate-600">Presentación</label>
-                  <button type="button" onclick="promptAddUnitType()" class="text-[11px] font-bold text-blue-600">+ Nuevo</button>
-                </div>
-                <select id="prodUnitType" onchange="updateFormPreview()" class="w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Unidades que trae</label>
-                <input id="prodUnitsCount" type="number" min="1" value="6" oninput="updateFormPreview()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Precio venta c/u (S/)</label>
-                <input id="prodUnitPrice" type="number" step="0.01" min="0" placeholder="4.70" oninput="updateFormPreview()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
-              <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-                <span class="text-emerald-800 font-medium">Precio venta pack:</span>
-                <strong id="formPackTotalPreview" class="text-emerald-700 font-extrabold text-sm">S/ 0.00</strong>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-blue-700 mb-1">Stock Jesús</label>
-                <input id="prodStockJesus" type="number" min="0" value="0" class="w-full px-3 py-2 bg-white border border-blue-200 rounded-xl text-xs font-bold outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-purple-700 mb-1">Stock Deysi</label>
-                <input id="prodStockDeysi" type="number" min="0" value="0" class="w-full px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs font-bold outline-none focus:border-purple-500" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">URL de imagen (opcional)</label>
-                <input id="prodImageUrl" type="text" placeholder="https://..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">O subir foto desde galería</label>
-                <input id="prodImageFile" type="file" accept="image/*" onchange="handleImageUpload(event)" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-600" />
-              </div>
-            </div>
-
-            <button onclick="saveProduct()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3 rounded-xl transition">Guardar y Sincronizar Producto</button>
+          <!-- BUSCADOR RÁPIDO EN ADMIN PRODUCTOS -->
+          <div class="relative">
+            <input id="adminProductSearch" type="text" oninput="renderAdminProducts()" placeholder="Filtrar productos en lista admin..."
+              class="w-full px-3.5 py-2 bg-slate-100 border border-transparent focus:border-blue-500 focus:bg-white rounded-xl text-xs outline-none transition" />
           </div>
 
           <!-- LISTA ADMIN DE PRODUCTOS CON TOGGLE RÁPIDO -->
@@ -312,7 +245,6 @@
 
         <!-- TAB VENTAS -->
         <div id="adminTab-sales" class="hidden space-y-4">
-          <!-- Selector de Periodo Mensual para Ventas -->
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="text-xs font-extrabold text-slate-700">📅 Periodo:</span>
@@ -321,7 +253,6 @@
             <button type="button" onclick="promptAddCustomPeriod('sales')" class="text-[11px] font-bold text-blue-600 hover:underline">+ Otro mes</button>
           </div>
 
-          <!-- Resumen Financiero del Periodo + Desglose Jesús y Deysi -->
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
             <div class="bg-emerald-600 text-white rounded-2xl p-3">
               <p class="text-[10px] text-emerald-100 font-semibold">Ingresos Ventas Total</p>
@@ -348,7 +279,6 @@
             </div>
           </div>
 
-          <!-- Acciones para registrar venta -->
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Registro de Ventas</h4>
             <div class="flex items-center gap-2">
@@ -471,7 +401,6 @@
             <button onclick="saveManualSale()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">Guardar Venta en Ingresos</button>
           </div>
 
-          <!-- LISTADO DE VENTAS DEL PERIODO -->
           <div id="salesHistoryList" class="space-y-2.5"></div>
         </div>
 
@@ -510,13 +439,19 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 id="invSectionHeading" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Inventario Total (Jesús + Deysi)</h4>
+          <!-- BOTONES DE EXPORTACIÓN DE INVENTARIO (PDF + EXCEL CSV) Y COMPRA -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="openInventoryPdfPreview()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs transition">📄 PDF Inventario</button>
+              <button onclick="exportInventoryExcel()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs transition">📗 Excel Inventario</button>
+            </div>
             <div class="flex items-center gap-1.5">
               <button onclick="toggleQuickOwnerAddBox()" id="quickOwnerAddBtn" class="hidden bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs">+ Agregar Stock</button>
-              <button onclick="togglePurchaseForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs">+ Registrar Compra</button>
+              <button onclick="togglePurchaseForm()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs">+ Registrar Compra</button>
             </div>
           </div>
+
+          <h4 id="invSectionHeading" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Inventario Total (Jesús + Deysi)</h4>
 
           <!-- CAJA RÁPIDA PARA AGREGAR STOCK DIRECTO A JESÚS O DEYSI -->
           <div id="quickOwnerAddBox" class="hidden bg-blue-50 border border-blue-200 rounded-2xl p-3.5 space-y-2.5">
@@ -705,13 +640,105 @@
     </div>
   </div>
 
-  <!-- MODAL: CATÁLOGO PDF PARA IMPRIMIR / COMPARTIR -->
-  <div id="catalogPdfModal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs hidden flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-white w-full max-w-3xl rounded-3xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+  <!-- MODAL FLOTANTE: CREAR / EDITAR PRODUCTO (ENCIMA DE TODO SIN HACER SCROLL) -->
+  <div id="productFormModal" class="fixed inset-0 z-[60] bg-slate-900/70 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl animate-slide-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h4 id="productFormTitle" class="text-base font-extrabold text-slate-900">Editar Producto</h4>
+          <p class="text-[11px] text-slate-500">Modifica precios, costo, stock o presentación</p>
+        </div>
+        <button onclick="closeProductForm()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs">X</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-3">
+        <input type="hidden" id="editProdId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Marca (opcional)</label>
+            <input id="prodBrand" type="text" placeholder="Ej. GLORIA, PRIMOR" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs uppercase outline-none focus:border-blue-500 focus:bg-white" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-bold text-slate-600">Categoría</label>
+              <button type="button" onclick="promptAddCategory()" class="text-[11px] font-bold text-blue-600">+ Nueva</button>
+            </div>
+            <select id="prodCategory" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500 focus:bg-white"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del producto</label>
+          <input id="prodName" type="text" placeholder="Ej. Leche Azul Tarro 400g" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold outline-none focus:border-blue-500 focus:bg-white" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-bold text-slate-600">Presentación</label>
+              <button type="button" onclick="promptAddUnitType()" class="text-[11px] font-bold text-blue-600">+ Nuevo</button>
+            </div>
+            <select id="prodUnitType" onchange="updateFormPreview()" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500 focus:bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Unidades que trae</label>
+            <input id="prodUnitsCount" type="number" min="1" value="6" oninput="updateFormPreview()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-blue-500 focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Precio venta c/u (S/)</label>
+            <input id="prodUnitPrice" type="number" step="0.01" min="0" placeholder="4.70" oninput="updateFormPreview()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-blue-500 focus:bg-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+            <span class="text-emerald-800 font-medium">Venta pack:</span>
+            <strong id="formPackTotalPreview" class="text-emerald-700 font-extrabold text-sm">S/ 0.00</strong>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Costo compra pack (S/)</label>
+            <input id="prodCostPrice" type="number" step="0.01" min="0" placeholder="0.00" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-blue-500 focus:bg-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-blue-700 mb-1">👤 Stock Jesús</label>
+            <input id="prodStockJesus" type="number" min="0" value="0" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-xl text-xs font-extrabold outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-purple-700 mb-1">👩 Stock Deysi</label>
+            <input id="prodStockDeysi" type="number" min="0" value="0" class="w-full px-3 py-2 bg-purple-50/50 border border-purple-200 rounded-xl text-xs font-extrabold outline-none focus:border-purple-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">URL de imagen (opcional)</label>
+            <input id="prodImageUrl" type="text" placeholder="https://..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500 focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">O subir foto desde galería</label>
+            <input id="prodImageFile" type="file" accept="image/*" onchange="handleImageUpload(event)" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-600" />
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-100 bg-slate-50 rounded-b-3xl flex gap-2">
+        <button onclick="closeProductForm()" class="px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-600 font-bold text-xs">Cancelar</button>
+        <button onclick="saveProduct()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">Guardar y Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CATÁLOGO / INVENTARIO PDF PARA IMPRIMIR / COMPARTIR -->
+  <div id="catalogPdfModal" class="fixed inset-0 z-[60] bg-slate-900/70 backdrop-blur-xs hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white w-full max-w-4xl rounded-3xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900">📄 Catálogo de Precios (PDF / Impresión)</h3>
-          <p class="text-[11px] text-slate-500">Guarda como PDF desde imprimir o envíalo a tus clientes sin internet</p>
+          <h3 id="pdfModalHeading" class="text-base font-extrabold text-slate-900">📄 Vista Previa PDF / Impresión</h3>
+          <p id="pdfModalSubheading" class="text-[11px] text-slate-500">Guarda como PDF desde imprimir o envíalo por WhatsApp</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="window.print()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-xs transition">🖨️ Guardar PDF / Imprimir</button>
@@ -719,13 +746,13 @@
         </div>
       </div>
       <div class="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-100">
-        <div id="printableCatalogSheet" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 mx-auto max-w-2xl space-y-4"></div>
+        <div id="printableCatalogSheet" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 mx-auto max-w-3xl space-y-4"></div>
       </div>
     </div>
   </div>
 
   <!-- MODAL: TEXTO DE LISTA DE PRECIOS PARA WHATSAPP -->
-  <div id="catalogWaModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="catalogWaModal" class="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl animate-slide-up">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <div>
@@ -745,7 +772,7 @@
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
     const HARDCODED_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAT27jvAnQf1DyByZzzyje3I9ORR3soERpYbhMSGPS31pX0NlFQ3K1XIqIySUbZciW/exec";
@@ -847,7 +874,8 @@
         campaignBanner: '',
         msgHeader: '🛒 *NUEVO PEDIDO MAYORISTA*\nHola, te envío mi lista de productos:',
         msgFooter: 'Quedo atento para coordinar el día de entrega en mi tienda. ¡Gracias!',
-        pin: '1234'
+        pin: '1234',
+        seedInitialized: false
       },
       categories: ['Todos', 'Aceites', 'Lácteos', 'Fideos', 'Abarrotes Básicos', 'Conservas', 'Postres y Dulces', 'Galletas y Chocolates', 'Hogar', 'Campaña'],
       unitTypes: ['Pack', 'Sixpack', 'Caja', 'Paquete', 'Bolsa', 'Fardo', 'Saco', 'Unidad'],
@@ -864,6 +892,7 @@
         'Efectivo'
       ],
       periods: ['Noviembre 26', 'Diciembre 26', 'Enero 27', 'Febrero 27', 'Marzo 27'],
+      deletedProductIds: [],
       products: DEFAULT_PRODUCTS,
       sales: [],
       purchases: [],
@@ -890,10 +919,13 @@
       const baseCats = ['Todos', 'Aceites', 'Lácteos', 'Fideos', 'Abarrotes Básicos', 'Conservas', 'Postres y Dulces', 'Galletas y Chocolates', 'Hogar', 'Campaña'];
       const rawCats = Array.isArray(rawState.categories) && rawState.categories.length ? rawState.categories : [];
       const mergedCats = Array.from(new Set([...baseCats, ...rawCats]));
+      const deletedIds = Array.isArray(rawState.deletedProductIds) ? rawState.deletedProductIds : [];
+      const deletedSet = new Set(deletedIds);
 
       const merged = {
         ...DEFAULT_STATE,
         ...rawState,
+        deletedProductIds: deletedIds,
         categories: mergedCats,
         settings: {
           ...DEFAULT_STATE.settings,
@@ -911,38 +943,45 @@
       const seedById = {};
       EXCEL_CATALOG_SEED.forEach(sp => { seedById[sp.id] = sp; });
 
-      const existingList = Array.isArray(merged.products) ? merged.products : [];
+      const hasExistingProducts = Array.isArray(rawState.products) && rawState.products.length > 0;
+      const existingList = hasExistingProducts ? rawState.products : [...DEFAULT_PRODUCTS];
       const seenIds = new Set();
 
-      merged.products = existingList.map(p => {
-        seenIds.add(p.id);
-        const seed = seedById[p.id];
-        let img = p.image || '';
-        if (REAL_PRODUCT_IMAGES[p.id] && (!img || img.startsWith('data:image/svg+xml'))) {
-          img = REAL_PRODUCT_IMAGES[p.id].url || REAL_PRODUCT_IMAGES[p.id].fallback;
-        }
+      merged.products = existingList
+        .filter(p => p && !deletedSet.has(p.id))
+        .map(p => {
+          seenIds.add(p.id);
+          const seed = seedById[p.id];
+          let img = p.image || '';
+          if (REAL_PRODUCT_IMAGES[p.id] && (!img || img.startsWith('data:image/svg+xml'))) {
+            img = REAL_PRODUCT_IMAGES[p.id].url || REAL_PRODUCT_IMAGES[p.id].fallback;
+          }
 
-        const hasSplitStock = typeof p.stockJesus === 'number' || typeof p.stockDeysi === 'number';
-        let stockJesus = hasSplitStock ? Number(p.stockJesus || 0) : (seed ? seed.stockJesus : Number(p.stock || 0));
-        let stockDeysi = hasSplitStock ? Number(p.stockDeysi || 0) : (seed ? seed.stockDeysi : 0);
-        const totalStock = stockJesus + stockDeysi;
+          const hasSplitStock = typeof p.stockJesus === 'number' || typeof p.stockDeysi === 'number';
+          let stockJesus = hasSplitStock ? Number(p.stockJesus || 0) : (seed ? seed.stockJesus : Number(p.stock || 0));
+          let stockDeysi = hasSplitStock ? Number(p.stockDeysi || 0) : (seed ? seed.stockDeysi : 0);
+          const totalStock = stockJesus + stockDeysi;
 
-        return {
-          ...(seed || {}),
-          ...p,
-          image: img,
-          costPrice: (typeof p.costPrice === 'number' && p.costPrice > 0) ? p.costPrice : (seed ? seed.costPrice : 0),
-          stockJesus,
-          stockDeysi,
-          stock: totalStock
-        };
-      });
+          return {
+            ...(seed || {}),
+            ...p,
+            image: img,
+            costPrice: (typeof p.costPrice === 'number' && p.costPrice > 0) ? p.costPrice : (seed ? seed.costPrice : 0),
+            stockJesus,
+            stockDeysi,
+            stock: totalStock
+          };
+        });
 
-      EXCEL_CATALOG_SEED.forEach(sp => {
-        if (!seenIds.has(sp.id)) {
-          merged.products.push({ ...sp });
-        }
-      });
+      // Solo agrega productos semilla si nunca se inicializó el catálogo y no fueron eliminados por el usuario
+      if (!hasExistingProducts && !merged.settings.seedInitialized) {
+        EXCEL_CATALOG_SEED.forEach(sp => {
+          if (!seenIds.has(sp.id) && !deletedSet.has(sp.id)) {
+            merged.products.push({ ...sp });
+          }
+        });
+      }
+      merged.settings.seedInitialized = true;
 
       if (HARDCODED_SCRIPT_URL) merged.settings.scriptUrl = HARDCODED_SCRIPT_URL;
       return merged;
@@ -1041,8 +1080,12 @@
         const data = await readFromAppsScript(url);
         if (data && data.ok) {
           if (data.state) {
+            const localDeleted = Array.isArray(state.deletedProductIds) ? state.deletedProductIds : [];
+            const cloudDeleted = Array.isArray(data.state.deletedProductIds) ? data.state.deletedProductIds : [];
+            const mergedDeleted = Array.from(new Set([...localDeleted, ...cloudDeleted]));
             state = ensureStateIntegrity({
               ...data.state,
+              deletedProductIds: mergedDeleted,
               orders: Array.isArray(data.orders) ? data.orders : (data.state.orders || state.orders)
             });
           } else if (Array.isArray(data.orders)) {
@@ -1134,6 +1177,7 @@
           periods: state.periods,
           suppliers: state.suppliers,
           paymentMethods: state.paymentMethods,
+          deletedProductIds: state.deletedProductIds || [],
           products: cleanProducts,
           sales: state.sales,
           purchases: state.purchases,
@@ -1566,7 +1610,7 @@
       if (tab === 'orders') renderAdminOrders();
     }
 
-    // PRODUCTOS ADMIN
+    // PRODUCTOS ADMIN (CON VENTANA EMERGENTE / MODAL FLOTANTE)
     function populateFormSelects() {
       const catSel = document.getElementById('prodCategory');
       catSel.innerHTML = state.categories.filter(c => c !== 'Todos').map(c => `<option value="${c}">${c}</option>`).join('');
@@ -1576,10 +1620,10 @@
 
     function openProductForm(productId = null) {
       populateFormSelects();
-      const card = document.getElementById('productFormCard');
-      card.classList.remove('hidden');
+      const modal = document.getElementById('productFormModal');
       if (productId) {
         const p = state.products.find(x => x.id === productId);
+        if (!p) return;
         document.getElementById('productFormTitle').textContent = 'Editar Producto';
         document.getElementById('editProdId').value = p.id;
         document.getElementById('prodBrand').value = p.brand || '';
@@ -1588,9 +1632,10 @@
         document.getElementById('prodUnitType').value = p.unitType;
         document.getElementById('prodUnitsCount').value = p.unitsCount;
         document.getElementById('prodUnitPrice').value = p.unitPrice;
+        document.getElementById('prodCostPrice').value = p.costPrice || 0;
         document.getElementById('prodStockJesus').value = p.stockJesus || 0;
         document.getElementById('prodStockDeysi').value = p.stockDeysi || 0;
-        document.getElementById('prodImageUrl').value = p.image.startsWith('data:') ? '' : p.image;
+        document.getElementById('prodImageUrl').value = (p.image && p.image.startsWith('data:')) ? '' : (p.image || '');
       } else {
         document.getElementById('productFormTitle').textContent = 'Nuevo Producto';
         document.getElementById('editProdId').value = '';
@@ -1598,15 +1643,17 @@
         document.getElementById('prodName').value = '';
         document.getElementById('prodUnitsCount').value = 6;
         document.getElementById('prodUnitPrice').value = '';
+        document.getElementById('prodCostPrice').value = '';
         document.getElementById('prodStockJesus').value = 0;
         document.getElementById('prodStockDeysi').value = 0;
         document.getElementById('prodImageUrl').value = '';
       }
       updateFormPreview();
+      modal.classList.remove('hidden');
     }
 
     function closeProductForm() {
-      document.getElementById('productFormCard').classList.add('hidden');
+      document.getElementById('productFormModal').classList.add('hidden');
     }
 
     function updateFormPreview() {
@@ -1648,6 +1695,7 @@
       const unitsCount = Math.max(1, parseInt(document.getElementById('prodUnitsCount').value) || 1);
       const unitPrice = parseFloat(document.getElementById('prodUnitPrice').value) || 0;
       const packPrice = Number((unitsCount * unitPrice).toFixed(2));
+      const costPrice = Math.max(0, parseFloat(document.getElementById('prodCostPrice').value) || 0);
       const stockJesus = Math.max(0, parseInt(document.getElementById('prodStockJesus').value) || 0);
       const stockDeysi = Math.max(0, parseInt(document.getElementById('prodStockDeysi').value) || 0);
       const stock = stockJesus + stockDeysi;
@@ -1667,7 +1715,7 @@
         if (idx !== -1) {
           state.products[idx] = {
             ...state.products[idx],
-            brand, name, category, unitType, unitsCount, unitPrice, packPrice, stockJesus, stockDeysi, stock,
+            brand, name, category, unitType, unitsCount, unitPrice, packPrice, costPrice, stockJesus, stockDeysi, stock,
             image: safeImg || state.products[idx].image
           };
         }
@@ -1677,7 +1725,7 @@
           id: newId,
           brand,
           name, category, unitType, unitsCount, unitPrice, packPrice,
-          costPrice: 0,
+          costPrice,
           stockJesus,
           stockDeysi,
           stock,
@@ -1707,8 +1755,7 @@
       const p = state.products.find(x => x.id === id);
       if (!p) return;
       populateFormSelects();
-      const card = document.getElementById('productFormCard');
-      card.classList.remove('hidden');
+      const modal = document.getElementById('productFormModal');
       document.getElementById('productFormTitle').textContent = 'Copiar Producto (Nuevo)';
       document.getElementById('editProdId').value = '';
       document.getElementById('prodBrand').value = p.brand || '';
@@ -1717,16 +1764,21 @@
       document.getElementById('prodUnitType').value = p.unitType;
       document.getElementById('prodUnitsCount').value = p.unitsCount;
       document.getElementById('prodUnitPrice').value = p.unitPrice;
+      document.getElementById('prodCostPrice').value = p.costPrice || 0;
       document.getElementById('prodStockJesus').value = p.stockJesus || 0;
       document.getElementById('prodStockDeysi').value = p.stockDeysi || 0;
       document.getElementById('prodImageUrl').value = p.image || '';
       updateFormPreview();
-      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      modal.classList.remove('hidden');
       showToast('📋 Datos copiados: edita lo que necesites y guarda');
     }
 
     function deleteProduct(id) {
       if (!confirm('¿Eliminar este producto definitivamente?')) return;
+      if (!Array.isArray(state.deletedProductIds)) state.deletedProductIds = [];
+      if (!state.deletedProductIds.includes(id)) {
+        state.deletedProductIds.push(id);
+      }
       state.products = state.products.filter(p => p.id !== id);
       delete cart[id];
       renderAdminProducts();
@@ -1734,10 +1786,13 @@
       renderCatalog();
       updateFloatingCart();
       pushStateToCloud(true);
+      showToast('🗑️ Producto eliminado permanentemente');
     }
 
-    // CATÁLOGO PDF IMPRIMIBLE Y TEXTO DE LISTA DE PRECIOS PARA WHATSAPP
+    // CATÁLOGO PDF IMPRIMIBLE, INVENTARIO PDF Y EXCEL (CSV CON FÓRMULAS/COLUMNAS COMPLETAS)
     function openCatalogPdfPreview() {
+      document.getElementById('pdfModalHeading').textContent = '📄 Catálogo de Precios (PDF / Impresión)';
+      document.getElementById('pdfModalSubheading').textContent = 'Guarda como PDF desde imprimir o envíalo a tus clientes sin internet';
       const activeProducts = state.products.filter(p => p.active);
       const sheet = document.getElementById('printableCatalogSheet');
       const todayStr = new Date().toLocaleDateString('es-PE', { day: '2-digit', month: 'long', year: 'numeric' });
@@ -1821,6 +1876,214 @@
       document.getElementById('catalogPdfModal').classList.remove('hidden');
     }
 
+    function openInventoryPdfPreview() {
+      document.getElementById('pdfModalHeading').textContent = '📊 Reporte de Inventario y Ganancias (PDF)';
+      document.getElementById('pdfModalSubheading').textContent = 'Stock Jesús, Stock Deysi, Total, Costos, Precios de Venta y Ganancia';
+      const sheet = document.getElementById('printableCatalogSheet');
+      const todayStr = new Date().toLocaleDateString('es-PE', { day: '2-digit', month: 'long', year: 'numeric' });
+
+      let sumJ = 0, sumD = 0, sumTotal = 0, sumCapital = 0, sumSaleVal = 0, sumProfitVal = 0;
+
+      const rowsHtml = state.products.map((p, idx) => {
+        const sJ = Number(p.stockJesus || 0);
+        const sD = Number(p.stockDeysi || 0);
+        const sTot = sJ + sD;
+        const costPack = Number(p.costPrice || 0);
+        const salePack = Number(p.packPrice || 0);
+        const profitPack = costPack > 0 ? (salePack - costPack) : 0;
+        const totalProfitStock = profitPack * sTot;
+
+        sumJ += sJ;
+        sumD += sD;
+        sumTotal += sTot;
+        sumCapital += costPack * sTot;
+        sumSaleVal += salePack * sTot;
+        sumProfitVal += totalProfitStock;
+
+        const pres = p.unitsCount > 1 ? `${p.unitType} x${p.unitsCount}` : p.unitType;
+        return `
+          <tr class="${sTot === 0 ? 'bg-slate-50/70 text-slate-400' : 'text-slate-800'}">
+            <td class="py-1.5 px-1.5 text-[10px] font-bold">${idx + 1}</td>
+            <td class="py-1.5 px-1.5">
+              <div class="font-extrabold leading-tight text-slate-900">${p.name}</div>
+              <div class="text-[10px] text-slate-500">${p.category} · ${pres}</div>
+            </td>
+            <td class="py-1.5 px-1.5 text-center font-bold text-blue-700">${sJ}</td>
+            <td class="py-1.5 px-1.5 text-center font-bold text-purple-700">${sD}</td>
+            <td class="py-1.5 px-1.5 text-center font-extrabold text-slate-900 bg-slate-100/80">${sTot}</td>
+            <td class="py-1.5 px-1.5 text-right font-semibold">${costPack > 0 ? formatMoney(costPack) : '—'}</td>
+            <td class="py-1.5 px-1.5 text-right font-bold text-slate-900">${formatMoney(salePack)}</td>
+            <td class="py-1.5 px-1.5 text-right font-extrabold ${profitPack > 0 ? 'text-emerald-700' : 'text-slate-400'}">${costPack > 0 ? formatMoney(profitPack) : '—'}</td>
+            <td class="py-1.5 px-1.5 text-right font-extrabold ${totalProfitStock > 0 ? 'text-emerald-800 bg-emerald-50/60' : 'text-slate-400'}">${costPack > 0 ? formatMoney(totalProfitStock) : '—'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      sheet.innerHTML = `
+        <div class="border-b-2 border-slate-900 pb-3 flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">REPORTE DE INVENTARIO — ${state.settings.storeName || 'Abarrotes Mayorista'}</h2>
+            <p class="text-xs text-slate-600 font-medium">Consolidado de Almacén Jesús y Deysi · Valorización y Márgenes</p>
+          </div>
+          <div class="text-right">
+            <span class="inline-block bg-slate-900 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md">Inventario General</span>
+            <p class="text-[11px] text-slate-500 mt-1">Fecha: ${todayStr}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="bg-slate-100 rounded-xl p-2.5 border border-slate-200">
+            <p class="text-[10px] font-bold text-slate-500 uppercase">Stock Total</p>
+            <p class="text-sm font-extrabold text-slate-900 mt-0.5">${sumTotal} und.</p>
+            <p class="text-[10px] text-slate-600">J: ${sumJ} · D: ${sumD}</p>
+          </div>
+          <div class="bg-amber-50 rounded-xl p-2.5 border border-amber-200">
+            <p class="text-[10px] font-bold text-amber-800 uppercase">Capital (Costo)</p>
+            <p class="text-sm font-extrabold text-amber-900 mt-0.5">${formatMoney(sumCapital)}</p>
+          </div>
+          <div class="bg-blue-50 rounded-xl p-2.5 border border-blue-200">
+            <p class="text-[10px] font-bold text-blue-800 uppercase">Valor Venta Total</p>
+            <p class="text-sm font-extrabold text-blue-900 mt-0.5">${formatMoney(sumSaleVal)}</p>
+          </div>
+          <div class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-200">
+            <p class="text-[10px] font-bold text-emerald-800 uppercase">Ganancia Proyectada</p>
+            <p class="text-sm font-extrabold text-emerald-800 mt-0.5">${formatMoney(sumProfitVal)}</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="bg-slate-900 text-white text-[10px] uppercase">
+                <th class="py-2 px-1.5">#</th>
+                <th class="py-2 px-1.5">Producto / Presentación</th>
+                <th class="py-2 px-1.5 text-center">Jesús</th>
+                <th class="py-2 px-1.5 text-center">Deysi</th>
+                <th class="py-2 px-1.5 text-center">Total</th>
+                <th class="py-2 px-1.5 text-right">Costo c/u</th>
+                <th class="py-2 px-1.5 text-right">Venta c/u</th>
+                <th class="py-2 px-1.5 text-right">Gan. c/u</th>
+                <th class="py-2 px-1.5 text-right">Gan. Stock</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 border-b-2 border-slate-900">
+              ${rowsHtml}
+            </tbody>
+            <tfoot>
+              <tr class="bg-slate-100 font-extrabold text-xs text-slate-900">
+                <td colspan="2" class="py-2 px-1.5 text-right uppercase">Totales Generales:</td>
+                <td class="py-2 px-1.5 text-center text-blue-700">${sumJ}</td>
+                <td class="py-2 px-1.5 text-center text-purple-700">${sumD}</td>
+                <td class="py-2 px-1.5 text-center">${sumTotal}</td>
+                <td class="py-2 px-1.5 text-right">${formatMoney(sumCapital)}</td>
+                <td class="py-2 px-1.5 text-right">${formatMoney(sumSaleVal)}</td>
+                <td class="py-2 px-1.5 text-right">—</td>
+                <td class="py-2 px-1.5 text-right text-emerald-700">${formatMoney(sumProfitVal)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('catalogPdfModal').classList.remove('hidden');
+    }
+
+    function exportInventoryExcel() {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const esc = (val) => `"${String(val == null ? '' : val).replace(/"/g, '""')}"`;
+
+      const headers = [
+        'N°',
+        'Categoría',
+        'Marca',
+        'Producto',
+        'Presentación',
+        'Unidades por Pack',
+        'Stock Jesús',
+        'Stock Deysi',
+        'Cantidad Total',
+        'Costo por Pack/Unidad (S/)',
+        'Precio Venta por Pack/Unidad (S/)',
+        'Precio Venta Unitario Suelto (S/)',
+        'Ganancia por Pack/Unidad (S/)',
+        'Capital Total en Stock (S/)',
+        'Valor Venta Total en Stock (S/)',
+        'Ganancia Total Proyectada en Stock (S/)'
+      ];
+
+      let sumJ = 0, sumD = 0, sumTot = 0, sumCap = 0, sumSale = 0, sumProf = 0;
+
+      const dataRows = state.products.map((p, idx) => {
+        const sJ = Number(p.stockJesus || 0);
+        const sD = Number(p.stockDeysi || 0);
+        const sTot = sJ + sD;
+        const costPack = Number(p.costPrice || 0);
+        const salePack = Number(p.packPrice || 0);
+        const unitSale = Number(p.unitPrice || 0);
+        const profitUnit = costPack > 0 ? Number((salePack - costPack).toFixed(2)) : 0;
+        const capStock = Number((costPack * sTot).toFixed(2));
+        const saleStock = Number((salePack * sTot).toFixed(2));
+        const profStock = Number((profitUnit * sTot).toFixed(2));
+
+        sumJ += sJ;
+        sumD += sD;
+        sumTot += sTot;
+        sumCap += capStock;
+        sumSale += saleStock;
+        sumProf += profStock;
+
+        return [
+          idx + 1,
+          esc(p.category || ''),
+          esc(inferProductBrand(p)),
+          esc(p.name || ''),
+          esc(p.unitType || 'Pack'),
+          Number(p.unitsCount || 1),
+          sJ,
+          sD,
+          sTot,
+          costPack.toFixed(2),
+          salePack.toFixed(2),
+          unitSale.toFixed(2),
+          profitUnit.toFixed(2),
+          capStock.toFixed(2),
+          saleStock.toFixed(2),
+          profStock.toFixed(2)
+        ].join(';');
+      });
+
+      const totalRow = [
+        '',
+        '',
+        '',
+        esc('TOTALES GENERALES'),
+        '',
+        '',
+        sumJ,
+        sumD,
+        sumTot,
+        '',
+        '',
+        '',
+        '',
+        sumCap.toFixed(2),
+        sumSale.toFixed(2),
+        sumProf.toFixed(2)
+      ].join(';');
+
+      const csvContent = '\uFEFF' + [headers.map(esc).join(';'), ...dataRows, totalRow].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Inventario_Mayorista_${todayStr}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📗 Excel de inventario descargado');
+    }
+
     function closeCatalogPdfPreview() {
       document.getElementById('catalogPdfModal').classList.add('hidden');
     }
@@ -1902,7 +2165,18 @@
 
     function renderAdminProducts() {
       const list = document.getElementById('adminProductList');
-      list.innerHTML = state.products.map((p, idx) => {
+      const filterQ = ((document.getElementById('adminProductSearch') || {}).value || '').toLowerCase().trim();
+
+      const filteredWithIdx = state.products
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => !filterQ || p.name.toLowerCase().includes(filterQ) || (p.category || '').toLowerCase().includes(filterQ) || (p.brand || '').toLowerCase().includes(filterQ));
+
+      if (!filteredWithIdx.length) {
+        list.innerHTML = `<div class="text-center py-6 bg-slate-50 rounded-2xl text-xs text-slate-400">No hay productos que coincidan con la búsqueda.</div>`;
+        return;
+      }
+
+      list.innerHTML = filteredWithIdx.map(({ p, idx }) => {
         const pres = p.unitsCount > 1 ? `${p.unitType} x${p.unitsCount}` : p.unitType;
         const fallback = getProductFallbackImg(p.id, p.name, p.unitsCount);
         const sJ = p.stockJesus || 0;
