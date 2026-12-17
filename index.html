@@ -423,19 +423,50 @@
           </div>
 
           <!-- KPIs Dinámicos según vista (Total, Jesús o Deysi) -->
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div class="bg-slate-900 text-white rounded-2xl p-3">
-              <p id="invKpiUnitsLabel" class="text-[10px] text-slate-300 font-medium">Stock Consolidado</p>
+              <p id="invKpiUnitsLabel" class="text-[10px] text-slate-300 font-medium">Stock Total (Unidades)</p>
               <p id="invTotalUnitsValue" class="text-base sm:text-lg font-extrabold text-white mt-0.5">0 und.</p>
               <p id="invKpiUnitsSub" class="text-[10px] text-slate-400 mt-0.5">J: 0 · D: 0</p>
             </div>
-            <div class="bg-emerald-950 text-white rounded-2xl p-3">
-              <p class="text-[10px] text-emerald-200 font-medium">Capital (Costo)</p>
-              <p id="invTotalCostValue" class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5">S/ 0.00</p>
+            <div class="bg-amber-950 text-white rounded-2xl p-3">
+              <p class="text-[10px] text-amber-200 font-medium">Inversión (Costo)</p>
+              <p id="invTotalCostValue" class="text-base sm:text-lg font-extrabold text-amber-300 mt-0.5">S/ 0.00</p>
+              <p id="invKpiCostSub" class="text-[10px] text-amber-200/80 mt-0.5">J: S/ 0.00 · D: S/ 0.00</p>
             </div>
             <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3">
               <p class="text-[10px] text-blue-700 font-medium">Valor Venta Est.</p>
               <p id="invTotalSaleValue" class="text-base sm:text-lg font-extrabold text-blue-900 mt-0.5">S/ 0.00</p>
+              <p id="invKpiSaleSub" class="text-[10px] text-blue-700/80 mt-0.5">J: S/ 0.00 · D: S/ 0.00</p>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+              <p class="text-[10px] text-emerald-700 font-medium">Ganancia Estimada</p>
+              <p id="invTotalProfitValue" class="text-base sm:text-lg font-extrabold text-emerald-800 mt-0.5">S/ 0.00</p>
+              <p id="invKpiProfitSub" class="text-[10px] text-emerald-700/90 mt-0.5">J: S/ 0.00 · D: S/ 0.00</p>
+            </div>
+          </div>
+
+          <!-- Resumen Separado: Inversión y Ganancia de Jesús vs Deysi -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-extrabold text-blue-900">👤 Resumen Jesús</p>
+                <p class="text-[10px] text-blue-700">Stock: <strong id="sumJesusUnitsCard">0</strong> und. · Venta est.: <strong id="sumJesusSaleCard">S/ 0.00</strong></p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] font-bold text-slate-600">Invertido: <strong id="sumJesusInvCard" class="text-slate-900">S/ 0.00</strong></p>
+                <p class="text-[11px] font-extrabold text-emerald-700">Ganancia est.: <span id="sumJesusProfitCard">S/ 0.00</span></p>
+              </div>
+            </div>
+            <div class="bg-purple-50/70 border border-purple-200 rounded-2xl p-3 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-extrabold text-purple-900">👩 Resumen Deysi</p>
+                <p class="text-[10px] text-purple-700">Stock: <strong id="sumDeysiUnitsCard">0</strong> und. · Venta est.: <strong id="sumDeysiSaleCard">S/ 0.00</strong></p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] font-bold text-slate-600">Invertido: <strong id="sumDeysiInvCard" class="text-slate-900">S/ 0.00</strong></p>
+                <p class="text-[11px] font-extrabold text-emerald-700">Ganancia est.: <span id="sumDeysiProfitCard">S/ 0.00</span></p>
+              </div>
             </div>
           </div>
 
@@ -3136,12 +3167,30 @@
     function renderInventoryTab() {
       let totalCostVal = 0;
       let totalSaleVal = 0;
+      let totalProfitVal = 0;
       let sumJesusUnits = 0;
       let sumDeysiUnits = 0;
+      let invJesus = 0, saleJesus = 0, profitJesus = 0;
+      let invDeysi = 0, saleDeysi = 0, profitDeysi = 0;
 
       state.products.forEach(p => {
-        sumJesusUnits += (p.stockJesus || 0);
-        sumDeysiUnits += (p.stockDeysi || 0);
+        const sJ = Number(p.stockJesus || 0);
+        const sD = Number(p.stockDeysi || 0);
+        const unitsPerPack = Math.max(1, Number(p.unitsCount || 1));
+        const unitCost = (Number(p.costPrice || 0) > 0) ? (Number(p.costPrice) / unitsPerPack) : 0;
+        const unitSale = Number(p.unitPrice || (Number(p.packPrice || 0) / unitsPerPack) || 0);
+        const unitProfit = unitCost > 0 ? (unitSale - unitCost) : 0;
+
+        sumJesusUnits += sJ;
+        sumDeysiUnits += sD;
+
+        invJesus += sJ * unitCost;
+        saleJesus += sJ * unitSale;
+        profitJesus += sJ * unitProfit;
+
+        invDeysi += sD * unitCost;
+        saleDeysi += sD * unitSale;
+        profitDeysi += sD * unitProfit;
       });
 
       const quickBtn = document.getElementById('quickOwnerAddBtn');
@@ -3165,14 +3214,17 @@
 
       const stockList = document.getElementById('inventoryStockList');
       stockList.innerHTML = state.products.map(p => {
-        const sJ = p.stockJesus || 0;
-        const sD = p.stockDeysi || 0;
+        const sJ = Number(p.stockJesus || 0);
+        const sD = Number(p.stockDeysi || 0);
         const activeStock = currentInvOwnerView === 'Jesús' ? sJ : currentInvOwnerView === 'Deysi' ? sD : (sJ + sD);
-        const cost = p.costPrice || 0;
-        const margin = cost > 0 ? (p.packPrice - cost) : 0;
-        totalCostVal += activeStock * cost;
-        totalSaleVal += activeStock * p.packPrice;
-        const pres = p.unitsCount > 1 ? `${p.unitType} x${p.unitsCount}` : p.unitType;
+        const unitsPerPack = Math.max(1, Number(p.unitsCount || 1));
+        const unitCost = (Number(p.costPrice || 0) > 0) ? (Number(p.costPrice) / unitsPerPack) : 0;
+        const unitSale = Number(p.unitPrice || (Number(p.packPrice || 0) / unitsPerPack) || 0);
+        const unitMargin = unitCost > 0 ? (unitSale - unitCost) : 0;
+        totalCostVal += activeStock * unitCost;
+        totalSaleVal += activeStock * unitSale;
+        totalProfitVal += activeStock * unitMargin;
+        const pres = p.unitsCount > 1 ? `Mín. ${p.unitsCount} und.` : `${p.unitType}`;
 
         if (currentInvOwnerView === 'ALL') {
           return `
@@ -3181,13 +3233,13 @@
               <div class="min-w-0 flex-1">
                 <p class="text-xs font-extrabold text-slate-900 leading-snug">${p.name} <span class="font-medium text-slate-400">(${pres})</span></p>
                 <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-slate-500 mt-0.5">
-                  <span>Costo: <strong>${cost > 0 ? formatMoney(cost) : '—'}</strong></span>
-                  <span>Venta: <strong>${formatMoney(p.packPrice)}</strong></span>
-                  ${cost > 0 ? `<span class="text-emerald-700 font-bold">Ganancia: +${formatMoney(margin)}</span>` : ''}
+                  <span>Costo und.: <strong>${unitCost > 0 ? formatMoney(unitCost) : '—'}</strong></span>
+                  <span>Venta und.: <strong>${formatMoney(unitSale)}</strong></span>
+                  ${unitCost > 0 ? `<span class="text-emerald-700 font-bold">Gan. und.: +${formatMoney(unitMargin)}</span>` : ''}
                 </div>
               </div>
               <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold shrink-0 ${(sJ + sD) === 0 ? 'bg-rose-50 text-rose-600' : 'bg-slate-900 text-white'}">
-                Total: ${sJ + sD}
+                Total: ${sJ + sD} und.
               </span>
             </div>
             <div class="grid grid-cols-2 gap-2 pt-1.5 border-t border-slate-100">
@@ -3195,7 +3247,7 @@
                 <span class="text-[11px] font-extrabold text-blue-800">👤 Jesús:</span>
                 <div class="flex items-center gap-1.5">
                   <button onclick="adjustOwnerStock('${p.id}', 'Jesús', -1)" class="w-6 h-6 rounded-lg bg-white text-blue-800 font-extrabold text-xs shadow-2xs">-</button>
-                  <span class="w-5 text-center text-xs font-extrabold text-blue-950">${sJ}</span>
+                  <span class="w-6 text-center text-xs font-extrabold text-blue-950">${sJ}</span>
                   <button onclick="adjustOwnerStock('${p.id}', 'Jesús', 1)" class="w-6 h-6 rounded-lg bg-blue-600 text-white font-extrabold text-xs shadow-2xs">+</button>
                 </div>
               </div>
@@ -3203,7 +3255,7 @@
                 <span class="text-[11px] font-extrabold text-purple-800">👩 Deysi:</span>
                 <div class="flex items-center gap-1.5">
                   <button onclick="adjustOwnerStock('${p.id}', 'Deysi', -1)" class="w-6 h-6 rounded-lg bg-white text-purple-800 font-extrabold text-xs shadow-2xs">-</button>
-                  <span class="w-5 text-center text-xs font-extrabold text-purple-950">${sD}</span>
+                  <span class="w-6 text-center text-xs font-extrabold text-purple-950">${sD}</span>
                   <button onclick="adjustOwnerStock('${p.id}', 'Deysi', 1)" class="w-6 h-6 rounded-lg bg-purple-600 text-white font-extrabold text-xs shadow-2xs">+</button>
                 </div>
               </div>
@@ -3216,9 +3268,10 @@
             <div class="min-w-0 flex-1">
               <p class="text-xs font-extrabold text-slate-900 leading-snug">${p.name} <span class="font-medium text-slate-400">(${pres})</span></p>
               <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-slate-500 mt-0.5">
-                <span>Costo: <strong>${cost > 0 ? formatMoney(cost) : '—'}</strong></span>
-                <span>Venta: <strong>${formatMoney(p.packPrice)}</strong></span>
-                <span class="text-slate-400">(Total almacén: ${sJ + sD})</span>
+                <span>Costo und.: <strong>${unitCost > 0 ? formatMoney(unitCost) : '—'}</strong></span>
+                <span>Venta und.: <strong>${formatMoney(unitSale)}</strong></span>
+                ${unitCost > 0 ? `<span class="text-emerald-700 font-bold">Gan. und.: +${formatMoney(unitMargin)}</span>` : ''}
+                <span class="text-slate-400">(Total: ${sJ + sD} und.)</span>
               </div>
             </div>
             <div class="flex items-center gap-1.5 ${isDeysi ? 'bg-purple-50 border-purple-200' : 'bg-blue-50 border-blue-200'} rounded-xl p-1 border shrink-0">
@@ -3232,6 +3285,31 @@
 
       document.getElementById('invTotalCostValue').textContent = formatMoney(totalCostVal);
       document.getElementById('invTotalSaleValue').textContent = formatMoney(totalSaleVal);
+      document.getElementById('invTotalProfitValue').textContent = formatMoney(totalProfitVal);
+
+      const costSubEl = document.getElementById('invKpiCostSub');
+      const saleSubEl = document.getElementById('invKpiSaleSub');
+      const profSubEl = document.getElementById('invKpiProfitSub');
+      if (currentInvOwnerView === 'ALL') {
+        if (costSubEl) costSubEl.textContent = `J: ${formatMoney(invJesus)} · D: ${formatMoney(invDeysi)}`;
+        if (saleSubEl) saleSubEl.textContent = `J: ${formatMoney(saleJesus)} · D: ${formatMoney(saleDeysi)}`;
+        if (profSubEl) profSubEl.textContent = `J: ${formatMoney(profitJesus)} · D: ${formatMoney(profitDeysi)}`;
+      } else {
+        if (costSubEl) costSubEl.textContent = `Solo ${currentInvOwnerView}`;
+        if (saleSubEl) saleSubEl.textContent = `Solo ${currentInvOwnerView}`;
+        if (profSubEl) profSubEl.textContent = `Solo ${currentInvOwnerView}`;
+      }
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('sumJesusUnitsCard', sumJesusUnits);
+      setTxt('sumJesusInvCard', formatMoney(invJesus));
+      setTxt('sumJesusSaleCard', formatMoney(saleJesus));
+      setTxt('sumJesusProfitCard', formatMoney(profitJesus));
+
+      setTxt('sumDeysiUnitsCard', sumDeysiUnits);
+      setTxt('sumDeysiInvCard', formatMoney(invDeysi));
+      setTxt('sumDeysiSaleCard', formatMoney(saleDeysi));
+      setTxt('sumDeysiProfitCard', formatMoney(profitDeysi));
 
       const purFilterEl = document.getElementById('purchasesPeriodFilter');
       populatePeriodSelect(purFilterEl, true, purFilterEl.value || 'ALL');
