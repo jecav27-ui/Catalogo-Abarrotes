@@ -728,9 +728,13 @@
             <strong id="formPackTotalPreview" class="text-emerald-700 font-extrabold text-sm">S/ 0.00</strong>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Costo compra pack (S/)</label>
-            <input id="prodCostPrice" type="number" step="0.01" min="0" placeholder="0.00" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-blue-500 focus:bg-white" />
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Costo compra c/u (S/)</label>
+            <input id="prodUnitCostPrice" type="number" step="0.01" min="0" placeholder="Ej. 3.88" oninput="updateFormPreview()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-blue-500 focus:bg-white" />
           </div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+          <span class="text-amber-800 font-medium">Costo compra pack (calculado):</span>
+          <strong id="formPackCostPreview" class="text-amber-900 font-extrabold text-sm">S/ 0.00</strong>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
@@ -1663,7 +1667,8 @@
         document.getElementById('prodUnitType').value = p.unitType;
         document.getElementById('prodUnitsCount').value = p.unitsCount;
         document.getElementById('prodUnitPrice').value = p.unitPrice;
-        document.getElementById('prodCostPrice').value = p.costPrice || 0;
+        const _units = Math.max(1, Number(p.unitsCount || 1));
+        document.getElementById('prodUnitCostPrice').value = (Number(p.costPrice || 0) > 0) ? (Number(p.costPrice) / _units).toFixed(2) : '';
         document.getElementById('prodStockJesus').value = p.stockJesus || 0;
         document.getElementById('prodStockDeysi').value = p.stockDeysi || 0;
         document.getElementById('prodImageUrl').value = (p.image && p.image.startsWith('data:')) ? '' : (p.image || '');
@@ -1674,7 +1679,7 @@
         document.getElementById('prodName').value = '';
         document.getElementById('prodUnitsCount').value = 6;
         document.getElementById('prodUnitPrice').value = '';
-        document.getElementById('prodCostPrice').value = '';
+        document.getElementById('prodUnitCostPrice').value = '';
         document.getElementById('prodStockJesus').value = 0;
         document.getElementById('prodStockDeysi').value = 0;
         document.getElementById('prodImageUrl').value = '';
@@ -1690,7 +1695,9 @@
     function updateFormPreview() {
       const count = parseInt(document.getElementById('prodUnitsCount').value) || 1;
       const unitPrice = parseFloat(document.getElementById('prodUnitPrice').value) || 0;
+      const unitCost = parseFloat(document.getElementById('prodUnitCostPrice').value) || 0;
       document.getElementById('formPackTotalPreview').textContent = formatMoney(count * unitPrice);
+      document.getElementById('formPackCostPreview').textContent = formatMoney(count * unitCost);
     }
 
     function handleImageUpload(e) {
@@ -1726,7 +1733,8 @@
       const unitsCount = Math.max(1, parseInt(document.getElementById('prodUnitsCount').value) || 1);
       const unitPrice = parseFloat(document.getElementById('prodUnitPrice').value) || 0;
       const packPrice = Number((unitsCount * unitPrice).toFixed(2));
-      const costPrice = Math.max(0, parseFloat(document.getElementById('prodCostPrice').value) || 0);
+      const unitCostPrice = Math.max(0, parseFloat(document.getElementById('prodUnitCostPrice').value) || 0);
+      const costPrice = Number((unitsCount * unitCostPrice).toFixed(2));
       const stockJesus = Math.max(0, parseInt(document.getElementById('prodStockJesus').value) || 0);
       const stockDeysi = Math.max(0, parseInt(document.getElementById('prodStockDeysi').value) || 0);
       const stock = stockJesus + stockDeysi;
@@ -1795,7 +1803,8 @@
       document.getElementById('prodUnitType').value = p.unitType;
       document.getElementById('prodUnitsCount').value = p.unitsCount;
       document.getElementById('prodUnitPrice').value = p.unitPrice;
-      document.getElementById('prodCostPrice').value = p.costPrice || 0;
+      const _dupUnits = Math.max(1, Number(p.unitsCount || 1));
+      document.getElementById('prodUnitCostPrice').value = (Number(p.costPrice || 0) > 0) ? (Number(p.costPrice) / _dupUnits).toFixed(2) : '';
       document.getElementById('prodStockJesus').value = p.stockJesus || 0;
       document.getElementById('prodStockDeysi').value = p.stockDeysi || 0;
       document.getElementById('prodImageUrl').value = p.image || '';
